@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карты Hex Duel</title>
+<meta name="claude:search" content="Браузер карт тактической карточной дуэли на гексах: все юниты, заклинания и артефакты десяти фракций с артом, статами, ценой и текстом способностей. Фильтр по фракции и типу, поиск, карточка с полным текстом по клику. Чёрно-белые гравюры на сетке карт, как каталог коллекционной карточной игры.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--panel:light-dark(#f4f2ee,#1e1c1a);--ink:light-dark(#1a1816,#ece8e1);--mute:light-dark(#5f5a53,#a39d94);--line:light-dark(#dcd7cf,#34302c);--acc:#8e1b1b;--paper:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant SC",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(16px,4vw) 10px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+h1{font-size:clamp(22px,3.4vw,34px);margin-right:auto}
+#q{height:44px;min-width:200px;flex:0 1 320px;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.row{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+.chip[aria-pressed=true] i{background:#fff}
+.sub{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:8px;color:var(--mute);font-size:15px}
+.sub label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.sub input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+main{padding:18px max(16px,4vw) 48px}
+.lore{max-width:1240px;margin:0 auto 18px;border-left:4px solid var(--c);padding:6px 0 6px 16px}
+.lore h2{font-size:clamp(26px,3vw,40px);color:var(--c)}
+.lore summary{cursor:pointer;color:var(--mute);margin-top:6px}
+.lore p{white-space:pre-line;max-width:75ch;margin:8px 0 0}
+.grid{max-width:1240px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);cursor:pointer;text-align:left;padding:0;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.pic{position:relative;aspect-ratio:3/4;background:var(--paper);border-bottom:3px solid var(--c)}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,#fff),color-mix(in srgb,var(--c) 55%,#fff))}
+.ph svg{width:46%;opacity:.9}
+.ph b{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:700 15px "Cormorant SC",serif;color:color-mix(in srgb,var(--c) 70%,#000)}
+.tag{position:absolute;top:8px;left:8px;background:var(--c);color:#fff;font-size:13px;font-weight:700;padding:2px 9px;border-radius:10px}
+.cost{position:absolute;top:8px;right:8px;display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:17px}
+.ru{color:var(--mute);font-size:14px;margin-top:-4px}
+.meta{font-size:13px;color:var(--mute)}
+.txt{font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.st{display:flex;gap:4px;flex-wrap:wrap}
+.st span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:var(--bg)}
+.st span b{font-weight:700}
+.pip{min-width:22px;height:22px;border-radius:11px;display:inline-grid;place-items:center;font-size:13px;font-weight:700;padding:0 6px;border:1px solid #0004;box-shadow:0 1px 2px #0003}
+.W{background:#f3ead2;color:#3b3220}.B{background:#2a2430;color:#eee}.R{background:#c8412b;color:#fff}.G{background:#4f7d3a;color:#fff}.any{background:#9a958d;color:#fff}.hp{background:#7a1020;color:#fff}.ap{background:#e6e2da;color:#222}
+.pip.lock{border:2px dashed #000a;box-shadow:none}.pipk{font-size:11px;font-weight:700;margin-right:1px}
+#empty{text-align:center;color:var(--mute);padding:40px 0}
+dialog{border:0;padding:0;border-radius:14px;max-width:min(980px,94vw);width:100%;max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0008}
+dialog::backdrop{background:#000a}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+@media(max-width:720px){.dlg{grid-template-columns:minmax(0,1fr)}.dlg .pic{max-height:55vh}}
+.dlg .pic{aspect-ratio:auto;min-height:320px;border-bottom:0;border-right:4px solid var(--c)}
+.dlg .info{padding:20px 22px;overflow:auto;max-height:92vh;display:flex;flex-direction:column;gap:10px}
+.dlg h2{font-size:clamp(24px,3vw,34px);color:var(--c)}
+.dlg .full{white-space:pre-line}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:22px;border:0;background:#000b;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;white-space:nowrap}
+th{color:var(--mute);font-weight:500}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.var{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Карты Hex Duel</h1>
+    <input id="q" type="search" placeholder="Поиск по имени и тексту" aria-label="Поиск">
+  </div>
+  <div class="row" id="facs" role="toolbar" aria-label="Фракции"></div>
+  <div class="sub">
+    <span class="row" id="kinds" style="padding:0" role="toolbar" aria-label="Тип"></span>
+    <label><input type="checkbox" id="artonly"> только с артом</label>
+    <span id="count"></span>
+  </div>
+</header>
+<main>
+  <div id="lore"></div>
+  <div class="grid" id="grid"></div>
+  <p id="empty" hidden>Ничего не найдено.</p>
+</main>
+<dialog id="dlg"></dialog>
+<script src="cards.js"></script>
+<script>
+{
+const D = window.CARDS || {factions: [], cards: []};
+const FC = {fire:'#c8412b',nature:'#4f7d3a',light:'#b8901c',death:'#4a3d58',elves:'#2f8a73',order:'#8e1b1b',inferno:'#7a1f3b',myrkvid:'#5d6b2a',mountain_masters:'#8a5a2b',architects:'#3f4f86',neutral:'#77716a'};
+const FAC = Object.fromEntries(D.factions.map(f => [f.id, f]));
+const SLOT = {mage:'Лидер · Маг',dd1:'T1 · DD',tank1:'T1 · Танк',dd2:'T2 · DD',tank2:'T2 · Танк',beast:'T3 · Зверь'};
+const KIND = [['all','Все'],['unit','Юниты'],['spell','Заклинания'],['artifact','Артефакты']];
+const DUR = {instant:'Мгновенное',until_end_of_turn:'До конца хода',until_target_next_turn_end:'До конца след. хода цели',trigger:'Триггер',law:'Закон',enchant_manual:'Энчант',enchant_unit:'Энчант на юнита',enchant_blood_threshold:'Энчант (порог Крови)',counters:'Каунтеры'};
+const SK = [['hp','HP'],['atk','ATK'],['speed','SPD'],['defense','DEF'],['range','RNG'],['rooted_defense','DEF в корнях']];
+const FORM = {human:'Человек',fox:'Лисица',bear:'Медведица',wolf:'Волк',bow:'Лук',hammer:'Молот'};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col = c => FC[c.faction] || '#777';
+
+let st = {fac: 'all', kind: 'all', q: '', art: false};
+try { Object.assign(st, JSON.parse(localStorage.getItem('cardview') || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem('cardview', JSON.stringify(st)); } catch (e) {} };
+
+const pips = (o, cls, x = '') => Object.entries(o || {}).map(([k, n]) => `<span class="pip ${k} ${x}" title="${x ? 'PM блок' : esc(cls)} ${esc(k)}">${cls ? `<span class="pipk">${esc(cls)}</span>` : ''}${esc(n)}</span>`).join('');
+function costHtml(c) {
+  if (!c) return '';
+  let h = pips(c.im, '') + pips(c.pm, 'PM') + pips(c.pm_lock, 'PM', 'lock');
+  if (c.hp) h += `<span class="pip hp" title="оплата HP">${esc(c.hp)}HP</span>`;
+  if (c.ap !== undefined) h += `<span class="pip ap" title="AP">${esc(c.ap)}AP</span>`;
+  if (c.pm_one_of) h += c.pm_one_of.map(o => pips(o, 'PM')).join('<span class="pipk">/</span>');
+  return h;
+}
+function costText(c) {
+  if (!c) return '—';
+  const f = o => Object.entries(o || {}).map(([k, n]) => `${n} ${k === 'any' ? 'любой' : k}`).join(' + ');
+  const p = [];
+  if (c.im) p.push('IM: ' + f(c.im));
+  if (c.pm) p.push('PM (тратится): ' + f(c.pm));
+  if (c.pm_lock) p.push('PM (блок): ' + f(c.pm_lock));
+  if (c.pm_one_of) p.push('PM на выбор: ' + c.pm_one_of.map(f).join(' или '));
+  if (c.hp) p.push(`${c.hp} HP${c.hp_from ? ' (' + c.hp_from + ')' : ''}`);
+  if (c.ap !== undefined) p.push(`AP: ${c.ap}`);
+  return p.join(' · ') || '—';
+}
+const statSpans = o => SK.filter(([k]) => o[k] !== undefined).map(([k, l]) => `<span>${l} <b>${esc(o[k])}</b></span>`).join('');
+function copyParts(cp) {
+  const flat = Object.fromEntries(Object.entries(cp).filter(([, v]) => typeof v !== 'object'));
+  const sub = Object.entries(cp).filter(([, v]) => v && typeof v === 'object');
+  return {flat, sub};
+}
+function statsHtml(u) {
+  const cp = (u.copies || [])[0];
+  if (!cp) return '';
+  const {flat, sub} = copyParts(cp);
+  let h = statSpans(flat);
+  for (const [k, v] of sub) h += `<span>${esc(FORM[k] || k)}:</span>` + statSpans(v);
+  return `<div class="st">${h}</div>`;
+}
+function meta(c) {
+  if (c.kind === 'unit') {
+    const n = (c.copies || []).length;
+    const vary = new Set((c.copies || []).map(x => JSON.stringify(x))).size > 1;
+    return `${SLOT[c.slot] || esc(c.slot)} · ${(c.tags || []).map(esc).join(', ')} · ×${n}${vary ? ' (разные)' : ''}`;
+  }
+  if (c.kind === 'artifact') return `Артефакт · ковка: ${esc(c.forge || '')}`;
+  const r = c.range === undefined ? '' : c.range === 'none' ? 'Без дальности' : c.range === 'self' ? 'На себя' : 'Range ' + c.range;
+  const d = (c.duration || []).map(x => DUR[x] || x).join(' / ');
+  return ['Заклинание', r, d].filter(Boolean).map(esc).join(' · ');
+}
+const hex = '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="currentColor" stroke-width="4"/><polygon points="50,24 72,37 72,63 50,76 28,63 28,37" fill="currentColor" opacity=".35"/></svg>';
+function pic(c, eager) {
+  const kindL = {unit: 'Юнит', spell: 'Заклинание', artifact: 'Артефакт'}[c.kind];
+  const img = c.art ? `<img src="${esc(c.art)}" alt="${esc(c.name.en)}" ${eager ? '' : 'loading="lazy"'} decoding="async">`
+    : `<div class="ph" style="color:${col(c)}">${hex}<b>${esc(c.name.ru || c.name.en)}</b></div>`;
+  return `<div class="pic">${img}<span class="tag">${c.kind === 'unit' && c.tier === 'leader' ? 'Лидер' : kindL}</span><span class="cost">${costHtml(c.cost)}</span></div>`;
+}
+function cardHtml(c, i) {
+  return `<button class="card" style="--c:${col(c)}" data-i="${i}">${pic(c)}<div class="body">
+<h3>${esc(c.name.en)}</h3>${c.name.ru ? `<div class="ru">${esc(c.name.ru)}</div>` : ''}
+<div class="meta">${meta(c)}</div>${c.kind === 'unit' ? statsHtml(c) : ''}
+<div class="txt">${esc(c.text)}</div></div></button>`;
+}
+
+const fEl = document.getElementById('facs'), kEl = document.getElementById('kinds');
+function chips() {
+  fEl.innerHTML = [['all', 'Все фракции', '#1a1816'], ...D.factions.map(f => [f.id, f.name_ru || f.name_en, FC[f.id]])]
+    .map(([id, n, c]) => `<button class="chip" style="--c:${c}" data-f="${id}" aria-pressed="${st.fac === id}">${id === 'all' ? '' : '<i></i>'}${esc(n)}</button>`).join('');
+  kEl.innerHTML = KIND.map(([id, n]) => `<button class="chip" data-k="${id}" aria-pressed="${st.kind === id}">${n}</button>`).join('');
+}
+const grid = document.getElementById('grid');
+let shown = [];
+function render() {
+  const q = st.q.trim().toLowerCase();
+  shown = D.cards.filter(c => (st.fac === 'all' || c.faction === st.fac) && (st.kind === 'all' || c.kind === st.kind) && (!st.art || c.art)
+    && (!q || [c.name.en, c.name.ru, c.text, c.id, ...(c.tags || [])].join(' ').toLowerCase().includes(q)));
+  grid.innerHTML = shown.map(cardHtml).join('');
+  document.getElementById('empty').hidden = shown.length > 0;
+  document.getElementById('count').textContent = `${shown.length} из ${D.cards.length}`;
+  const f = FAC[st.fac];
+  document.getElementById('lore').innerHTML = f && f.mechanics ? `<section class="lore" style="--c:${FC[f.id]}"><h2>${esc(f.name_ru)}</h2>
+<details><summary>Механики фракции</summary><p>${esc(f.mechanics.trim())}</p></details></section>` : '';
+}
+function copiesTable(u) {
+  const cps = u.copies || [];
+  if (!cps.length) return '';
+  const rows = cps.map(cp => { const {flat, sub} = copyParts(cp); return [flat, ...sub.map(([k, v]) => Object.assign({_f: FORM[k] || k}, v))]; });
+  const keys = SK.filter(([k]) => rows.flat().some(r => r[k] !== undefined));
+  const hasF = rows.flat().some(r => r._f);
+  const body = rows.map((rs, i) => rs.filter(r => Object.keys(r).some(k => k !== '_f')).map((r, j) =>
+    `<tr><td>${j ? '' : i + 1}</td>${hasF ? `<td>${esc(r._f || '')}</td>` : ''}${keys.map(([k]) => `<td>${esc(r[k] ?? '')}</td>`).join('')}</tr>`).join('')).join('');
+  return `<div class="tw"><table><thead><tr><th>Копия</th>${hasF ? '<th>Форма</th>' : ''}${keys.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+function open(c) {
+  const dl = [['Фракция', (FAC[c.faction] || {}).name_ru || c.faction], ['Цена', costText(c.cost)], ['ID', c.id]];
+  if (c.kind === 'unit') dl.splice(1, 0, ['Тип', meta(c)], ['Население', c.population ?? '—']);
+  if (c.keywords) dl.push(['Ключевые слова', c.keywords.join(', ')]);
+  if (c.kind === 'spell') dl.splice(1, 0, ['Тип', meta(c)], ['Группа', c.group || '—']);
+  if (c.duration_raw) dl.push(['Длительность (GDD)', c.duration_raw]);
+  if (c.target) dl.push(['Цель', c.target]);
+  if (c.stats_raw) dl.push(['Статы (GDD)', c.stats_raw]);
+  const vars = (c.variants || []).map(v => `<div class="var"><b>Вариант ${esc(v.id)}</b> · ${esc(costText(v.cost))}${v.text ? `<div class="full">${esc(v.text)}</div>` : ''}</div>`).join('');
+  const d = document.getElementById('dlg');
+  d.style.setProperty('--c', col(c));
+  d.innerHTML = `<button class="x" aria-label="Закрыть">×</button><div class="dlg" style="--c:${col(c)}">${pic(c, true)}<div class="info">
+<h2>${esc(c.name.en)}</h2>${c.name.ru ? `<div class="ru">${esc(c.name.ru)}</div>` : ''}
+<dl class="kv">${dl.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${k === 'Тип' ? v : esc(v)}</dd>`).join('')}</dl>
+${c.kind === 'unit' ? copiesTable(c) : ''}<div class="full">${esc(c.text)}</div>${vars}
+${c.note ? `<div class="meta">${esc(c.note)}</div>` : ''}</div></div>`;
+  d.querySelector('.x').onclick = () => d.close();
+  d.showModal();
+}
+
+fEl.onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; st.fac = b.dataset.f; save(); chips(); render(); };
+kEl.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; st.kind = b.dataset.k; save(); chips(); render(); };
+const qEl = document.getElementById('q'), aEl = document.getElementById('artonly');
+qEl.value = st.q; aEl.checked = st.art;
+qEl.oninput = () => { st.q = qEl.value; save(); render(); };
+aEl.onchange = () => { st.art = aEl.checked; save(); render(); };
+grid.onclick = e => { const b = e.target.closest('.card'); if (b) open(shown[+b.dataset.i]); };
+document.getElementById('dlg').onclick = e => { if (e.target.id === 'dlg') e.target.close(); };
+chips(); render();
+}
+</script>
+</body>
+</html>
