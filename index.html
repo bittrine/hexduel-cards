@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Карты Hex Duel</title>
-<meta name="claude:search" content="Браузер карт тактической карточной дуэли на гексах: все юниты, заклинания и артефакты десяти фракций с артом, статами, ценой и текстом способностей. Фильтр по фракции и типу, поиск, карточка с полным текстом по клику. Чёрно-белые гравюры на сетке карт, как каталог коллекционной карточной игры.">
+<meta name="claude:search" content="Браузер карт тактической карточной дуэли на гексах: все юниты, заклинания и артефакты десяти фракций с артом, статами, ценой и текстом способностей. Фильтр по фракции и типу, поиск, карточка с полным текстом по клику и листание карт стрелками или свайпом. Отдельная страница с краткими правилами игры и схемами. Чёрно-белые гравюры на сетке карт, как каталог коллекционной карточной игры.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -20,6 +20,7 @@ button,input{font:inherit;color:inherit}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(16px,4vw) 10px}
 .top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 h1{font-size:clamp(22px,3.4vw,34px);margin-right:auto}
+.rl{height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:22px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
 #q{height:44px;min-width:200px;flex:0 1 320px;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
 .row{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
 .chip{flex:none;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
@@ -65,6 +66,11 @@ dialog::backdrop{background:#000a}
 .dlg .info{padding:20px 22px;overflow:auto;max-height:92vh;display:flex;flex-direction:column;gap:10px}
 .dlg h2{font-size:clamp(24px,3vw,34px);color:var(--c)}
 .dlg .full{white-space:pre-line}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:10px;background:#000a;color:#fff;font-size:30px;cursor:pointer;z-index:2}.nav:disabled{opacity:.25;cursor:default}.prev{left:8px}.next{right:8px}
+.pos{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;background:#000b;color:#fff;font-size:13px;padding:2px 10px;border-radius:10px;z-index:2}
+@media(max-width:720px){.nav{top:26vh;height:56px}.pos{top:14px;bottom:auto}}
+.dlg .cost{right:62px}
+.dlg{touch-action:pan-y}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:22px;border:0;background:#000b;color:#fff;font-size:22px;cursor:pointer;z-index:2}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;font-size:14px;width:100%}
@@ -73,16 +79,44 @@ th{color:var(--mute);font-weight:500}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14px}
 .kv dt{color:var(--mute)}.kv dd{margin:0}
 .var{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+html{scroll-padding-top:96px}
+#rules{padding:18px max(16px,4vw) 64px}
+.rw{max-width:920px;margin:0 auto}
+.rw h2{font-size:clamp(30px,4vw,46px);margin-bottom:10px}
+.rw h3{font-size:clamp(22px,2.6vw,30px);margin:36px 0 10px;color:var(--acc);scroll-margin-top:90px}
+.lead{font-size:18px;max-width:70ch}
+.note{color:var(--mute);font-size:14px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.toc a{padding:6px 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:inherit;text-decoration:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}figcaption{color:var(--mute);font-size:14px;margin-top:6px}
+.rw svg{width:100%;height:auto;display:block}
+.rw ul{padding-left:20px}.rw li{margin:6px 0}
+.steps{list-style:none;padding:0;display:grid;gap:8px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;background:var(--panel);border-radius:10px;padding:10px 14px;counter-increment:s}
+.steps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps span{color:var(--mute);font-size:15px}
+.mana{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.mana div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.mana img{float:left;margin:0 12px 4px 0}.mana p{margin:4px 0 0;font-size:15px}
+.ex{border-left:4px solid var(--acc);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.kv.big{font-size:16px;gap:6px 14px}
+.cardfig .card{cursor:default;max-width:260px;margin:0 auto}
+.rw text{font:14px "Alegreya Sans",sans-serif;fill:var(--ink)}
+.rw .t-b{font-weight:700}
+body.rv [data-cards],body.rv main{display:none}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
     <h1>Карты Hex Duel</h1>
+    <a class="rl" id="rl" href="#rules">Правила</a>
     <input id="q" type="search" placeholder="Поиск по имени и тексту" aria-label="Поиск">
   </div>
-  <div class="row" id="facs" role="toolbar" aria-label="Фракции"></div>
-  <div class="sub">
+  <div class="row" id="facs" data-cards role="toolbar" aria-label="Фракции"></div>
+  <div class="sub" data-cards>
     <span class="row" id="kinds" style="padding:0" role="toolbar" aria-label="Тип"></span>
     <label><input type="checkbox" id="artonly"> только с артом</label>
     <span id="count"></span>
@@ -93,6 +127,84 @@ th{color:var(--mute);font-weight:500}
   <div class="grid" id="grid"></div>
   <p id="empty" hidden>Ничего не найдено.</p>
 </main>
+<section id="rules" hidden>
+<div class="rw">
+<h2>Правила, коротко</h2>
+<p class="lead">Дуэль двух игроков на поле из 37 гексов. Побеждает тот, кто разрушит <b>город</b> соперника (20 HP, DEF 0). Лидер собирает ману и призывает юнитов, юниты держат источники и штурмуют город.</p>
+<p class="note">Правила по GDD v4.23 в том виде, в каком они работают в браузерном прототипе. Где прототип упрощает, это сказано отдельно.</p>
+<nav class="toc"><a href="#r-board">Поле</a><a href="#r-turn">Ход</a><a href="#r-mana">Мана</a><a href="#r-card">Карта</a><a href="#r-fight">Бой</a><a href="#r-range">Дальность</a><a href="#r-win">Победа</a></nav>
+
+<h3 id="r-board">Поле: 37 гексов, 3 кольца</h3>
+<div class="two">
+<figure><svg id="board" viewBox="-200 -200 400 400" role="img" aria-label="Схема поля"></svg>
+<figcaption>Образец раскладки для Огня (красный) против Смерти (лиловый). Точка на гексе означает источник маны.</figcaption></figure>
+<div>
+<ul>
+<li><b>Города</b> стоят на противоположных краях. В начале игры Лидер стоит в своём городе.</li>
+<li><b>Центр — Руины</b>: маны не даёт, призывать туда нельзя.</li>
+<li><b>Кольцо 1</b> — шесть общих двухцветных источников. За них идёт главная борьба.</li>
+<li><b>Кольца 2–3</b> — родные тайлы обеих фракций (по 5 источников и 3 пустых) и остаток общего пула, всё вперемешку.</li>
+<li>Источник даёт +1 IM каждый ход, пока на нём стоит твой юнит.</li>
+<li>На одном гексе у игрока может стоять не больше <b>8 населения</b>: Лидер 1, у юнитов число указано на карте (T1 обычно 1, T2 обычно 2). Враги на одном гексе не стоят, кроме атак с Range 0.</li>
+</ul>
+</div>
+</div>
+
+<h3 id="r-turn">Ход: три фазы</h3>
+<ol class="steps">
+<li><b>Начало хода</b><span>+1 IM от города (в первый ход каждого игрока +2), +1 IM за каждый твой источник под юнитом. Добор 1 карты. Юниты разворачиваются.</span></li>
+<li><b>Фаза Лидера</b><span>2 AP. Каждое действие стоит 1 AP: шаг Лидера на соседний гекс, призыв юнита, заклинание, добыча PM, способность Лидера, «Открыть PM», Ритуал. Алхимия AP не тратит.</span></li>
+<li><b>Фаза движения</b><span>Каждый юнит идёт до SPD гексов. Сквозь врагов пройти нельзя (летающие перелетают).</span></li>
+<li><b>Фаза боя</b><span>Каждый юнит атакует один раз и поворачивается (тап). Цель — юнит, Лидер или город.</span></li>
+<li><b>Конец хода</b><span>Сгорает несыгранная IM. Раны юнитов T1 и T2 исцеляются, Звери раны копят. Юниты Range 0 отходят с вражеского гекса.</span></li>
+</ol>
+<p>Юнита призывают на гекс рядом с Лидером. Он ходит и бьёт только со следующего своего хода. Стартовая рука — 4 карты, предела руки нет.</p>
+
+<h3 id="r-mana">Мана: IM и PM</h3>
+<div class="mana">
+<div><img src="img/im_r.png" alt="" width="48" height="48"><b>IM — мгновенная</b><p>Приходит в начале хода и сгорает в конце. Ею платят за юнитов и заклинания.</p></div>
+<div><img src="img/pm_r.png" alt="" width="48" height="48"><b>PM — постоянная</b><p>Лидер добывает её, стоя на цветном гексе: 1 AP даёт +1 PM этого цвета. PM копится от хода к ходу.</p></div>
+</div>
+<ul>
+<li><b>Открыть PM</b> (1 AP): до конца хода PM можно тратить как IM, если IM не хватает.</li>
+<li><b>Блок PM</b> (рамка из штрихов на цене): юниты T2 и Звери на всю свою жизнь блокируют PM. Когда юнит погибает, PM освобождается.</li>
+<li><b>Алхимия</b> (0 AP): 2 IM одного цвета превращаются в 1 IM другого.</li>
+<li><b>Ритуал</b> (1 AP): вся IM сливается в один цвет, минус 1.</li>
+<li><b>Generic</b> (серая цифра) оплачивается любым цветом.</li>
+</ul>
+<div class="ex"><b>Пример.</b> У Огня 2 красных IM и 3 красных PM. Dragonslayer стоит <span class="pip R">4</span> IM и блокирует <span class="pip R lock">2</span> PM. Лидер тратит 1 AP на «Открыть PM», затем 1 AP на призыв. 2 PM уходят в блок, недостающие 2 IM берутся из открытой PM. После этого AP кончились, и у игрока нет свободной PM.</div>
+
+<h3 id="r-card">Как читать карту</h3>
+<div class="two">
+<figure class="cardfig" id="anat"></figure>
+<dl class="kv big">
+<dt>HP</dt><dd>здоровье</dd><dt>ATK</dt><dd>урон атаки</dd><dt>SPD</dt><dd>гексов за фазу движения</dd><dt>DEF</dt><dd>вычитается из каждого обычного удара по юниту</dd><dt>RNG</dt><dd>дальность атаки: 0, 1 или 2+</dd>
+<dt>Цена</dt><dd>кружки справа вверху: цвет и количество IM, PM в блоке обведена штрихом</dd><dt>×N</dt><dd>копий в колоде; у копий бывают разные статы, таблица — в открытой карте</dd>
+</dl>
+</div>
+
+<h3 id="r-fight">Бой: урон и контратака</h3>
+<p>Урон = ATK атакующего − DEF цели (не меньше 0). Если атакующий стоит в зоне ответного удара цели, цель <b>одновременно</b> бьёт в ответ: её ATK − DEF атакующего. Раны T1/T2 держатся только до конца хода, поэтому крепкого врага нужно добить за один ход, атакуя его несколькими юнитами.</p>
+<figure><svg id="fight" viewBox="0 0 640 210" role="img" aria-label="Пример атаки"></svg>
+<figcaption>Iron Wrath (4 HP, ATK 2, DEF 0, Range 1) бьёт Драугра (5 HP, ATK 3, DEF 1, Range 1) с соседнего гекса. Драугр получает 2 − 1 = 1 урон, Iron Wrath в ответ получает 3 − 0 = 3. В конце хода оба снова целы.</figcaption></figure>
+
+<h3 id="r-range">Дальность</h3>
+<figure><svg id="ranges" viewBox="0 0 660 230" role="img" aria-label="Схема дальности"></svg><figcaption>Чёрная точка — атакующий, красные гексы — куда он достаёт.</figcaption></figure>
+<ul>
+<li><b>Range 0</b>: юнит заходит на гекс врага в фазе движения и бьёт там. Контратакует только тех, кто стоит на его гексе, и врагов Range 1 рядом. В конце хода отходит на гекс, с которого зашёл.</li>
+<li><b>Range 1</b>: бьёт соседний гекс и отвечает соседям.</li>
+<li><b>Range 2 и больше</b>: бьёт на расстоянии от 1 до R. Ближний юнит, атакованный издалека, ответить не может.</li>
+</ul>
+<div class="ex"><b>Пример Range 0.</b> Вампир (3 HP, ATK 3, Range 0) входит на гекс Iron Wrath (Range 1) и бьёт на 3: Iron Wrath 4 → 1. Range 1 дотягивается до своего гекса, поэтому ответ 2: Вампир 3 → 1. В конце хода Вампир возвращается назад.</div>
+
+<h3 id="r-win">Победа и смерть Лидера</h3>
+<ul>
+<li>Город разрушен (0 HP) — его владелец проиграл.</li>
+<li>Если Лидер погиб, у игрока нет AP: призывать и колдовать нельзя. Есть 3 своих хода, чтобы ввести запасного Лидера (3 PM цветов фракции). Если не успел, это поражение.</li>
+</ul>
+<p class="note">Упрощения прототипа: руки открыты, на ход соперника ничего не разыгрывается, у Лидера нет класса, запасного Лидера в колоде нет (смерть Лидера = поражение через 3 хода), дальность заклинаний считается от Лидера, местность не влияет на движение.</p>
+</div>
+</section>
 <dialog id="dlg"></dialog>
 <script src="cards.js"></script>
 <script>
@@ -201,7 +313,11 @@ function copiesTable(u) {
     `<tr><td>${j ? '' : i + 1}</td>${hasF ? `<td>${esc(r._f || '')}</td>` : ''}${keys.map(([k]) => `<td>${esc(r[k] ?? '')}</td>`).join('')}</tr>`).join('')).join('');
   return `<div class="tw"><table><thead><tr><th>Копия</th>${hasF ? '<th>Форма</th>' : ''}${keys.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
-function open(c) {
+let cur = -1;
+function open(i) {
+  if (i < 0 || i >= shown.length) return;
+  cur = i;
+  const c = shown[i];
   const dl = [['Фракция', (FAC[c.faction] || {}).name_ru || c.faction], ['Цена', costText(c.cost)], ['ID', c.id]];
   if (c.kind === 'unit') dl.splice(1, 0, ['Тип', meta(c)], ['Население', c.population ?? '—']);
   if (c.keywords) dl.push(['Ключевые слова', c.keywords.join(', ')]);
@@ -217,8 +333,13 @@ function open(c) {
 <dl class="kv">${dl.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${k === 'Тип' ? v : esc(v)}</dd>`).join('')}</dl>
 ${c.kind === 'unit' ? copiesTable(c) : ''}<div class="full">${esc(c.text)}</div>${vars}
 ${c.note ? `<div class="meta">${esc(c.note)}</div>` : ''}</div></div>`;
+  d.insertAdjacentHTML('afterbegin', `<button class="nav prev" aria-label="Предыдущая" ${i ? '' : 'disabled'}>‹</button><button class="nav next" aria-label="Следующая" ${i < shown.length - 1 ? '' : 'disabled'}>›</button><span class="pos">${i + 1} / ${shown.length}</span>`);
   d.querySelector('.x').onclick = () => d.close();
-  d.showModal();
+  d.querySelector('.prev').onclick = () => open(cur - 1);
+  d.querySelector('.next').onclick = () => open(cur + 1);
+  const info = d.querySelector('.info'); if (info) info.scrollTop = 0;
+  if (!d.open) d.showModal();
+  const n = shown[i + 1]; if (n && n.art) new Image().src = n.art;
 }
 
 fEl.onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; st.fac = b.dataset.f; save(); chips(); render(); };
@@ -227,9 +348,91 @@ const qEl = document.getElementById('q'), aEl = document.getElementById('artonly
 qEl.value = st.q; aEl.checked = st.art;
 qEl.oninput = () => { st.q = qEl.value; save(); render(); };
 aEl.onchange = () => { st.art = aEl.checked; save(); render(); };
-grid.onclick = e => { const b = e.target.closest('.card'); if (b) open(shown[+b.dataset.i]); };
-document.getElementById('dlg').onclick = e => { if (e.target.id === 'dlg') e.target.close(); };
+grid.onclick = e => { const b = e.target.closest('.card'); if (b) open(+b.dataset.i); };
+const dlg = document.getElementById('dlg');
+dlg.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); open(cur - 1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); open(cur + 1); }
+});
+let tx = null, ty = 0;
+dlg.addEventListener('touchstart', e => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, {passive: true});
+dlg.addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  tx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) open(cur + (dx < 0 ? 1 : -1));
+}, {passive: true});
+dlg.addEventListener('close', () => { const b = grid.querySelector(`[data-i="${cur}"]`); if (b) b.focus({preventScroll: false}); });
+dlg.onclick = e => { if (e.target.id === 'dlg') e.target.close(); };
 chips(); render();
+
+const rulesEl = document.getElementById('rules'), rl = document.getElementById('rl');
+function route() {
+  const r = location.hash === '#rules' || location.hash.startsWith('#r-');
+  document.body.classList.toggle('rv', r);
+  rulesEl.hidden = !r;
+  rl.textContent = r ? 'Карты' : 'Правила';
+  rl.href = r ? '#cards' : '#rules';
+  if (r) { drawRules(); const t = location.hash.startsWith('#r-') && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); else scrollTo(0, 0); }
+}
+let drawn = false;
+function hexPts(x, y, s, flat) {
+  return Array.from({length: 6}, (_, k) => { const a = Math.PI / 180 * (60 * k + (flat ? 0 : 30)); return (x + s * Math.cos(a)).toFixed(1) + ',' + (y + s * Math.sin(a)).toFixed(1); }).join(' ');
+}
+function drawRules() {
+  if (drawn) return; drawn = true;
+  // board: flat-top axial, cities north/south
+  const R_ = '#e0201b', B_ = '#c9b8de', s = 30, cells = [];
+  for (let q = -3; q <= 3; q++) for (let r = Math.max(-3, -q - 3); r <= Math.min(3, -q + 3); r++) cells.push([q, r]);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ring = (q, r) => Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r));
+  const duals = ['#ff8a12', '#9c9c9c', '#8a5a32', '#b5d334', '#5d6b2a', '#7a1f3b'];
+  let di = 0, out = '';
+  const imgOf = {[R_]: 'r', [B_]: 'b', '#ff8a12': 'wr', '#9c9c9c': 'bw', '#8a5a32': 'rg', '#b5d334': 'wg', '#5d6b2a': 'bg', '#7a1f3b': 'br', '#f4e7c5': 'w', '#6fcf6a': 'g'};
+  for (const [q, r] of cells) {
+    const x = s * 1.5 * q, y = s * Math.sqrt(3) * (r + q / 2), g = ring(q, r);
+    let fill, src = false, lab = '';
+    if (g === 0) { fill = '#6b6560'; lab = 'Руины'; }
+    else if (q === 0 && r === -3) { fill = R_; lab = 'Город'; }
+    else if (q === 0 && r === 3) { fill = B_; lab = 'Город'; }
+    else if (g === 1) { fill = duals[di++]; src = true; }
+    else { const v = rnd(); fill = v < .36 ? R_ : v < .72 ? B_ : v < .86 ? '#f4e7c5' : '#6fcf6a'; src = rnd() < .62; }
+    const im = imgOf[fill];
+    out += `<polygon points="${hexPts(x, y, s - 1, true)}" fill="${fill}" stroke="#0006"/>`;
+    if (im) out += `<image href="img/${im}.webp" x="${x - s * .9}" y="${y - s * .9}" width="${s * 1.8}" height="${s * 1.8}" opacity=".55" style="mix-blend-mode:multiply"/>`;
+    if (src) out += `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#000"/>`;
+    if (lab) out += `<text x="${x}" y="${y + 5}" text-anchor="middle" class="t-b" style="fill:#fff;font-size:12px">${lab}</text>`;
+  }
+  document.getElementById('board').innerHTML = out;
+
+  // card anatomy: a real card face
+  const ex = D.cards.find(c => c.id === 'fire.dragonslayer');
+  if (ex) document.getElementById('anat').innerHTML = cardHtml(ex, -1).replace('<button', '<div').replace(/<\/button>$/, '</div>');
+
+  // fight
+  const hx = (x, y, col, name, l1, l2) => `<polygon points="${hexPts(x, y, 70, false)}" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="3"/>
+<text x="${x}" y="${y - 18}" text-anchor="middle" class="t-b">${name}</text><text x="${x}" y="${y + 4}" text-anchor="middle">${l1}</text><text x="${x}" y="${y + 24}" text-anchor="middle">${l2}</text>`;
+  document.getElementById('fight').innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
+${hx(150, 105, '#c8412b', 'Iron Wrath', '4 HP · ATK 2 · DEF 0', 'после боя: 1 HP')}${hx(490, 105, '#4a3d58', 'Драугр', '5 HP · ATK 3 · DEF 1', 'после боя: 4 HP')}
+<path d="M235,80 C300,45 340,45 405,80" fill="none" stroke="#c8412b" stroke-width="4" marker-end="url(#ah)"/><text x="320" y="38" text-anchor="middle" class="t-b">атака: 2 − 1 = 1</text>
+<path d="M405,130 C340,165 300,165 235,130" fill="none" stroke="#4a3d58" stroke-width="4" marker-end="url(#ah)"/><text x="320" y="190" text-anchor="middle" class="t-b">ответ: 3 − 0 = 3</text>`;
+
+  // ranges: three mini boards
+  let rg = '';
+  [[0, 'Range 0: свой гекс'], [1, 'Range 1: соседи'], [3, 'Range 3: от 1 до 3']].forEach(([R, t], i) => {
+    const cx = 110 + i * 220, cy = 110, ss = 13;
+    for (let q = -3; q <= 3; q++) for (let r = Math.max(-3, -q - 3); r <= Math.min(3, -q + 3); r++) {
+      const d = ring(q, r), hit = R === 0 ? d === 0 : R === 1 ? d === 1 : d >= 1 && d <= R;
+      const x = cx + ss * 1.5 * q, y = cy + ss * Math.sqrt(3) * (r + q / 2);
+      rg += `<polygon points="${hexPts(x, y, ss - 1, true)}" fill="${hit ? '#8e1b1b' : 'none'}" fill-opacity=".55" stroke="currentColor" stroke-opacity=".35"/>`;
+      if (d === 0) rg += `<circle cx="${x}" cy="${y}" r="6" fill="#1a1816" stroke="#fff" stroke-width="2"/>`;
+    }
+    rg += `<text x="${cx}" y="222" text-anchor="middle" class="t-b">${t}</text>`;
+  });
+  document.getElementById('ranges').innerHTML = rg;
+}
+addEventListener('hashchange', route);
+route();
 }
 </script>
 </body>
