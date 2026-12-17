@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Карты Hex Duel</title>
-<meta name="claude:search" content="Браузер карт тактической карточной дуэли на гексах: все юниты, заклинания и артефакты десяти фракций с артом, статами, ценой и текстом способностей. Фильтр по фракции и типу, поиск, карточка с полным текстом по клику и листание карт стрелками или свайпом. Отдельная страница с краткими правилами игры и схемами. Чёрно-белые гравюры на сетке карт, как каталог коллекционной карточной игры.">
+<meta name="claude:search" content="Браузер карт тактической карточной дуэли на гексах: все юниты, заклинания и артефакты фракций с артом, статами, ценой и текстом способностей. Фильтр по фракции и типу, поиск, карточка с полным текстом по клику и листание карт стрелками или свайпом. Отдельная страница с краткими правилами игры и схемами. Чёрно-белые гравюры на сетке карт, как каталог коллекционной карточной игры.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -209,7 +209,9 @@ body.rv [data-cards],body.rv main{display:none}
 <script src="cards.js"></script>
 <script>
 {
-const D = window.CARDS || {factions: [], cards: []};
+const RAW = window.CARDS || {factions: [], cards: []};
+const HIDDEN = new Set(['inferno']);   // factions kept out of the viewer for now
+const D = {factions: RAW.factions.filter(f => !HIDDEN.has(f.id)), cards: RAW.cards.filter(c => !HIDDEN.has(c.faction))};
 const FC = {fire:'#c8412b',nature:'#4f7d3a',light:'#b8901c',death:'#4a3d58',elves:'#2f8a73',order:'#8e1b1b',inferno:'#7a1f3b',myrkvid:'#5d6b2a',mountain_masters:'#8a5a2b',architects:'#3f4f86',neutral:'#77716a'};
 const FAC = Object.fromEntries(D.factions.map(f => [f.id, f]));
 const SLOT = {mage:'Лидер · Маг',dd1:'T1 · DD',tank1:'T1 · Танк',dd2:'T2 · DD',tank2:'T2 · Танк',beast:'T3 · Зверь'};
@@ -222,6 +224,7 @@ const col = c => FC[c.faction] || '#777';
 
 let st = {fac: 'all', kind: 'all', q: '', art: false};
 try { Object.assign(st, JSON.parse(localStorage.getItem('cardview') || '{}')); } catch (e) {}
+if (st.fac !== 'all' && !D.factions.some(f => f.id === st.fac)) st.fac = 'all';
 const save = () => { try { localStorage.setItem('cardview', JSON.stringify(st)); } catch (e) {} };
 
 const pips = (o, cls, x = '') => Object.entries(o || {}).map(([k, n]) => `<span class="pip ${k} ${x}" title="${x ? 'PM блок' : esc(cls)} ${esc(k)}">${cls ? `<span class="pipk">${esc(cls)}</span>` : ''}${esc(n)}</span>`).join('');
