@@ -155,7 +155,7 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-board">Поле: 37 гексов, 3 кольца</h3>
 <div class="two">
 <figure><svg id="board" viewBox="-252 -168 504 336" role="img" aria-label="Схема поля"></svg>
-<figcaption>Пример раскладки: Огонь (слева) против Смерти (справа). Ромбик вверху гекса — источник маны. Синий гекс — Река/Озеро, тайл Природы.</figcaption></figure>
+<figcaption>Пример раскладки: Огонь (слева) против Смерти (справа). Белые линии — границы колец, цифры — номера колец (центр — кольцо 0). Ромбик вверху гекса — источник маны. Синий гекс — Река/Озеро, тайл Природы.</figcaption></figure>
 <div>
 <ul>
 <li>Гексы стоят остриём вверх. <b>Город игрока 1 — на левом краю, игрока 2 — на правом.</b> Город — особый тайл с артом и цветом своей фракции.</li>
@@ -472,6 +472,22 @@ function drawRules() {
     if (t.src) { const d = s / 30; out += `<path d="M${x},${y - 25.8 * d}l${3 * d},${4.2 * d}l${-3 * d},${4.2 * d}l${-3 * d},${-4.2 * d}z" fill="#fff" stroke="#000"/>`; }
     if (lab) out += `<text x="${x}" y="${y + 5}" text-anchor="middle" class="t-b" style="fill:#fff;font-size:12px">${lab}</text>`;
   });
+  // ring boundaries: an edge between rings k and k+1 (or the board's rim) as a white line
+  const at = new Map(cells.map(([q, r]) => [pos(q, r).map(v => Math.round(v)).join(','), ring(q, r)]));
+  cells.forEach(([q, r]) => {
+    const [x, y] = pos(q, r), g = ring(q, r);
+    for (let k = 0; k < 6; k++) {
+      const m = Math.PI / 180 * (60 * k + 60), nb = at.get([x + SQ * s * Math.cos(m), y + SQ * s * Math.sin(m)].map(v => Math.round(v)).join(','));
+      if (nb !== undefined && nb <= g) continue;
+      const a0 = Math.PI / 180 * (60 * k + 30), a1 = a0 + Math.PI / 3;
+      out += `<line x1="${x + s * Math.cos(a0)}" y1="${y + s * Math.sin(a0)}" x2="${x + s * Math.cos(a1)}" y2="${y + s * Math.sin(a1)}" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+    }
+  });
+  [1, 2, 3].forEach(k => {   // ring numbers on the ray to the lower right
+    const [x, y] = pos(-k, k);
+    out += `<circle cx="${x + s * .42}" cy="${y + s * .3}" r="9" fill="#1a1816" stroke="#fff" stroke-width="1.5"/><text x="${x + s * .42}" y="${y + s * .3 + 4.5}" text-anchor="middle" class="t-b" style="fill:#fff;font-size:12px">${k}</text>`;
+  });
+  { const [x, y] = pos(-3, 3); out += `<text x="${x + s + 6}" y="${y + 5}" class="t-b">← номер кольца</text>`; }
   const [ax, ay] = pos(...A), [bx, by] = pos(...B);
   out += `<text x="${ax - s}" y="${ay - 3}" text-anchor="end" class="t-b">Игрок 1</text><text x="${ax - s}" y="${ay + 14}" text-anchor="end">Огонь</text>`
        + `<text x="${bx + s}" y="${by - 3}" class="t-b">Игрок 2</text><text x="${bx + s}" y="${by + 14}">Смерть</text>`;
