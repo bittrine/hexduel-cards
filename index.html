@@ -137,12 +137,31 @@ body.rv [data-cards],body.rv main{display:none}
 <p class="lead">Дуэль двух игроков на поле из 37 гексов. Побеждает тот, кто разрушит <b>город</b> соперника (20 HP, DEF 0). Лидер собирает ману и призывает юнитов, юниты держат источники маны и штурмуют город.</p>
 <p class="note">Правила по GDD v4.23 в том виде, в каком они работают в браузерном прототипе. Где прототип упрощает, это сказано в конце.</p>
 <p><a class="btn-play" href="https://bittrine.github.io/hexduel-play/" target="_blank" rel="noopener">Играть ↗</a></p>
-<nav class="toc"><a href="#r-fac">Фракции</a><a href="#r-setup">Подготовка</a><a href="#r-board">Поле</a><a href="#r-color">Цвет и родные тайлы</a><a href="#r-mana">Мана</a><a href="#r-turn">Ход</a><a href="#r-card">Карта</a><a href="#r-fight">Бой</a><a href="#r-range">Дальность</a><a href="#r-chain">Реакции</a><a href="#r-win">Победа</a><a href="#r-proto">Прототип</a></nav>
+<nav class="toc"><a href="#r-fac">Фракции</a><a href="#r-units">Юниты</a><a href="#r-setup">Подготовка</a><a href="#r-board">Поле</a><a href="#r-color">Цвет и родные тайлы</a><a href="#r-mana">Мана</a><a href="#r-turn">Ход</a><a href="#r-card">Карта</a><a href="#r-fight">Бой</a><a href="#r-range">Дальность</a><a href="#r-chain">Реакции</a><a href="#r-win">Победа</a><a href="#r-proto">Прототип</a></nav>
 
 <h3 id="r-fac">Фракции и цвета</h3>
 <p>В игре четыре цвета маны: <b>чёрный</b>, <b>белый</b>, <b>красный</b>, <b>зелёный</b>. Чистая фракция играет одним цветом, гибридная — двумя.</p>
 <div class="facs" id="facs-r"></div>
 <p>В прототипе играются четыре чистые фракции. Зеркальный матч (одна фракция у обоих) не разрешён. Гибридные фракции есть в каталоге карт, но в прототипе пока недоступны.</p>
+
+<h3 id="r-units">Юниты: Лидер, тиры и классы</h3>
+<p>У каждой фракции шесть видов юнитов: Лидер и пять карт колоды. Тир (T1, T2, Зверь) говорит, насколько юнит дорогой и сильный. Класс (DD или Танк) говорит, какая у него роль.</p>
+<div class="tw"><table>
+<tr><th></th><th>Цена</th><th>Население</th><th>Копий в колоде</th><th>Раны</th></tr>
+<tr><td><b>Лидер</b></td><td>не карта колоды</td><td>1</td><td>—</td><td>копятся</td></tr>
+<tr><td><b>T1</b> — первый тир</td><td>1–2 IM</td><td>1</td><td>до 5, все одинаковые</td><td>исцеляются в конце хода</td></tr>
+<tr><td><b>T2</b> — второй тир</td><td>4 IM + блок 1–2 PM</td><td>2–4</td><td>до 4, статы у копий разные</td><td>исцеляются в конце хода</td></tr>
+<tr><td><b>Зверь</b> (T3)</td><td>7 IM + блок 3 PM</td><td>4–6</td><td>до 2, статы у копий разные</td><td>копятся</td></tr>
+</table></div>
+<ul>
+<li><b>Лидер</b> (15 HP, DEF 2, ATK 0, SPD 1) — это ты на поле. Он начинает в своём городе, даёт 2 AP в фазе Лидера, призывает юнитов, колдует и добывает PM. Сам не атакует. Лидеры прототипа: Pyromancer (Огонь), Lich (Смерть), Druid (Природа), Saint (Свет).</li>
+<li><b>T1</b> — дешёвая пехота: по цене её можно выставить с первого хода, она занимает и держит источники.</li>
+<li><b>T2</b> — сильнее, но блокирует PM на всю свою жизнь. Пока юнит жив, эта PM не тратится.</li>
+<li><b>Зверь</b> — 18–26 HP, решает исход партии. Раны у Зверя не исцеляются, поэтому его можно сточить за несколько ходов.</li>
+<li><b>DD</b> (damage dealer, «дамагер») — класс урона: высокий ATK, мало HP, обычно SPD 2. Его задача — убивать и давить на город.</li>
+<li><b>Танк</b> — класс защиты: держит удар и место. У него больше HP или DEF, защитные способности (Rooted Defense, Sacred Ward), часто SPD 1.</li>
+<li>Так что «T1 DD» — дешёвый атакующий юнит (у Огня Berserker), а «T2 Танк» — дорогой защитник (у Света Hermit). В каждой фракции по одному юниту на каждое сочетание: T1 DD, T1 Танк, T2 DD, T2 Танк и Зверь.</li>
+</ul>
 
 <h3 id="r-setup">Подготовка к партии</h3>
 <ol class="steps">
@@ -455,7 +474,7 @@ function drawRules() {
   for (const c of outer) if (!lay.has(c + '')) lay.set(c + '', rest[ri++]);
   const duals = shuf(['wr', 'bw', 'rg', 'wg', 'bg', 'br']); let di = 0;
   let out = '<defs>';
-  cells.forEach(([q, r], i) => { const [x, y] = pos(q, r); out += `<clipPath id="hc${i}"><polygon points="${hexPts(x, y, s - 1, false)}"/></clipPath>`; });
+  cells.forEach(([q, r], i) => { const [x, y] = pos(q, r); out += `<clipPath id="hc${i}"><polygon points="${hexPts(x, y, s + .4, false)}"/></clipPath>`; });
   out += '</defs>';
   cells.forEach(([q, r], i) => {
     const [x, y] = pos(q, r), g = ring(q, r);
@@ -466,7 +485,8 @@ function drawRules() {
     else if (g === 1) t = T(duals[di++], true);
     else t = lay.get([q, r] + '');
     const art = t.town ? `img/town_${t.town}.webp` : t.k === 'river' ? 'img/g2.webp' : t.k ? `img/${t.k}.webp` : '';
-    out += `<polygon points="${hexPts(x, y, s - 1, false)}" fill="${t.k ? TC[t.k] : '#5b5762'}" stroke="#0009"/>`;
+    const fill = t.k ? TC[t.k] : '#5b5762';   // no seams between tiles: only the ring lines below
+    out += `<polygon points="${hexPts(x, y, s, false)}" fill="${fill}" stroke="${fill}" stroke-width=".8"/>`;
     if (art) out += `<image href="${art}" x="${x - s * SQ / 2}" y="${y - s}" width="${s * SQ}" height="${2 * s}" clip-path="url(#hc${i})" preserveAspectRatio="none" style="mix-blend-mode:multiply"/>`;
     if (t.town) out += `<polygon points="${hexPts(x, y, s - 2.5, false)}" fill="none" stroke="${t.town === 'fire' ? '#c8412b' : '#4a3d58'}" stroke-width="3"/>`;
     if (t.src) { const d = s / 30; out += `<path d="M${x},${y - 25.8 * d}l${3 * d},${4.2 * d}l${-3 * d},${4.2 * d}l${-3 * d},${-4.2 * d}z" fill="#fff" stroke="#000"/>`; }
