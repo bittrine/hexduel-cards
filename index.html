@@ -174,7 +174,7 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-board">Поле: 37 гексов, 3 кольца</h3>
 <div class="two">
 <figure><svg id="board" viewBox="-252 -168 504 336" role="img" aria-label="Схема поля"></svg>
-<figcaption>Пример раскладки: Огонь (слева) против Смерти (справа). Белые линии — границы колец, цифры — номера колец (центр — кольцо 0). Ромбик вверху гекса — источник маны. Синий гекс — Река/Озеро, тайл Природы.</figcaption></figure>
+<figcaption>Пример раскладки: Огонь (слева) против Смерти (справа). Белые линии — границы колец, цифры — номера колец (центр — кольцо 0). Кольцо 1 высветлено, кольцо 3 затемнено. Ромбик вверху гекса — источник маны. Синий гекс — Река/Озеро, тайл Природы.</figcaption></figure>
 <div>
 <ul>
 <li>Гексы стоят остриём вверх. <b>Город игрока 1 — на левом краю, игрока 2 — на правом.</b> Город — особый тайл с артом и цветом своей фракции.</li>
@@ -488,6 +488,8 @@ function drawRules() {
     const fill = t.k ? TC[t.k] : '#5b5762';   // no seams between tiles: only the ring lines below
     out += `<polygon points="${hexPts(x, y, s, false)}" fill="${fill}" stroke="${fill}" stroke-width=".8"/>`;
     if (art) out += `<image href="${art}" x="${x - s * SQ / 2}" y="${y - s}" width="${s * SQ}" height="${2 * s}" clip-path="url(#hc${i})" preserveAspectRatio="none" style="mix-blend-mode:multiply"/>`;
+    const tone = !t.town && {1: '#ffffff4d', 3: '#1a181685'}[g];   // ring tone: 1 light, 2 as is, 3 dark
+    if (tone) out += `<polygon points="${hexPts(x, y, s + .4, false)}" fill="${tone}"/>`;
     if (t.town) out += `<polygon points="${hexPts(x, y, s - 2.5, false)}" fill="none" stroke="${t.town === 'fire' ? '#c8412b' : '#4a3d58'}" stroke-width="3"/>`;
     if (t.src) { const d = s / 30; out += `<path d="M${x},${y - 25.8 * d}l${3 * d},${4.2 * d}l${-3 * d},${4.2 * d}l${-3 * d},${-4.2 * d}z" fill="#fff" stroke="#000"/>`; }
     if (lab) out += `<text x="${x}" y="${y + 5}" text-anchor="middle" class="t-b" style="fill:#fff;font-size:12px">${lab}</text>`;
