@@ -203,8 +203,8 @@ body.rv [data-cards],body.rv main{display:none}
 
 <h3 id="r-mana">Мана: источники, IM и PM</h3>
 <div class="mana">
-<div><img src="img/im_r.png" alt="" width="48" height="48"><b>IM — мгновенная</b><p>Приходит в начале хода и сгорает в конце. Ею платят за юнитов и заклинания.</p></div>
-<div><img src="img/pm_r.png" alt="" width="48" height="48"><b>PM — постоянная</b><p>Лидер добывает её на любом цветном гексе: 1 AP даёт +1 PM цвета этого гекса. PM копится от хода к ходу.</p></div>
+<div><img src="img/im_r.png?v=48" alt="" width="48" height="48"><b>IM — мгновенная</b><p>Приходит в начале хода и сгорает в конце. Ею платят за юнитов и заклинания.</p></div>
+<div><img src="img/pm_r.png?v=48" alt="" width="48" height="48"><b>PM — постоянная</b><p>Лидер добывает её на любом цветном гексе: 1 AP даёт +1 PM цвета этого гекса. PM копится от хода к ходу.</p></div>
 </div>
 <p><b>Источник маны</b> — тайл с белым ромбиком вверху. Если в начале твоего хода на нём стоит твой юнит, ты получаешь +1 IM цвета источника. С двухцветного источника приходит твой цвет, если он там есть. Несколько юнитов на одном источнике дают всё равно 1. Лидер на источнике IM не приносит, для него любой цветной гекс, источник или нет, — место добычи PM. Magma Lock Огня перекрывает источник на 3 хода.</p>
 <ul>
@@ -338,13 +338,15 @@ body.rv [data-cards],body.rv main{display:none}
 </div>
 </section>
 <dialog id="dlg"></dialog>
-<script src="cards.js"></script>
+<script src="cards.js?v=48"></script>
 <script>
 {
 const RAW = window.CARDS || {factions: [], cards: []};
 const HIDDEN = new Set(['inferno']);   // factions kept out of the viewer for now
 const ART_ALIAS = {'neutral.summon_elemental': 'art/neutral/mana_elemental.webp'};   // one art for the spell and its token
 for (const c of RAW.cards) if (!c.art && ART_ALIAS[c.id]) c.art = ART_ALIAS[c.id];
+const ART_V = '48';   // bump with every art / cards.js update: Pages and browsers cache files by name
+for (const c of RAW.cards) if (c.art) c.art += '?v=' + ART_V;
 const D = {factions: RAW.factions.filter(f => !HIDDEN.has(f.id)), cards: RAW.cards.filter(c => !HIDDEN.has(c.faction))};
 const FC = {fire:'#c8412b',nature:'#4f7d3a',light:'#b8901c',death:'#4a3d58',elves:'#2f8a73',order:'#8e1b1b',inferno:'#7a1f3b',myrkvid:'#5d6b2a',mountain_masters:'#8a5a2b',architects:'#3f4f86',neutral:'#77716a'};
 const FAC = Object.fromEntries(D.factions.map(f => [f.id, f]));
