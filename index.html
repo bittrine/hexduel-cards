@@ -213,7 +213,7 @@ body.rv [data-cards],body.rv main{display:none}
 <li><b>Ритуал</b> (1 AP): вся IM сливается в один цвет, минус 1.</li>
 <li><b>Generic</b> (серая цифра) оплачивается любым цветом.</li>
 </ul>
-<div class="ex"><b>Пример.</b> У Огня 2 красных IM и 3 красных PM. Dragonslayer стоит <span class="pip R">4</span> IM и блокирует <span class="pip R lock">2</span> PM. Лидер тратит 1 AP на «Открыть PM», затем 1 AP на призыв. 2 PM уходят в блок, недостающие 2 IM берутся из открытой PM. После этого AP кончились, и у игрока нет свободной PM.</div>
+<div class="ex"><b>Пример.</b> У Огня 2 красных IM и 3 красных PM. Dragonslayer стоит <span class="pip R"><span class="pipk">IM</span>4</span> (4 красных IM) и блокирует <span class="pip R lock"><span class="pipk">PM</span>2</span> (2 красные PM). Лидер тратит 1 AP на «Открыть PM», затем 1 AP на призыв. 2 PM уходят в блок, недостающие 2 IM берутся из открытой PM. После этого AP кончились, и у игрока нет свободной PM.</div>
 
 <h3 id="r-turn">Ход: три фазы</h3>
 <ol class="steps">
@@ -230,7 +230,7 @@ body.rv [data-cards],body.rv main{display:none}
 <figure class="cardfig" id="anat"></figure>
 <dl class="kv big">
 <dt>HP</dt><dd>здоровье</dd><dt>ATK</dt><dd>урон атаки</dd><dt>SPD</dt><dd>гексов за фазу движения</dd><dt>DEF</dt><dd>вычитается из каждого обычного удара по юниту</dd><dt>RNG</dt><dd>range, дальность атаки: 0, 1 или 2+</dd>
-<dt>Цена</dt><dd>кружки справа вверху: цвет и количество IM, PM в блоке обведена штрихом</dd><dt>×N</dt><dd>копий в колоде; у копий бывают разные статы, таблица — в открытой карте</dd>
+<dt>Цена</dt><dd>кружки справа вверху: «IM 4» — 4 IM этого цвета, «PM 2» в штриховой рамке — 2 PM в блоке</dd><dt>×N</dt><dd>копий в колоде; у копий бывают разные статы, таблица — в открытой карте</dd>
 </dl>
 </div>
 
@@ -240,7 +240,7 @@ body.rv [data-cards],body.rv main{display:none}
 <div><figure class="cardfig anat2" id="anat2"></figure><div id="anat2-cp"></div></div>
 <ol class="nl">
 <li><b>Тип карты</b> — Юнит. Бывают ещё Заклинание и Артефакт. У Лидера здесь написано «Лидер».</li>
-<li><b>Цена.</b> <span class="pip G">4</span> — 4 зелёных IM, их тратят при призыве. <span class="pip G lock"><span class="pipk">PM</span>2</span> в штриховой рамке — 2 зелёные PM, которые блокируются, пока Treant жив. Серый кружок означал бы generic, то есть ману любого цвета.</li>
+<li><b>Цена.</b> <span class="pip G"><span class="pipk">IM</span>4</span> — 4 зелёных IM, их тратят при призыве. <span class="pip G lock"><span class="pipk">PM</span>2</span> в штриховой рамке — 2 зелёные PM, которые блокируются, пока Treant жив. Серый кружок означал бы generic, то есть ману любого цвета.</li>
 <li><b>Имя</b> карты. Если есть русское имя, оно стоит строкой ниже.</li>
 <li><b>Слот, теги, копии.</b> «T2 · Танк» — тир и класс (см. «Юниты»). «Giant» — тег. Теги проверяют другие карты: например, Натиск Сурта не вытесняет [Giant]. «×4 (разные)» — в колоде до 4 копий, и статы у них отличаются.</li>
 <li><b>Статы</b> копии 1: <b>HP 4</b> — здоровье. <b>ATK 3</b> — урон атаки. <b>SPD 2</b> — до 2 гексов за фазу движения. <b>DEF 0</b> — вычитается из каждого удара. <b>RNG 1</b> — бьёт соседний гекс. <b>DEF в корнях 2</b> — особый стат этой карты, бонус DEF от Rooted Defense. Население (4 у Treant) на лице карты не пишется, его видно в открытой карте.</li>
@@ -360,7 +360,7 @@ const save = () => { try { localStorage.setItem('cardview', JSON.stringify(st));
 const pips = (o, cls, x = '') => Object.entries(o || {}).map(([k, n]) => `<span class="pip ${k} ${x}" title="${x ? 'PM блок' : esc(cls)} ${esc(k)}">${cls ? `<span class="pipk">${esc(cls)}</span>` : ''}${esc(n)}</span>`).join('');
 function costHtml(c) {
   if (!c) return '';
-  let h = pips(c.im, '') + pips(c.pm, 'PM') + pips(c.pm_lock, 'PM', 'lock');
+  let h = pips(c.im, 'IM') + pips(c.pm, 'PM') + pips(c.pm_lock, 'PM', 'lock');
   if (c.hp) h += `<span class="pip hp" title="оплата HP">${esc(c.hp)}HP</span>`;
   if (c.ap !== undefined) h += `<span class="pip ap" title="AP">${esc(c.ap)}AP</span>`;
   if (c.pm_one_of) h += c.pm_one_of.map(o => pips(o, 'PM')).join('<span class="pipk">/</span>');
