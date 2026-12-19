@@ -5,4 +5,4 @@
 Открыть: https://bittrine.github.io/hexduel-cards/
 
 `index.html` — исходник вьювера и правил (редактируется здесь). `cards.js` и `art/` собираются из репозитория `hexduel`:
-`python3 tools/cardview/build.py . <out>`, затем скопировать `<out>/cards.js` и `<out>/art` сюда. `img/` — тайлы и значки маны из `hexduel/assets`.
+`python3 tools/cardview/build.py . <out>`, затем скопировать `<out>/cards.js` и `<out>/art` сюда. `img/` — тайлы, города (`town_*.webp`, 256 px) и значки маны из `hexduel/assets`.

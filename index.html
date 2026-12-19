@@ -105,6 +105,10 @@ figure{margin:0}figcaption{color:var(--mute);font-size:14px;margin-top:6px}
 .cardfig .card{cursor:default;max-width:260px;margin:0 auto}
 .rw text{font:14px "Alegreya Sans",sans-serif;fill:var(--ink)}
 .rw .t-b{font-weight:700}
+.facs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin:12px 0}
+.fc{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:10px;padding:8px 12px;opacity:.7}
+.fc.on{opacity:1;outline:2px solid var(--acc)}.fc svg{flex:none;width:36px;height:40px}.fc span{display:block;color:var(--mute);font-size:14px}
+.btn-play{display:inline-block;padding:8px 18px;border-radius:18px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
 body.rv [data-cards],body.rv main{display:none}
 </style>
 </head>
@@ -130,42 +134,56 @@ body.rv [data-cards],body.rv main{display:none}
 <section id="rules" hidden>
 <div class="rw">
 <h2>Правила, коротко</h2>
-<p class="lead">Дуэль двух игроков на поле из 37 гексов. Побеждает тот, кто разрушит <b>город</b> соперника (20 HP, DEF 0). Лидер собирает ману и призывает юнитов, юниты держат источники и штурмуют город.</p>
-<p class="note">Правила по GDD v4.23 в том виде, в каком они работают в браузерном прототипе. Где прототип упрощает, это сказано отдельно.</p>
-<nav class="toc"><a href="#r-board">Поле</a><a href="#r-turn">Ход</a><a href="#r-mana">Мана</a><a href="#r-card">Карта</a><a href="#r-fight">Бой</a><a href="#r-range">Дальность</a><a href="#r-win">Победа</a></nav>
+<p class="lead">Дуэль двух игроков на поле из 37 гексов. Побеждает тот, кто разрушит <b>город</b> соперника (20 HP, DEF 0). Лидер собирает ману и призывает юнитов, юниты держат источники маны и штурмуют город.</p>
+<p class="note">Правила по GDD v4.23 в том виде, в каком они работают в браузерном прототипе. Где прототип упрощает, это сказано в конце.</p>
+<p><a class="btn-play" href="https://bittrine.github.io/hexduel-play/" target="_blank" rel="noopener">Играть ↗</a></p>
+<nav class="toc"><a href="#r-fac">Фракции</a><a href="#r-setup">Подготовка</a><a href="#r-board">Поле</a><a href="#r-color">Цвет и родные тайлы</a><a href="#r-mana">Мана</a><a href="#r-turn">Ход</a><a href="#r-card">Карта</a><a href="#r-fight">Бой</a><a href="#r-range">Дальность</a><a href="#r-chain">Реакции</a><a href="#r-win">Победа</a><a href="#r-proto">Прототип</a></nav>
+
+<h3 id="r-fac">Фракции и цвета</h3>
+<p>В игре четыре цвета маны: <b>чёрный</b>, <b>белый</b>, <b>красный</b>, <b>зелёный</b>. Чистая фракция играет одним цветом, гибридная — двумя.</p>
+<div class="facs" id="facs-r"></div>
+<p>В прототипе играются четыре чистые фракции. Зеркальный матч (одна фракция у обоих) не разрешён. Гибридные фракции есть в каталоге карт, но в прототипе пока недоступны.</p>
+
+<h3 id="r-setup">Подготовка к партии</h3>
+<ol class="steps">
+<li><b>Фракция</b><span>Каждый игрок выбирает свою фракцию. В сетевой игре хозяин выбирает первым и создаёт комнату, гость выбирает, зайдя по ссылке.</span></li>
+<li><b>Драфт нейтральных карт</b><span>Из 10 нейтральных карт игроки по очереди берут по 4, «змейкой»: 1-2-2-1-1-2-2-1.</span></li>
+<li><b>Колода</b><span>Ровно 30 карт: T1 DD до 5, T1 Танк до 5, T2 DD до 4, T2 Танк до 4, Зверь до 2, заклинаний своей фракции до 8 (из пула в 20), нейтральных из драфта до 4. «Стандартная колода»: 18 юнитов (4/4/4/4/2), первые 8 заклинаний пула и 4 нейтральные.</span></li>
+<li><b>Старт</b><span>Поле раскладывается случайно (см. ниже). Лидер стоит в своём городе. Каждый берёт 4 карты, первого игрока определяет жребий.</span></li>
+</ol>
 
 <h3 id="r-board">Поле: 37 гексов, 3 кольца</h3>
 <div class="two">
-<figure><svg id="board" viewBox="-200 -200 400 400" role="img" aria-label="Схема поля"></svg>
-<figcaption>Образец раскладки для Огня (красный) против Смерти (лиловый). Точка на гексе означает источник маны.</figcaption></figure>
+<figure><svg id="board" viewBox="-252 -168 504 336" role="img" aria-label="Схема поля"></svg>
+<figcaption>Пример раскладки: Огонь (слева) против Смерти (справа). Ромбик вверху гекса — источник маны. Синий гекс — Река/Озеро, тайл Природы.</figcaption></figure>
 <div>
 <ul>
-<li><b>Города</b> стоят на противоположных краях. В начале игры Лидер стоит в своём городе.</li>
-<li><b>Центр — Руины</b>: маны не даёт, призывать туда нельзя.</li>
-<li><b>Кольцо 1</b> — шесть общих двухцветных источников. За них идёт главная борьба.</li>
-<li><b>Кольца 2–3</b> — родные тайлы обеих фракций (по 5 источников и 3 пустых) и остаток общего пула, всё вперемешку.</li>
-<li>Источник даёт +1 IM каждый ход, пока на нём стоит твой юнит.</li>
-<li>На одном гексе у игрока может стоять не больше <b>8 населения</b>: Лидер 1, у юнитов число указано на карте (T1 обычно 1, T2 обычно 2). Враги на одном гексе не стоят, кроме атак с Range 0.</li>
+<li>Гексы стоят остриём вверх. <b>Город игрока 1 — на левом краю, игрока 2 — на правом.</b> Город — особый тайл с артом и цветом своей фракции.</li>
+<li><b>Центр — Руины</b>: бесцветный гекс, маны не даёт, призывать туда нельзя.</li>
+<li><b>Кольцо 1</b> — всегда шесть общих двухцветных источников, в случайном порядке. За них идёт главная борьба.</li>
+<li><b>Родные земли.</b> У каждой фракции пачка из 8 родных тайлов: 5 источников и 3 пустых. Она ложится на 8 случайных гексов из 13 своей половины колец 2–3 (те, что ближе к своему городу). Перед раскладкой игроки обмениваются одним случайным источником, поэтому один чужой источник оказывается у тебя, а твой у соперника.</li>
+<li>Оставшиеся гексы колец 2–3 (включая два равноудалённых от городов) занимает общий пул: по три тайла каждого цвета, у не играющих в партии цветов один из трёх — источник.</li>
+<li>На одном гексе у игрока может стоять не больше <b>8 населения</b>: Лидер 1, у юнитов число указано на карте (T1 обычно 1, T2 обычно 2).</li>
 </ul>
 </div>
 </div>
 
-<h3 id="r-turn">Ход: три фазы</h3>
-<ol class="steps">
-<li><b>Начало хода</b><span>+1 IM от города (в первый ход каждого игрока +2), +1 IM за каждый твой источник под юнитом. Добор 1 карты. Юниты разворачиваются.</span></li>
-<li><b>Фаза Лидера</b><span>2 AP. Каждое действие стоит 1 AP: шаг Лидера на соседний гекс, призыв юнита, заклинание, добыча PM, способность Лидера, «Открыть PM», Ритуал. Алхимия AP не тратит.</span></li>
-<li><b>Фаза движения</b><span>Каждый юнит идёт до SPD гексов. Сквозь врагов пройти нельзя (летающие перелетают).</span></li>
-<li><b>Фаза боя</b><span>Каждый юнит атакует один раз и поворачивается (тап). Цель — юнит, Лидер или город.</span></li>
-<li><b>Конец хода</b><span>Сгорает несыгранная IM. Раны юнитов T1 и T2 исцеляются, Звери раны копят. Юниты Range 0 отходят с вражеского гекса.</span></li>
-</ol>
-<p>Юнита призывают на гекс рядом с Лидером. Он ходит и бьёт только со следующего своего хода. Стартовая рука — 4 карты, предела руки нет.</p>
+<h3 id="r-color">Цвет и родные тайлы</h3>
+<ul>
+<li>У каждого тайла, кроме Руин, есть цвет: один или два. Цвет виден по тонировке тайла, палитра — в разделе «Фракции».</li>
+<li><b>Родной тайл</b> — тайл ровно цвета твоей фракции: для Огня красный, для Смерти чёрный, для Света белый, для Природы зелёный (Лес или Река/Озеро). Двухцветный тайл родным для чистой фракции не считается, но его цвет она использовать может.</li>
+<li>На родном тайле юниты <b>Огня и Света получают +1 SPD</b>. Природа опирается на подтипы своих тайлов: Shapeshifter She-bear в Лесу ходит на 3, Rusalka и многие заклинания Природы работают на Лесе или Реке. Заклинание Смерти Eclipse отключает эти бонусы у врага.</li>
+<li>Цвет гекса решает, какую PM добывает на нём Лидер (см. «Мана»), и какую IM даёт источник.</li>
+</ul>
 
-<h3 id="r-mana">Мана: IM и PM</h3>
+<h3 id="r-mana">Мана: источники, IM и PM</h3>
 <div class="mana">
 <div><img src="img/im_r.png" alt="" width="48" height="48"><b>IM — мгновенная</b><p>Приходит в начале хода и сгорает в конце. Ею платят за юнитов и заклинания.</p></div>
-<div><img src="img/pm_r.png" alt="" width="48" height="48"><b>PM — постоянная</b><p>Лидер добывает её, стоя на цветном гексе: 1 AP даёт +1 PM этого цвета. PM копится от хода к ходу.</p></div>
+<div><img src="img/pm_r.png" alt="" width="48" height="48"><b>PM — постоянная</b><p>Лидер добывает её на любом цветном гексе: 1 AP даёт +1 PM цвета этого гекса. PM копится от хода к ходу.</p></div>
 </div>
+<p><b>Источник маны</b> — тайл с белым ромбиком вверху. Если в начале твоего хода на нём стоит твой юнит, ты получаешь +1 IM цвета источника. С двухцветного источника приходит твой цвет, если он там есть. Несколько юнитов на одном источнике дают всё равно 1. Лидер на источнике IM не приносит, для него любой цветной гекс, источник или нет, — место добычи PM. Magma Lock Огня перекрывает источник на 3 хода.</p>
 <ul>
+<li><b>Город</b> каждый ход даёт +1 IM цвета фракции, в первый ход игрока +2. В городе Лидер тоже может добывать PM.</li>
 <li><b>Открыть PM</b> (1 AP): до конца хода PM можно тратить как IM, если IM не хватает.</li>
 <li><b>Блок PM</b> (рамка из штрихов на цене): юниты T2 и Звери на всю свою жизнь блокируют PM. Когда юнит погибает, PM освобождается.</li>
 <li><b>Алхимия</b> (0 AP): 2 IM одного цвета превращаются в 1 IM другого.</li>
@@ -173,6 +191,16 @@ body.rv [data-cards],body.rv main{display:none}
 <li><b>Generic</b> (серая цифра) оплачивается любым цветом.</li>
 </ul>
 <div class="ex"><b>Пример.</b> У Огня 2 красных IM и 3 красных PM. Dragonslayer стоит <span class="pip R">4</span> IM и блокирует <span class="pip R lock">2</span> PM. Лидер тратит 1 AP на «Открыть PM», затем 1 AP на призыв. 2 PM уходят в блок, недостающие 2 IM берутся из открытой PM. После этого AP кончились, и у игрока нет свободной PM.</div>
+
+<h3 id="r-turn">Ход: три фазы</h3>
+<ol class="steps">
+<li><b>Начало хода</b><span>Приход IM: город и источники под твоими юнитами. Добор 1 карты. Юниты разворачиваются.</span></li>
+<li><b>Фаза Лидера</b><span>2 AP. Каждое действие стоит 1 AP: шаг Лидера на соседний гекс, призыв юнита, заклинание, добыча PM, способность Лидера, «Открыть PM», Ритуал. Алхимия AP не тратит.</span></li>
+<li><b>Фаза движения</b><span>Каждый юнит идёт до SPD гексов. Сквозь врагов пройти нельзя (летающие перелетают). Местность на стоимость хода не влияет.</span></li>
+<li><b>Фаза боя</b><span>Каждый юнит атакует один раз и поворачивается (тап). Цель — юнит, Лидер или город.</span></li>
+<li><b>Конец хода</b><span>Сгорает несыгранная IM. Раны юнитов T1 и T2 исцеляются, Звери раны копят. Ближние юниты, зашедшие на вражеский гекс, отходят.</span></li>
+</ol>
+<p>Юнита призывают на свободный гекс рядом с Лидером (не на Руины). Он ходит и бьёт только со следующего своего хода. Предела руки нет. Пустая колода ничем не грозит: карта просто не добирается.</p>
 
 <h3 id="r-card">Как читать карту</h3>
 <div class="two">
@@ -191,18 +219,34 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-range">Дальность</h3>
 <figure><svg id="ranges" viewBox="0 0 660 230" role="img" aria-label="Схема дальности"></svg><figcaption>Чёрная точка — атакующий, красные гексы — куда он достаёт.</figcaption></figure>
 <ul>
-<li><b>Range 0</b>: юнит заходит на гекс врага в фазе движения и бьёт там. Контратакует только тех, кто стоит на его гексе, и врагов Range 1 рядом. В конце хода отходит на гекс, с которого зашёл.</li>
-<li><b>Range 1</b>: бьёт соседний гекс и отвечает соседям.</li>
+<li><b>Range 0</b>: юнит заходит на гекс врага в фазе движения и бьёт там. Контратакует только тех, кто стоит на его гексе, и врагов Range 1 рядом.</li>
+<li><b>Range 1</b>: бьёт соседний гекс и отвечает соседям. Может, как и Range 0, зайти на гекс врага и драться там.</li>
 <li><b>Range 2 и больше</b>: бьёт на расстоянии от 1 до R. Ближний юнит, атакованный издалека, ответить не может.</li>
+<li>Если враг на гексе пережил бой, зашедший юнит в конце хода отходит на гекс, с которого зашёл (последний на своём пути).</li>
 </ul>
 <div class="ex"><b>Пример Range 0.</b> Вампир (3 HP, ATK 3, Range 0) входит на гекс Iron Wrath (Range 1) и бьёт на 3: Iron Wrath 4 → 1. Range 1 дотягивается до своего гекса, поэтому ответ 2: Вампир 3 → 1. В конце хода Вампир возвращается назад.</div>
+
+<h3 id="r-chain">Реакции: цепочка</h3>
+<ul>
+<li>Действие, на которое соперник может ответить (атака, заклинание, способность, активация), не срабатывает сразу: оно становится звеном цепочки, и ход ответа переходит к сопернику.</li>
+<li>Ответить можно энчантом, лежащим на столе (ручные энчанты Света: Lay on Hands, Miracle of Faith и другие), а в фазе боя соперника ещё и тап-реакцией юнита (Cleric, Hermit, Exorcist). Или спасовать.</li>
+<li>После двух пасов подряд цепочка разрешается с конца. Звено, чья цель исчезла, сгорает без оплаты. Если ответить нечем, пас ставится сам и окна нет.</li>
+<li>Защита за тап без выбора (Rooted Defense у Treant, Sacred Ward у War Monk) включается сама, если юнит не повёрнут.</li>
+</ul>
 
 <h3 id="r-win">Победа и смерть Лидера</h3>
 <ul>
 <li>Город разрушен (0 HP) — его владелец проиграл.</li>
-<li>Если Лидер погиб, у игрока нет AP: призывать и колдовать нельзя. Есть 3 своих хода, чтобы ввести запасного Лидера (3 PM цветов фракции). Если не успел, это поражение.</li>
+<li>Лидер: 15 HP, DEF 2. Если Лидер погиб, у игрока нет AP: призывать и колдовать нельзя. По GDD есть 3 своих хода, чтобы ввести запасного Лидера. В прототипе запасного Лидера нет, поэтому смерть Лидера означает поражение через 3 хода.</li>
 </ul>
-<p class="note">Упрощения прототипа: руки открыты, на ход соперника ничего не разыгрывается, у Лидера нет класса, запасного Лидера в колоде нет (смерть Лидера = поражение через 3 хода), дальность заклинаний считается от Лидера, местность не влияет на движение.</p>
+
+<h3 id="r-proto">Упрощения прототипа</h3>
+<ul class="note">
+<li>Руки открыты. На ходу соперника играются только энчанты со стола и тап-реакции юнитов, мгновенных заклинаний из руки нет.</li>
+<li>У Лидера нет класса (Маг / Воин / Правитель), запасного Лидера в колоде нет.</li>
+<li>Дальность заклинаний считается от Лидера. Местность не меняет стоимость движения.</li>
+<li>Спорные места текстов карт прочитаны одним способом. Список прочтений ведётся в документации прототипа.</li>
+</ul>
 </div>
 </section>
 <dialog id="dlg"></dialog>
@@ -386,29 +430,62 @@ function hexPts(x, y, s, flat) {
 }
 function drawRules() {
   if (drawn) return; drawn = true;
-  // board: flat-top axial, cities north/south
-  const R_ = '#e0201b', B_ = '#c9b8de', s = 30, cells = [];
+  // board: same frame as the game — the core's flat-top axial grid turned 90°: pointy-top hexes, city A left, city B right
+  const TC = {b:'#c9b8de',w:'#f4e7c5',r:'#e0201b',g:'#6fcf6a',wr:'#ff8a12',rg:'#8a5a32',bw:'#9c9c9c',wg:'#b5d334',br:'#9b1730',bg:'#1f5a2e',river:'#6cb8e0'};
+  const s = 30, SQ = Math.sqrt(3), cells = [];
   for (let q = -3; q <= 3; q++) for (let r = Math.max(-3, -q - 3); r <= Math.min(3, -q + 3); r++) cells.push([q, r]);
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const ring = (q, r) => Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r));
-  const duals = ['#ff8a12', '#9c9c9c', '#8a5a32', '#b5d334', '#5d6b2a', '#7a1f3b'];
-  let di = 0, out = '';
-  const imgOf = {[R_]: 'r', [B_]: 'b', '#ff8a12': 'wr', '#9c9c9c': 'bw', '#8a5a32': 'rg', '#b5d334': 'wg', '#5d6b2a': 'bg', '#7a1f3b': 'br', '#f4e7c5': 'w', '#6fcf6a': 'g'};
-  for (const [q, r] of cells) {
-    const x = s * 1.5 * q, y = s * Math.sqrt(3) * (r + q / 2), g = ring(q, r);
-    let fill, src = false, lab = '';
-    if (g === 0) { fill = '#6b6560'; lab = 'Руины'; }
-    else if (q === 0 && r === -3) { fill = R_; lab = 'Город'; }
-    else if (q === 0 && r === 3) { fill = B_; lab = 'Город'; }
-    else if (g === 1) { fill = duals[di++]; src = true; }
-    else { const v = rnd(); fill = v < .36 ? R_ : v < .72 ? B_ : v < .86 ? '#f4e7c5' : '#6fcf6a'; src = rnd() < .62; }
-    const im = imgOf[fill];
-    out += `<polygon points="${hexPts(x, y, s - 1, true)}" fill="${fill}" stroke="#0006"/>`;
-    if (im) out += `<image href="img/${im}.webp" x="${x - s * .9}" y="${y - s * .9}" width="${s * 1.8}" height="${s * 1.8}" opacity=".55" style="mix-blend-mode:multiply"/>`;
-    if (src) out += `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#000"/>`;
+  const pos = (q, r, k = s) => [k * SQ * (r + q / 2), -k * 1.5 * q];
+  const dist = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[0] + a[1] - b[0] - b[1]));
+  const ring = (q, r) => dist([q, r], [0, 0]);
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // generator as in hexduel core/src/board.cpp, Fire (A) vs Death (B)
+  const T = (k, src) => ({k, src});
+  const pack = k => [...Array(5)].map(() => T(k, true)).concat([...Array(3)].map(() => T(k, false)));
+  const pa = pack('r'), pb = pack('b');
+  const rest = [T('r', false), T('r', false), T('r', false), T('b', false), T('b', false), T('b', false),
+                T('w', true), T('w', false), T('w', false), T('g', true), T('g', false), T('river', false)];
+  [pa[0], pb[0]] = [pb[0], pa[0]];   // the trade: one source each way
+  const A = [0, -3], B = [0, 3], lay = new Map();
+  const outer = shuf(cells.filter(c => ring(...c) >= 2 && dist(c, A) && dist(c, B)));
+  const half = h => shuf(outer.filter(c => h ? dist(c, B) < dist(c, A) : dist(c, A) < dist(c, B)));
+  half(0).slice(0, 8).forEach((c, i) => lay.set(c + '', pa[i]));
+  half(1).slice(0, 8).forEach((c, i) => lay.set(c + '', pb[i]));
+  shuf(rest); let ri = 0;
+  for (const c of outer) if (!lay.has(c + '')) lay.set(c + '', rest[ri++]);
+  const duals = shuf(['wr', 'bw', 'rg', 'wg', 'bg', 'br']); let di = 0;
+  let out = '<defs>';
+  cells.forEach(([q, r], i) => { const [x, y] = pos(q, r); out += `<clipPath id="hc${i}"><polygon points="${hexPts(x, y, s - 1, false)}"/></clipPath>`; });
+  out += '</defs>';
+  cells.forEach(([q, r], i) => {
+    const [x, y] = pos(q, r), g = ring(q, r);
+    let t, lab = '';
+    if (g === 0) t = {k: null}, lab = 'Руины';
+    else if (q === A[0] && r === A[1]) t = {town: 'fire', k: 'r'};
+    else if (q === B[0] && r === B[1]) t = {town: 'death', k: 'b'};
+    else if (g === 1) t = T(duals[di++], true);
+    else t = lay.get([q, r] + '');
+    const art = t.town ? `img/town_${t.town}.webp` : t.k === 'river' ? 'img/g2.webp' : t.k ? `img/${t.k}.webp` : '';
+    out += `<polygon points="${hexPts(x, y, s - 1, false)}" fill="${t.k ? TC[t.k] : '#5b5762'}" stroke="#0009"/>`;
+    if (art) out += `<image href="${art}" x="${x - s * SQ / 2}" y="${y - s}" width="${s * SQ}" height="${2 * s}" clip-path="url(#hc${i})" preserveAspectRatio="none" style="mix-blend-mode:multiply"/>`;
+    if (t.town) out += `<polygon points="${hexPts(x, y, s - 2.5, false)}" fill="none" stroke="${t.town === 'fire' ? '#c8412b' : '#4a3d58'}" stroke-width="3"/>`;
+    if (t.src) { const d = s / 30; out += `<path d="M${x},${y - 25.8 * d}l${3 * d},${4.2 * d}l${-3 * d},${4.2 * d}l${-3 * d},${-4.2 * d}z" fill="#fff" stroke="#000"/>`; }
     if (lab) out += `<text x="${x}" y="${y + 5}" text-anchor="middle" class="t-b" style="fill:#fff;font-size:12px">${lab}</text>`;
-  }
+  });
+  const [ax, ay] = pos(...A), [bx, by] = pos(...B);
+  out += `<text x="${ax - s}" y="${ay - 3}" text-anchor="end" class="t-b">Игрок 1</text><text x="${ax - s}" y="${ay + 14}" text-anchor="end">Огонь</text>`
+       + `<text x="${bx + s}" y="${by - 3}" class="t-b">Игрок 2</text><text x="${bx + s}" y="${by + 14}">Смерть</text>`;
   document.getElementById('board').innerHTML = out;
+
+  // factions: tile colour, leader, playable in the prototype
+  const LEAD = {fire:'Pyromancer',death:'Lich',nature:'Druid',light:'Saint'}, KEY = {B:'b',W:'w',R:'r',G:'g'};
+  const CRU = {B:'чёрный',W:'белый',R:'красный',G:'зелёный'};
+  const tkey = f => { const k = f.colors.map(c => KEY[c]); return k.length < 2 ? k[0] : ['bw','br','bg','wr','wg','rg'].find(x => x.includes(k[0]) && x.includes(k[1])); };
+  document.getElementById('facs-r').innerHTML = D.factions.filter(f => f.colors.length).sort((a, b) => a.colors.length - b.colors.length).map(f => {
+    const k = tkey(f);
+    return `<div class="fc${LEAD[f.id] ? ' on' : ''}"><svg viewBox="-18 -20 36 40" width="36" height="40"><clipPath id="fh-${k}"><polygon points="${hexPts(0, 0, 19, false)}"/></clipPath><polygon points="${hexPts(0, 0, 19, false)}" fill="${TC[k]}"/><image href="img/${k}.webp" x="-16.5" y="-19" width="33" height="38" clip-path="url(#fh-${k})" preserveAspectRatio="none" style="mix-blend-mode:multiply"/></svg>
+<div><b>${esc(f.name_ru)}</b><span>${f.colors.map(c => CRU[c]).join(' + ')}${LEAD[f.id] ? ' · Лидер ' + LEAD[f.id] + ' · <i>в прототипе</i>' : ''}</span></div></div>`;
+  }).join('');
 
   // card anatomy: a real card face
   const ex = D.cards.find(c => c.id === 'fire.dragonslayer');
@@ -428,8 +505,8 @@ ${hx(150, 105, '#c8412b', 'Iron Wrath', '4 HP · ATK 2 · DEF 0', 'после б
     const cx = 110 + i * 220, cy = 110, ss = 13;
     for (let q = -3; q <= 3; q++) for (let r = Math.max(-3, -q - 3); r <= Math.min(3, -q + 3); r++) {
       const d = ring(q, r), hit = R === 0 ? d === 0 : R === 1 ? d === 1 : d >= 1 && d <= R;
-      const x = cx + ss * 1.5 * q, y = cy + ss * Math.sqrt(3) * (r + q / 2);
-      rg += `<polygon points="${hexPts(x, y, ss - 1, true)}" fill="${hit ? '#8e1b1b' : 'none'}" fill-opacity=".55" stroke="currentColor" stroke-opacity=".35"/>`;
+      const x = cx + ss * Math.sqrt(3) * (r + q / 2), y = cy - ss * 1.5 * q;
+      rg += `<polygon points="${hexPts(x, y, ss - 1, false)}" fill="${hit ? '#8e1b1b' : 'none'}" fill-opacity=".55" stroke="currentColor" stroke-opacity=".35"/>`;
       if (d === 0) rg += `<circle cx="${x}" cy="${y}" r="6" fill="#1a1816" stroke="#fff" stroke-width="2"/>`;
     }
     rg += `<text x="${cx}" y="222" text-anchor="middle" class="t-b">${t}</text>`;
