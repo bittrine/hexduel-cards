@@ -54,7 +54,7 @@ main{padding:18px max(16px,4vw) 48px}
 .st{display:flex;gap:4px;flex-wrap:wrap}
 .st span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:var(--bg)}
 .st span b{font-weight:700}
-.pip{min-width:22px;height:22px;border-radius:11px;display:inline-grid;place-items:center;font-size:13px;font-weight:700;padding:0 6px;border:1px solid #0004;box-shadow:0 1px 2px #0003}
+.pip{min-width:22px;height:22px;border-radius:11px;display:inline-grid;grid-auto-flow:column;place-items:center;font-size:13px;font-weight:700;padding:0 6px;border:1px solid #0004;box-shadow:0 1px 2px #0003}
 .W{background:#f3ead2;color:#3b3220}.B{background:#2a2430;color:#eee}.R{background:#c8412b;color:#fff}.G{background:#4f7d3a;color:#fff}.any{background:#9a958d;color:#fff}.hp{background:#7a1020;color:#fff}.ap{background:#e6e2da;color:#222}
 .pip.lock{border:2px dashed #000a;box-shadow:none}.pipk{font-size:11px;font-weight:700;margin-right:1px}
 #empty{text-align:center;color:var(--mute);padding:40px 0}
@@ -104,6 +104,9 @@ figure{margin:0}figcaption{color:var(--mute);font-size:14px;margin-top:6px}
 .kv.big{font-size:16px;gap:6px 14px}
 .cardfig .card{cursor:default;max-width:260px;margin:0 auto}
 .rw text{font:14px "Alegreya Sans",sans-serif;fill:var(--ink)}
+.nb{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1a1816;color:#fff;font:700 12px "Alegreya Sans",sans-serif;font-style:normal;margin-right:5px;vertical-align:middle;flex:none;outline:2px solid #fff}
+.anat2 .txt{-webkit-line-clamp:unset;display:block}.anat2 .card{max-width:340px}
+.nl{padding-left:24px}.nl>li{margin:8px 0}.nl ul{margin-top:4px}
 .rw .t-b{font-weight:700}
 .facs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin:12px 0}
 .fc{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:10px;padding:8px 12px;opacity:.7}
@@ -137,7 +140,7 @@ body.rv [data-cards],body.rv main{display:none}
 <p class="lead">Дуэль двух игроков на поле из 37 гексов. Побеждает тот, кто разрушит <b>город</b> соперника (20 HP, DEF 0). Лидер собирает ману и призывает юнитов, юниты держат источники маны и штурмуют город.</p>
 <p class="note">Правила по GDD v4.23 в том виде, в каком они работают в браузерном прототипе. Где прототип упрощает, это сказано в конце.</p>
 <p><a class="btn-play" href="https://bittrine.github.io/hexduel-play/" target="_blank" rel="noopener">Играть ↗</a></p>
-<nav class="toc"><a href="#r-fac">Фракции</a><a href="#r-units">Юниты</a><a href="#r-setup">Подготовка</a><a href="#r-board">Поле</a><a href="#r-color">Цвет и родные тайлы</a><a href="#r-mana">Мана</a><a href="#r-turn">Ход</a><a href="#r-card">Карта</a><a href="#r-fight">Бой</a><a href="#r-range">Дальность</a><a href="#r-chain">Реакции</a><a href="#r-win">Победа</a><a href="#r-proto">Прототип</a></nav>
+<nav class="toc"><a href="#r-fac">Фракции</a><a href="#r-units">Юниты</a><a href="#r-setup">Подготовка</a><a href="#r-board">Поле</a><a href="#r-color">Цвет и родные тайлы</a><a href="#r-mana">Мана</a><a href="#r-turn">Ход</a><a href="#r-card">Карта</a><a href="#r-anat">Разбор карты</a><a href="#r-fight">Бой</a><a href="#r-range">Дальность</a><a href="#r-chain">Реакции</a><a href="#r-win">Победа</a><a href="#r-proto">Прототип</a></nav>
 
 <h3 id="r-fac">Фракции и цвета</h3>
 <p>В игре четыре цвета маны: <b>чёрный</b>, <b>белый</b>, <b>красный</b>, <b>зелёный</b>. Чистая фракция играет одним цветом, гибридная — двумя.</p>
@@ -228,6 +231,27 @@ body.rv [data-cards],body.rv main{display:none}
 <dt>HP</dt><dd>здоровье</dd><dt>ATK</dt><dd>урон атаки</dd><dt>SPD</dt><dd>гексов за фазу движения</dd><dt>DEF</dt><dd>вычитается из каждого обычного удара по юниту</dd><dt>RNG</dt><dd>дальность атаки: 0, 1 или 2+</dd>
 <dt>Цена</dt><dd>кружки справа вверху: цвет и количество IM, PM в блоке обведена штрихом</dd><dt>×N</dt><dd>копий в колоде; у копий бывают разные статы, таблица — в открытой карте</dd>
 </dl>
+</div>
+
+<h3 id="r-anat">Разбор карты: Treant</h3>
+<p>Treant — одна из самых нагруженных карт прототипа: юнит T2 с блоком PM, четырьмя разными копиями, двумя пассивами и реакцией. Цифры на карте совпадают с пунктами справа.</p>
+<div class="two">
+<div><figure class="cardfig anat2" id="anat2"></figure><div id="anat2-cp"></div></div>
+<ol class="nl">
+<li><b>Тип карты</b> — Юнит. Бывают ещё Заклинание и Артефакт. У Лидера здесь написано «Лидер».</li>
+<li><b>Цена.</b> <span class="pip G">4</span> — 4 зелёных IM, их тратят при призыве. <span class="pip G lock"><span class="pipk">PM</span>2</span> в штриховой рамке — 2 зелёные PM, которые блокируются, пока Treant жив. Серый кружок означал бы generic, то есть ману любого цвета.</li>
+<li><b>Имя</b> карты. Если есть русское имя, оно стоит строкой ниже.</li>
+<li><b>Слот, теги, копии.</b> «T2 · Танк» — тир и класс (см. «Юниты»). «Giant» — тег. Теги проверяют другие карты: например, Натиск Сурта не вытесняет [Giant]. «×4 (разные)» — в колоде до 4 копий, и статы у них отличаются.</li>
+<li><b>Статы</b> копии 1: <b>HP 4</b> — здоровье. <b>ATK 3</b> — урон атаки. <b>SPD 2</b> — до 2 гексов за фазу движения. <b>DEF 0</b> — вычитается из каждого удара. <b>RNG 1</b> — бьёт соседний гекс. <b>DEF в корнях 2</b> — особый стат этой карты, бонус DEF от Rooted Defense. Население (4 у Treant) на лице карты не пишется, его видно в открытой карте.</li>
+<li><b>Текст способностей.</b> В скобках после имени стоит вид способности:
+<ul>
+<li><b>Пассив</b> работает всегда, без действий игрока. «Живая роща»: гекс Treant и соседние гексы считаются Лесом для твоих юнитов. Entangle: в конце любой фазы движения враги рядом с Treant получают Root.</li>
+<li><b>Реакция / Instant</b> срабатывает в ответ на действие соперника. Rooted Defense: неповёрнутый Treant, которого атакуют в ход соперника, поворачивается и получает +DEF до конца фазы боя. Выбора здесь нет, поэтому игра делает это сама.</li>
+<li><b>Актив</b> (у Treant его нет) игрок включает сам. Цена пишется в скобках: «Тап» — вместо атаки, «AP» — из действий Лидера, мана. Пример: Cleric, «Заступничество (Актив, Тап, Range 1)» — союзник рядом лечится на 3.</li>
+<li><b>Авто-шифт</b> и триггеры («когда…», «в конце…») срабатывают сами по своему условию. Пример: Ghoul превращается в Зверя, когда рядом кто-то погибает.</li>
+</ul></li>
+<li><b>Копии.</b> Таблица под картой показывает статы каждой копии. У копий 3–4 Treant другие HP, ATK и бонус корней. Нужные копии выбирают при сборке колоды.</li>
+</ol>
 </div>
 
 <h3 id="r-fight">Бой: урон и контратака</h3>
@@ -528,6 +552,18 @@ function drawRules() {
   // card anatomy: a real card face
   const ex = D.cards.find(c => c.id === 'fire.dragonslayer');
   if (ex) document.getElementById('anat').innerHTML = cardHtml(ex, -1).replace('<button', '<div').replace(/<\/button>$/, '</div>');
+
+  // card breakdown: Treant with numbered markers
+  const tr = D.cards.find(c => c.id === 'nature.treant');
+  if (tr) {
+    const nb = n => `<i class="nb">${n}</i>`;
+    let h = cardHtml(tr, -1).replace('<button', '<div').replace(/<\/button>$/, '</div>');
+    h = h.replace('<span class="tag">', '<span class="tag">' + nb(1)).replace('<span class="cost">', '<span class="cost">' + nb(2))
+         .replace('<h3>', '<h3>' + nb(3)).replace('<div class="meta">', '<div class="meta">' + nb(4))
+         .replace('<div class="st">', '<div class="st">' + nb(5)).replace('<div class="txt">', '<div class="txt">' + nb(6));
+    document.getElementById('anat2').innerHTML = h;
+    document.getElementById('anat2-cp').innerHTML = `<p class="note">${nb(7)} Копии Treant</p>` + copiesTable(tr);
+  }
 
   // fight
   const hx = (x, y, col, name, l1, l2) => `<polygon points="${hexPts(x, y, 70, false)}" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="3"/>
