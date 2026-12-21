@@ -180,7 +180,7 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-board">Поле: 37 гексов, 3 кольца</h3>
 <div class="two">
 <figure><svg id="board" viewBox="-252 -168 504 336" role="img" aria-label="Схема поля"></svg>
-<figcaption>Пример раскладки: Огонь (слева) против Смерти (справа). Белые линии — границы колец, цифры — номера колец (центр — кольцо 0). Кольцо 1 высветлено, кольцо 3 затемнено. Ромбик вверху гекса — источник маны. Синий гекс — Река/Озеро, тайл Природы.</figcaption></figure>
+<figcaption>Пример раскладки: Unquenched (Огонь, слева) против Darkborn (Смерть, справа). Белые линии — границы колец, цифры — номера колец (центр — кольцо 0). Кольцо 1 высветлено, кольцо 3 затемнено. Ромбик вверху гекса — источник маны. Синий гекс — Река/Озеро, тайл Природы.</figcaption></figure>
 <div>
 <ul>
 <li>Гексы стоят остриём вверх. <b>Город игрока 1 — на левом краю, игрока 2 — на правом.</b> Город — особый тайл с артом и цветом своей фракции.</li>
@@ -425,7 +425,7 @@ function cardHtml(c, i) {
 
 const fEl = document.getElementById('facs'), kEl = document.getElementById('kinds');
 function chips() {
-  fEl.innerHTML = [['all', 'Все фракции', '#1a1816'], ...D.factions.map(f => [f.id, f.name_ru || f.name_en, FC[f.id]])]
+  fEl.innerHTML = [['all', 'Все фракции', '#1a1816'], ...D.factions.map(f => [f.id, f.name_en || f.name_ru, FC[f.id]])]
     .map(([id, n, c]) => `<button class="chip" style="--c:${c}" data-f="${id}" aria-pressed="${st.fac === id}">${id === 'all' ? '' : '<i></i>'}${esc(n)}</button>`).join('');
   kEl.innerHTML = KIND.map(([id, n]) => `<button class="chip" data-k="${id}" aria-pressed="${st.kind === id}">${n}</button>`).join('');
 }
@@ -439,7 +439,7 @@ function render() {
   document.getElementById('empty').hidden = shown.length > 0;
   document.getElementById('count').textContent = `${shown.length} из ${D.cards.length}`;
   const f = FAC[st.fac];
-  document.getElementById('lore').innerHTML = f && f.mechanics ? `<section class="lore" style="--c:${FC[f.id]}"><h2>${esc(f.name_ru)}</h2>
+  document.getElementById('lore').innerHTML = f && f.mechanics ? `<section class="lore" style="--c:${FC[f.id]}"><h2>${esc(f.name_en)}${f.name_ru && f.name_ru !== f.name_en ? ' <small>' + esc(f.name_ru) + '</small>' : ''}</h2>
 <details><summary>Механики фракции</summary><p>${esc(f.mechanics.trim())}</p></details></section>` : '';
 }
 function copiesTable(u) {
@@ -457,7 +457,7 @@ function open(i) {
   if (i < 0 || i >= shown.length) return;
   cur = i;
   const c = shown[i];
-  const dl = [['Фракция', (FAC[c.faction] || {}).name_ru || c.faction], ['Цена', costText(c.cost)], ['ID', c.id]];
+  const dl = [['Фракция', (FAC[c.faction] || {}).name_en || c.faction], ['Цена', costText(c.cost)], ['ID', c.id]];
   if (c.kind === 'unit') dl.splice(1, 0, ['Тип', meta(c)], ['Население', c.population ?? '—']);
   if (c.keywords) dl.push(['Ключевые слова', c.keywords.join(', ')]);
   if (c.kind === 'spell') dl.splice(1, 0, ['Тип', meta(c)], ['Группа', c.group || '—']);
@@ -582,8 +582,8 @@ function drawRules() {
   });
   { const [x, y] = pos(-3, 3); out += `<text x="${x + s + 6}" y="${y + 5}" class="t-b">← номер кольца</text>`; }
   const [ax, ay] = pos(...A), [bx, by] = pos(...B);
-  out += `<text x="${ax - s}" y="${ay - 3}" text-anchor="end" class="t-b">Игрок 1</text><text x="${ax - s}" y="${ay + 14}" text-anchor="end">Огонь</text>`
-       + `<text x="${bx + s}" y="${by - 3}" class="t-b">Игрок 2</text><text x="${bx + s}" y="${by + 14}">Смерть</text>`;
+  out += `<text x="${ax - s}" y="${ay - 3}" text-anchor="end" class="t-b">Игрок 1</text><text x="${ax - s}" y="${ay + 14}" text-anchor="end">Unquenched</text>`
+       + `<text x="${bx + s}" y="${by - 3}" class="t-b">Игрок 2</text><text x="${bx + s}" y="${by + 14}">Darkborn</text>`;
   document.getElementById('board').innerHTML = out;
 
   // factions: tile colour, leader, playable in the prototype
@@ -593,7 +593,7 @@ function drawRules() {
   document.getElementById('facs-r').innerHTML = D.factions.filter(f => f.colors.length).sort((a, b) => a.colors.length - b.colors.length).map(f => {
     const k = tkey(f);
     return `<div class="fc${LEAD[f.id] ? ' on' : ''}"><svg viewBox="-18 -20 36 40" width="36" height="40"><clipPath id="fh-${k}"><polygon points="${hexPts(0, 0, 19, false)}"/></clipPath><polygon points="${hexPts(0, 0, 19, false)}" fill="${TC[k]}"/><image href="img/${k}.webp" x="-16.5" y="-19" width="33" height="38" clip-path="url(#fh-${k})" preserveAspectRatio="none" style="mix-blend-mode:multiply"/></svg>
-<div><b>${esc(f.name_ru)}</b><span>${f.colors.map(c => CRU[c]).join(' + ')}${LEAD[f.id] ? ' · Лидер ' + LEAD[f.id] + ' · <i>в прототипе</i>' : ''}</span></div></div>`;
+<div><b>${esc(f.name_en)}</b> ${esc(f.name_ru)}<span>${f.colors.map(c => CRU[c]).join(' + ')}${LEAD[f.id] ? ' · Лидер ' + LEAD[f.id] + ' · <i>в прототипе</i>' : ''}</span></div></div>`;
   }).join('');
 
   // card anatomy: a real card face
