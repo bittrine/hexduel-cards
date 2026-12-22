@@ -68,6 +68,7 @@ main{padding:18px max(16px,4vw) 48px}
 .sg{display:inline-flex;gap:3px;vertical-align:middle}
 .fc .sg{display:inline-flex;vertical-align:-4px;margin-right:4px}
 .lore h2 .sg{margin-right:10px;vertical-align:-4px}
+.sgi{background:#f3efe6;border-radius:50%;padding:12%;box-sizing:border-box}
 .kv .pip{margin-right:4px}.pipk{font-size:11px;font-weight:700;margin-right:1px}
 #empty{text-align:center;color:var(--mute);padding:40px 0}
 dialog{border:0;padding:0;border-radius:14px;max-width:min(980px,94vw);width:100%;max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0008}
@@ -221,7 +222,7 @@ body.rv [data-cards],body.rv main{display:none}
 <div><img src="img/pm_r.png?v=49" alt="" width="48" height="48"><b>PM — постоянная</b><p>Лидер добывает её на любом цветном гексе: 1 AP даёт +1 PM цвета этого гекса. PM копится от хода к ходу.</p></div>
 </div>
 <div class="cols"><div><img src="img/im_r.png?v=49" alt="IM" width="32" height="32"><img src="img/pm_r.png?v=49" alt="PM" width="32" height="32"><b>Красная</b><span>огонь</span></div><div><img src="img/im_b.png?v=49" alt="IM" width="32" height="32"><img src="img/pm_b.png?v=49" alt="PM" width="32" height="32"><b>Чёрная</b><span>череп</span></div><div><img src="img/im_w.png?v=49" alt="IM" width="32" height="32"><img src="img/pm_w.png?v=49" alt="PM" width="32" height="32"><b>Белая</b><span>солнце</span></div><div><img src="img/im_g.png?v=49" alt="IM" width="32" height="32"><img src="img/pm_g.png?v=49" alt="PM" width="32" height="32"><b>Зелёная</b><span>трискелион</span></div></div>
-<p class="note">Сигил фракции — медальоны её цветов: у одноцветных один, у гибридов два (например, Elderkin — солнце и трискелион).</p>
+<p class="note">Сигил фракции: у одноцветных это символ её маны, у гибридов — собственный знак (например, у Ironbound — молот).</p>
 <p><b>Источник маны</b> — тайл с белым ромбиком вверху. Если в начале твоего хода на нём стоит твой юнит, ты получаешь +1 IM цвета источника. С двухцветного источника приходит твой цвет, если он там есть. Несколько юнитов на одном источнике дают всё равно 1. Лидер на источнике IM не приносит, для него любой цветной гекс, источник или нет, — место добычи PM. Magma Lock Огня перекрывает источник на 3 хода.</p>
 <ul>
 <li><b>Город</b> каждый ход даёт +1 IM цвета фракции, в первый ход игрока +2. В городе Лидер тоже может добывать PM.</li>
@@ -379,10 +380,13 @@ try { Object.assign(st, JSON.parse(localStorage.getItem('cardview') || '{}')); }
 if (st.fac !== 'all' && !D.factions.some(f => f.id === st.fac)) st.fac = 'all';
 const save = () => { try { localStorage.setItem('cardview', JSON.stringify(st)); } catch (e) {} };
 
-const MV = 49;                                     // cache key for img/ mana icons
+const MV = 50;                                     // cache key for img/ mana icons
 const CN = {R: 'Красная', B: 'Чёрная', W: 'Белая', G: 'Зелёная', any: 'Любая'};
 const icon = (kind, k, sz = 18) => `<img class="mi" src="img/${kind}_${k.toLowerCase()}.png?v=${MV}" alt="" width="${sz}" height="${sz}">`;
-const sigils = (f, sz = 18) => (f && f.colors || []).map(k => icon('pm', k, sz)).join('');
+// Hybrids have their own sigil (img/sigil_<id>.png); a pure faction's sigil is its mana symbol.
+const sigils = (f, sz = 18) => !f ? '' : (f.colors || []).length > 1
+  ? `<img class="mi sgi" src="img/sigil_${f.id}${sz > 32 ? '_128' : ''}.png?v=${MV}" alt="" width="${sz}" height="${sz}">`
+  : (f.colors || []).map(k => icon('pm', k, sz)).join('');
 const pips = (o, cls, x = '') => Object.entries(o || {}).map(([k, n]) => {
   const t = `${cls}${x ? ' в блоке' : ''}: ${CN[k] || k} ×${n}`;
   if (k === 'any') return `<span class="pip any" title="${esc(t)}">${esc(n)}</span>`;
