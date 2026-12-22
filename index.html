@@ -26,7 +26,7 @@ h1{font-size:clamp(22px,3.4vw,34px);margin-right:auto}
 #q{height:44px;min-width:200px;flex:0 1 320px;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
 .row{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
 .chip{flex:none;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.chip[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.chip[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--ct,var(--ink));color:var(--on,var(--bg))}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
 .chip .sg{margin-left:-6px}
 .chip[aria-pressed=true] i{background:#fff}
@@ -35,7 +35,7 @@ h1{font-size:clamp(22px,3.4vw,34px);margin-right:auto}
 .sub input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
 main{padding:18px max(16px,4vw) 48px}
 .lore{max-width:1240px;margin:0 auto 18px;border-left:4px solid var(--c);padding:6px 0 6px 16px}
-.lore h2{font-size:clamp(26px,3vw,40px);color:var(--c)}
+.lore h2{font-size:clamp(26px,3vw,40px);color:var(--ct)}
 .lore summary{cursor:pointer;color:var(--mute);margin-top:6px}
 .lore p{white-space:pre-line;max-width:75ch;margin:8px 0 0}
 .grid{max-width:1240px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
@@ -47,7 +47,7 @@ main{padding:18px max(16px,4vw) 48px}
 .ph{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,#fff),color-mix(in srgb,var(--c) 55%,#fff))}
 .ph svg{width:46%;opacity:.9}
 .ph b{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:700 15px "Cormorant SC",serif;color:color-mix(in srgb,var(--c) 70%,#000)}
-.tag{position:absolute;top:8px;left:8px;background:var(--c);color:#fff;font-size:13px;font-weight:700;padding:2px 9px;border-radius:10px}
+.tag{position:absolute;top:8px;left:8px;background:var(--c);color:var(--on);box-shadow:0 0 0 1px #0003;font-size:13px;font-weight:700;padding:2px 9px;border-radius:10px}
 .cost{position:absolute;top:8px;right:8px;display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
 .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .body h3{font-size:17px}
@@ -77,7 +77,7 @@ dialog::backdrop{background:#000a}
 @media(max-width:720px){.dlg{grid-template-columns:minmax(0,1fr)}.dlg .pic{max-height:55vh}}
 .dlg .pic{aspect-ratio:auto;min-height:320px;border-bottom:0;border-right:4px solid var(--c)}
 .dlg .info{padding:20px 22px;overflow:auto;max-height:92vh;display:flex;flex-direction:column;gap:10px}
-.dlg h2{font-size:clamp(24px,3vw,34px);color:var(--c)}
+.dlg h2{font-size:clamp(24px,3vw,34px);color:var(--ct)}
 .dlg .full{white-space:pre-line}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:10px;background:#000a;color:#fff;font-size:30px;cursor:pointer;z-index:2}.nav:disabled{opacity:.25;cursor:default}.prev{left:8px}.next{right:8px}
 .pos{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;background:#000b;color:#fff;font-size:13px;padding:2px 10px;border-radius:10px;z-index:2}
@@ -365,7 +365,7 @@ for (const c of RAW.cards) if (!c.art && ART_ALIAS[c.id]) c.art = ART_ALIAS[c.id
 const ART_V = '51';   // bump with every art / cards.js update: Pages and browsers cache files by name
 for (const c of RAW.cards) if (c.art) c.art += '?v=' + ART_V;
 const D = {factions: RAW.factions.filter(f => !HIDDEN.has(f.id)), cards: RAW.cards.filter(c => !HIDDEN.has(c.faction))};
-const FC = {fire:'#c8412b',nature:'#4f7d3a',light:'#b8901c',death:'#4a3d58',elves:'#2f8a73',order:'#8e1b1b',inferno:'#7a1f3b',myrkvid:'#5d6b2a',mountain_masters:'#8a5a2b',architects:'#3f4f86',neutral:'#77716a'};
+const FC = {fire:'#ff1f1f',nature:'#1fcb3a',light:'#fff9c9',death:'#000000',elves:'#c6e81e',order:'#ff8000',inferno:'#7d0025',myrkvid:'#00523a',mountain_masters:'#8f4310',architects:'#c29bff',neutral:'#77716a'};   // faction palette, same as TILE_COLOR in the game
 const FAC = Object.fromEntries(D.factions.map(f => [f.id, f]));
 const SLOT = {mage:'Лидер · Маг',dd1:'T1 · DD',tank1:'T1 · Танк',dd2:'T2 · DD',tank2:'T2 · Танк',beast:'T3 · Зверь'};
 const KIND = [['all','Все'],['unit','Юниты'],['spell','Заклинания'],['artifact','Артефакты']];
@@ -374,6 +374,16 @@ const SK = [['hp','HP'],['atk','ATK'],['speed','SPD'],['defense','DEF'],['range'
 const FORM = {human:'Человек',fox:'Лисица',bear:'Медведица',wolf:'Волк',bow:'Лук',hammer:'Молот'};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col = c => FC[c.faction] || '#777';
+// --c: the faction colour; --on: text on it; --ct: the colour as text on the page, shifted until it reads
+// on the page background (4:1) in the light and in the dark scheme.
+const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = c => c.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+function readable(h, bg, to) {
+  const c = rgbOf(h), b = rgbOf(bg);
+  for (let k = 0; ; k += .05) { const m = c.map(v => Math.round(v + (to - v) * Math.min(k, 1))); if (k >= 1 || contrast(m, b) >= 4) return `rgb(${m})`; }
+}
+const facVars = h => `--c:${h};--on:${lum(rgbOf(h)) > .3 ? '#1a1816' : '#fff'};--ct:light-dark(${readable(h, '#ffffff', 0)},${readable(h, '#141312', 255)})`;
 
 let st = {fac: 'all', kind: 'all', q: '', art: false};
 try { Object.assign(st, JSON.parse(localStorage.getItem('cardview') || '{}')); } catch (e) {}
@@ -441,11 +451,11 @@ const hex = '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4
 function pic(c, eager) {
   const kindL = {unit: 'Юнит', spell: 'Заклинание', artifact: 'Артефакт'}[c.kind];
   const img = c.art ? `<img src="${esc(c.art)}" alt="${esc(c.name.en)}" ${eager ? '' : 'loading="lazy"'} decoding="async">`
-    : `<div class="ph" style="color:${col(c)}">${hex}<b>${esc(c.name.ru || c.name.en)}</b></div>`;
+    : `<div class="ph" style="color:color-mix(in srgb,${col(c)} 80%,#000)">${hex}<b>${esc(c.name.ru || c.name.en)}</b></div>`;
   return `<div class="pic">${img}<span class="tag">${c.kind === 'unit' && c.tier === 'leader' ? 'Лидер' : kindL}</span><span class="cost">${costHtml(c.cost)}</span></div>`;
 }
 function cardHtml(c, i) {
-  return `<button class="card" style="--c:${col(c)}" data-i="${i}">${pic(c)}<div class="body">
+  return `<button class="card" style="${facVars(col(c))}" data-i="${i}">${pic(c)}<div class="body">
 <h3>${esc(c.name.en)}</h3>${c.name.ru ? `<div class="ru">${esc(c.name.ru)}</div>` : ''}
 <div class="meta">${meta(c)}</div>${c.kind === 'unit' ? statsHtml(c) : ''}
 <div class="txt">${esc(c.text)}</div></div></button>`;
@@ -454,7 +464,7 @@ function cardHtml(c, i) {
 const fEl = document.getElementById('facs'), kEl = document.getElementById('kinds');
 function chips() {
   fEl.innerHTML = [['all', 'Все фракции', '#1a1816'], ...D.factions.map(f => [f.id, f.name_en || f.name_ru, FC[f.id]])]
-    .map(([id, n, c]) => `<button class="chip" style="--c:${c}" data-f="${id}" aria-pressed="${st.fac === id}">${id === 'all' ? '' : FAC[id] && FAC[id].colors && FAC[id].colors.length ? `<span class="sg">${sigils(FAC[id], 22)}</span>` : '<i></i>'}${esc(n)}</button>`).join('');
+    .map(([id, n, c]) => `<button class="chip" style="${facVars(c)}" data-f="${id}" aria-pressed="${st.fac === id}">${id === 'all' ? '' : FAC[id] && FAC[id].colors && FAC[id].colors.length ? `<span class="sg">${sigils(FAC[id], 22)}</span>` : '<i></i>'}${esc(n)}</button>`).join('');
   kEl.innerHTML = KIND.map(([id, n]) => `<button class="chip" data-k="${id}" aria-pressed="${st.kind === id}">${n}</button>`).join('');
 }
 const grid = document.getElementById('grid');
@@ -467,7 +477,7 @@ function render() {
   document.getElementById('empty').hidden = shown.length > 0;
   document.getElementById('count').textContent = `${shown.length} из ${D.cards.length}`;
   const f = FAC[st.fac];
-  document.getElementById('lore').innerHTML = f && f.mechanics ? `<section class="lore" style="--c:${FC[f.id]}"><h2><span class="sg">${sigils(f, 40)}</span>${esc(f.name_en)}${f.name_ru && f.name_ru !== f.name_en ? ' <small>' + esc(f.name_ru) + '</small>' : ''}</h2>
+  document.getElementById('lore').innerHTML = f && f.mechanics ? `<section class="lore" style="${facVars(FC[f.id])}"><h2><span class="sg">${sigils(f, 40)}</span>${esc(f.name_en)}${f.name_ru && f.name_ru !== f.name_en ? ' <small>' + esc(f.name_ru) + '</small>' : ''}</h2>
 <details><summary>Механики фракции</summary><p>${esc(f.mechanics.trim())}</p></details></section>` : '';
 }
 function copiesTable(u) {
@@ -494,8 +504,7 @@ function open(i) {
   if (c.stats_raw) dl.push(['Статы (GDD)', c.stats_raw]);
   const vars = (c.variants || []).map(v => `<div class="var"><b>Вариант ${esc(v.id)}</b> · ${esc(costText(v.cost))}${v.text ? `<div class="full">${esc(v.text)}</div>` : ''}</div>`).join('');
   const d = document.getElementById('dlg');
-  d.style.setProperty('--c', col(c));
-  d.innerHTML = `<button class="x" aria-label="Закрыть">×</button><div class="dlg" style="--c:${col(c)}">${pic(c, true)}<div class="info">
+  d.innerHTML = `<button class="x" aria-label="Закрыть">×</button><div class="dlg" style="${facVars(col(c))}">${pic(c, true)}<div class="info">
 <h2>${esc(c.name.en)}</h2>${c.name.ru ? `<div class="ru">${esc(c.name.ru)}</div>` : ''}
 <dl class="kv">${dl.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${k === 'Тип' || k === 'Цена' || k === 'Фракция' ? v : esc(v)}</dd>`).join('')}</dl>
 ${c.kind === 'unit' ? copiesTable(c) : ''}<div class="full">${esc(c.text)}</div>${vars}
@@ -549,7 +558,13 @@ function hexPts(x, y, s, flat) {
 function drawRules() {
   if (drawn) return; drawn = true;
   // board: same frame as the game — the core's flat-top axial grid turned 90°: pointy-top hexes, city A left, city B right
-  const TC = {b:'#c9b8de',w:'#f4e7c5',r:'#e0201b',g:'#6fcf6a',wr:'#ff8a12',rg:'#8a5a32',bw:'#9c9c9c',wg:'#b5d334',br:'#9b1730',bg:'#1f5a2e',river:'#6cb8e0'};
+  const TC = {b:FC.death,w:FC.light,r:FC.fire,g:FC.nature,wr:FC.order,rg:FC.mountain_masters,bw:FC.architects,wg:FC.elves,br:FC.inferno,bg:FC.myrkvid,river:'#6cb8e0'};
+  // a tile: ink art tinted with its colour; ink on black would vanish, so black gets a negative (pale lines on black)
+  const tile = (pts, fill, art, box, clip) => {
+    const img = art ? `<image href="${art}" ${box} clip-path="url(#${clip})" preserveAspectRatio="none" style="mix-blend-mode:multiply"/>` : '';
+    const poly = (c, mode) => `<polygon points="${pts}" fill="${c}" stroke="${c}" stroke-width=".8"${mode ? ` style="mix-blend-mode:${mode}"` : ''}/>`;
+    return `<g style="isolation:isolate">${art && fill === '#000000' ? poly('#fff') + img + poly('#fff', 'difference') + poly('#a8a8a8', 'multiply') : poly(fill) + img}</g>`;
+  };
   const s = 30, SQ = Math.sqrt(3), cells = [];
   for (let q = -3; q <= 3; q++) for (let r = Math.max(-3, -q - 3); r <= Math.min(3, -q + 3); r++) cells.push([q, r]);
   const pos = (q, r, k = s) => [k * SQ * (r + q / 2), -k * 1.5 * q];
@@ -585,11 +600,11 @@ function drawRules() {
     else t = lay.get([q, r] + '');
     const art = t.town ? `img/town_${t.town}.webp` : t.k === 'river' ? 'img/g2.webp' : t.k ? `img/${t.k}.webp` : '';
     const fill = t.k ? TC[t.k] : '#5b5762';   // no seams between tiles: only the ring lines below
-    out += `<polygon points="${hexPts(x, y, s, false)}" fill="${fill}" stroke="${fill}" stroke-width=".8"/>`;
-    if (art) out += `<image href="${art}" x="${x - s * SQ / 2}" y="${y - s}" width="${s * SQ}" height="${2 * s}" clip-path="url(#hc${i})" preserveAspectRatio="none" style="mix-blend-mode:multiply"/>`;
+    // the Death city drawing is mostly black ink already: grey paper instead of a negative
+    out += tile(hexPts(x, y, s, false), t.town === 'death' ? '#a8a8a8' : fill, art, `x="${x - s * SQ / 2}" y="${y - s}" width="${s * SQ}" height="${2 * s}"`, 'hc' + i);
     const tone = !t.town && {1: '#ffffff4d', 3: '#1a181685'}[g];   // ring tone: 1 light, 2 as is, 3 dark
     if (tone) out += `<polygon points="${hexPts(x, y, s + .4, false)}" fill="${tone}"/>`;
-    if (t.town) out += `<polygon points="${hexPts(x, y, s - 2.5, false)}" fill="none" stroke="${t.town === 'fire' ? '#c8412b' : '#4a3d58'}" stroke-width="3"/>`;
+    if (t.town) for (const [c, w] of [['#fff', 5], [FC[t.town], 3]]) out += `<polygon points="${hexPts(x, y, s - 2.5, false)}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
     if (t.src) { const d = s / 30; out += `<path d="M${x},${y - 25.8 * d}l${3 * d},${4.2 * d}l${-3 * d},${4.2 * d}l${-3 * d},${-4.2 * d}z" fill="#fff" stroke="#000"/>`; }
     if (lab) out += `<text x="${x}" y="${y + 5}" text-anchor="middle" class="t-b" style="fill:#fff;font-size:12px">${lab}</text>`;
   });
@@ -620,7 +635,7 @@ function drawRules() {
   const tkey = f => { const k = f.colors.map(c => KEY[c]); return k.length < 2 ? k[0] : ['bw','br','bg','wr','wg','rg'].find(x => x.includes(k[0]) && x.includes(k[1])); };
   document.getElementById('facs-r').innerHTML = D.factions.filter(f => f.colors.length).sort((a, b) => a.colors.length - b.colors.length).map(f => {
     const k = tkey(f);
-    return `<div class="fc${LEAD[f.id] ? ' on' : ''}"><svg viewBox="-18 -20 36 40" width="36" height="40"><clipPath id="fh-${k}"><polygon points="${hexPts(0, 0, 19, false)}"/></clipPath><polygon points="${hexPts(0, 0, 19, false)}" fill="${TC[k]}"/><image href="img/${k}.webp" x="-16.5" y="-19" width="33" height="38" clip-path="url(#fh-${k})" preserveAspectRatio="none" style="mix-blend-mode:multiply"/></svg>
+    return `<div class="fc${LEAD[f.id] ? ' on' : ''}"><svg viewBox="-18 -20 36 40" width="36" height="40"><clipPath id="fh-${k}"><polygon points="${hexPts(0, 0, 19, false)}"/></clipPath>${tile(hexPts(0, 0, 19, false), TC[k], `img/${k}.webp`, 'x="-16.5" y="-19" width="33" height="38"', 'fh-' + k)}</svg>
 <div><b><span class="sg">${sigils(f, 20)}</span> ${esc(f.name_en)}</b> ${esc(f.name_ru)}<span>${f.colors.map(c => CRU[c]).join(' + ')}${LEAD[f.id] ? ' · Лидер ' + LEAD[f.id] + ' · <i>в прототипе</i>' : ''}</span></div></div>`;
   }).join('');
 
@@ -641,12 +656,13 @@ function drawRules() {
   }
 
   // fight
+  const DK = 'light-dark(#000000,#e9e5ef)';   // Death's black, pale in the dark scheme
   const hx = (x, y, col, name, l1, l2) => `<polygon points="${hexPts(x, y, 70, false)}" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="3"/>
 <text x="${x}" y="${y - 18}" text-anchor="middle" class="t-b">${name}</text><text x="${x}" y="${y + 4}" text-anchor="middle">${l1}</text><text x="${x}" y="${y + 24}" text-anchor="middle">${l2}</text>`;
   document.getElementById('fight').innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
-${hx(150, 105, '#c8412b', 'Iron Wrath', '4 HP · ATK 2 · DEF 0', 'после боя: 1 HP')}${hx(490, 105, '#4a3d58', 'Драугр', '5 HP · ATK 3 · DEF 1', 'после боя: 4 HP')}
-<path d="M235,80 C300,45 340,45 405,80" fill="none" stroke="#c8412b" stroke-width="4" marker-end="url(#ah)"/><text x="320" y="38" text-anchor="middle" class="t-b">атака: 2 − 1 = 1</text>
-<path d="M405,130 C340,165 300,165 235,130" fill="none" stroke="#4a3d58" stroke-width="4" marker-end="url(#ah)"/><text x="320" y="190" text-anchor="middle" class="t-b">ответ: 3 − 0 = 3</text>`;
+${hx(150, 105, FC.fire, 'Iron Wrath', '4 HP · ATK 2 · DEF 0', 'после боя: 1 HP')}${hx(490, 105, DK, 'Драугр', '5 HP · ATK 3 · DEF 1', 'после боя: 4 HP')}
+<path d="M235,80 C300,45 340,45 405,80" fill="none" stroke="${FC.fire}" stroke-width="4" marker-end="url(#ah)"/><text x="320" y="38" text-anchor="middle" class="t-b">атака: 2 − 1 = 1</text>
+<path d="M405,130 C340,165 300,165 235,130" fill="none" stroke="${DK}" stroke-width="4" marker-end="url(#ah)"/><text x="320" y="190" text-anchor="middle" class="t-b">ответ: 3 − 0 = 3</text>`;
 
   // ranges: three mini boards
   let rg = '';
