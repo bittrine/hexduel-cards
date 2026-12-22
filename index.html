@@ -37,7 +37,8 @@ main{padding:18px max(16px,4vw) 48px}
 .lore{max-width:1240px;margin:0 auto 18px;border-left:4px solid var(--c);padding:6px 0 6px 16px}
 .lore h2{font-size:clamp(26px,3vw,40px);color:var(--ct)}
 .lore summary{cursor:pointer;color:var(--mute);margin-top:6px}
-.lore p{white-space:pre-line;max-width:75ch;margin:8px 0 0}
+.lore p,.lore dd{white-space:pre-line;max-width:75ch;margin:8px 0 0}
+.lore dl{margin:4px 0 0}.lore dt{font-weight:700;margin-top:10px}.lore dd{margin:0}
 .grid .tier{grid-column:1/-1;margin:14px 0 -6px;font-size:24px}
 .grid .tier small{font-size:15px;font-weight:400;opacity:.7}
 .grid{max-width:1240px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
@@ -501,8 +502,9 @@ function render() {
   document.getElementById('empty').hidden = shown.length > 0;
   document.getElementById('count').textContent = `${shown.length} из ${D.cards.length}`;
   const f = FAC[st.fac];
-  document.getElementById('lore').innerHTML = f && f.mechanics ? `<section class="lore" style="${facVars(FC[f.id])}"><h2><span class="sg">${sigils(f, 40)}</span>${esc(f.name_en)}${f.name_ru && f.name_ru !== f.name_en ? ' <small>' + esc(f.name_ru) + '</small>' : ''}</h2>
-<details><summary>Механики фракции</summary><p>${esc(f.mechanics.trim())}</p></details></section>` : '';
+  document.getElementById('lore').innerHTML = f && f.about ? `<section class="lore" style="${facVars(FC[f.id])}"><h2><span class="sg">${sigils(f, 40)}</span>${esc(f.name_en)}${f.name_ru && f.name_ru !== f.name_en ? ' <small>' + esc(f.name_ru) + '</small>' : ''}</h2>
+<p>${esc(f.about)}</p>
+<details><summary>Механики фракции</summary><dl>${f.rules.map(r => `<dt>${esc(r.name)}</dt><dd>${esc(r.text)}</dd>`).join('')}</dl></details></section>` : '';
 }
 function copiesTable(u) {
   const cps = u.copies || [];
