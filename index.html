@@ -60,7 +60,7 @@ main{padding:18px max(16px,4vw) 48px}
 .st span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:var(--bg)}
 .st span b{font-weight:700}
 .pip{min-width:22px;height:22px;border-radius:11px;display:inline-grid;grid-auto-flow:column;place-items:center;font-size:13px;font-weight:700;padding:0 6px;border:1px solid #0004;box-shadow:0 1px 2px #0003}
-.W{background:#fff9c9;color:#3b3220}.B{background:#000;color:#eee}.R{background:#ff1f1f;color:#fff}.G{background:#1fcb3a;color:#10240f}.any{background:#9a958d;color:#fff}.hp{background:#7a1020;color:#fff}.ap{background:#e6e2da;color:#222}
+.W{background:var(--mW);color:#3b3220}.B{background:var(--mB);color:#eee}.R{background:var(--mR);color:#fff}.G{background:var(--mG);color:#10240f}.any{background:#9a958d;color:#fff}.hp{background:#7a1020;color:#fff}.ap{background:#e6e2da;color:#222}
 .pip.lock{border:2px dashed #000a;box-shadow:none}
 .pip.m{background:#fff;color:#1a1816;gap:3px;padding:0 6px 0 3px;height:26px;border-radius:13px}
 .pip.m.pm{background:#f3efe6}
@@ -220,10 +220,10 @@ body.rv [data-cards],body.rv main{display:none}
 
 <h3 id="r-mana">Мана: источники, IM и PM</h3>
 <div class="mana">
-<div><img src="img/im_r.png?v=49" alt="" width="48" height="48"><b>IM — мгновенная</b><p>Приходит в начале хода и сгорает в конце. Ею платят за юнитов и заклинания.</p></div>
-<div><img src="img/pm_r.png?v=53" alt="" width="48" height="48"><b>PM — постоянная</b><p>Лидер добывает её на любом цветном гексе: 2 AP, то есть весь ход Лидера, дают +1 PM цвета этого гекса. PM копится от хода к ходу.</p></div>
+<div><img data-mana="im_r" alt="" width="48" height="48"><b>IM — мгновенная</b><p>Приходит в начале хода и сгорает в конце. Ею платят за юнитов и заклинания.</p></div>
+<div><img data-mana="pm_r" alt="" width="48" height="48"><b>PM — постоянная</b><p>Лидер добывает её на любом цветном гексе: 2 AP, то есть весь ход Лидера, дают +1 PM цвета этого гекса. PM копится от хода к ходу.</p></div>
 </div>
-<div class="cols"><div><img src="img/im_r.png?v=49" alt="IM" width="32" height="32"><img src="img/pm_r.png?v=53" alt="PM" width="32" height="32"><b>Красная</b><span>огонь</span></div><div><img src="img/im_b.png?v=49" alt="IM" width="32" height="32"><img src="img/pm_b.png?v=53" alt="PM" width="32" height="32"><b>Чёрная</b><span>череп</span></div><div><img src="img/im_w.png?v=49" alt="IM" width="32" height="32"><img src="img/pm_w.png?v=53" alt="PM" width="32" height="32"><b>Белая</b><span>солнце</span></div><div><img src="img/im_g.png?v=49" alt="IM" width="32" height="32"><img src="img/pm_g.png?v=53" alt="PM" width="32" height="32"><b>Зелёная</b><span>трискелион</span></div></div>
+<div class="cols"><div><img data-mana="im_r" alt="IM" width="32" height="32"><img data-mana="pm_r" alt="PM" width="32" height="32"><b>Красная</b><span>огонь</span></div><div><img data-mana="im_b" alt="IM" width="32" height="32"><img data-mana="pm_b" alt="PM" width="32" height="32"><b>Чёрная</b><span>череп</span></div><div><img data-mana="im_w" alt="IM" width="32" height="32"><img data-mana="pm_w" alt="PM" width="32" height="32"><b>Белая</b><span>солнце</span></div><div><img data-mana="im_g" alt="IM" width="32" height="32"><img data-mana="pm_g" alt="PM" width="32" height="32"><b>Зелёная</b><span>трискелион</span></div></div>
 <p class="note">Сигил фракции: у одноцветных это символ её маны, у гибридов — собственный знак (например, у Ironbound — молот).</p>
 <p><b>Источник маны</b> — тайл с белым ромбиком вверху. Если в начале твоего хода на нём стоит твой юнит, ты получаешь +1 IM цвета источника. С двухцветного источника приходит твой цвет, если он там есть. Несколько юнитов на одном источнике дают всё равно 1. Лидер на источнике IM не приносит, для него любой цветной гекс, источник или нет, — место добычи PM. Magma Lock Огня перекрывает источник на 3 хода.</p>
 <ul>
@@ -234,7 +234,7 @@ body.rv [data-cards],body.rv main{display:none}
 <li><b>Ритуал</b> (1 AP): вся IM сливается в один цвет, минус 1.</li>
 <li><b>Generic</b> (серая цифра) оплачивается любым цветом.</li>
 </ul>
-<div class="ex"><b>Пример.</b> У Огня 2 красных IM и 3 красных PM. Dragonslayer стоит <span class="pip m im"><img class="mi" src="img/im_r.png?v=49" alt="IM" width="18" height="18"><b>4</b></span> (4 красных IM) и блокирует <span class="pip m pm lock"><img class="mi" src="img/pm_r.png?v=53" alt="PM" width="18" height="18"><b>2</b></span> (2 красные PM). Лидер тратит 1 AP на «Открыть PM», затем 1 AP на призыв. 2 PM уходят в блок, недостающие 2 IM берутся из открытой PM. После этого AP кончились, и у игрока нет свободной PM.</div>
+<div class="ex"><b>Пример.</b> У Огня 2 красных IM и 3 красных PM. Dragonslayer стоит <span class="pip m im"><img class="mi" data-mana="im_r" alt="IM" width="18" height="18"><b>4</b></span> (4 красных IM) и блокирует <span class="pip m pm lock"><img class="mi" data-mana="pm_r" alt="PM" width="18" height="18"><b>2</b></span> (2 красные PM). Лидер тратит 1 AP на «Открыть PM», затем 1 AP на призыв. 2 PM уходят в блок, недостающие 2 IM берутся из открытой PM. После этого AP кончились, и у игрока нет свободной PM.</div>
 
 <h3 id="r-turn">Ход: три фазы</h3>
 <ol class="steps">
@@ -261,7 +261,7 @@ body.rv [data-cards],body.rv main{display:none}
 <div><figure class="cardfig anat2" id="anat2"></figure><div id="anat2-cp"></div></div>
 <ol class="nl">
 <li><b>Тип карты</b> — Юнит. Бывают ещё Заклинание и Артефакт. У Лидера здесь написано «Лидер».</li>
-<li><b>Цена.</b> <span class="pip m im"><img class="mi" src="img/im_g.png?v=49" alt="IM" width="18" height="18"><b>4</b></span> — 4 зелёных IM, их тратят при призыве. <span class="pip m pm lock"><img class="mi" src="img/pm_g.png?v=53" alt="PM" width="18" height="18"><b>2</b></span> в штриховой рамке — 2 зелёные PM, которые блокируются, пока Леший жив. Серый кружок с числом означал бы generic, то есть ману любого цвета.</li>
+<li><b>Цена.</b> <span class="pip m im"><img class="mi" data-mana="im_g" alt="IM" width="18" height="18"><b>4</b></span> — 4 зелёных IM, их тратят при призыве. <span class="pip m pm lock"><img class="mi" data-mana="pm_g" alt="PM" width="18" height="18"><b>2</b></span> в штриховой рамке — 2 зелёные PM, которые блокируются, пока Леший жив. Серый кружок с числом означал бы generic, то есть ману любого цвета.</li>
 <li><b>Имя</b> карты. Если есть русское имя, оно стоит строкой ниже.</li>
 <li><b>Слот, теги, копии.</b> «T2 · Танк» — тир и класс (см. «Юниты»). «Giant» — тег. Теги проверяют другие карты: например, Натиск Сурта не вытесняет [Giant]. «×4 (разные)» — в колоде до 4 копий, и статы у них отличаются.</li>
 <li><b>Статы</b> копии 1: <b>HP 4</b> — здоровье. <b>ATK 3</b> — урон атаки. <b>SPD 2</b> — до 2 гексов за фазу движения. <b>DEF 0</b> — вычитается из каждого удара. <b>RNG 1</b> — бьёт соседний гекс. <b>DEF в корнях 2</b> — особый стат этой карты, бонус DEF от Rooted Defense. Население (4 у Лешего) на лице карты не пишется, его видно в открытой карте.</li>
@@ -357,17 +357,32 @@ body.rv [data-cards],body.rv main{display:none}
 </div>
 </section>
 <dialog id="dlg"></dialog>
-<script src="cards.js?v=54"></script>
 <script>
-{
-const RAW = window.CARDS || {factions: [], cards: []};
-const HIDDEN = new Set(['inferno']);   // factions kept out of the viewer for now
-const ART_ALIAS = {'neutral.summon_elemental': 'art/neutral/mana_elemental.webp'};   // one art for the spell and its token
-for (const c of RAW.cards) if (!c.art && ART_ALIAS[c.id]) c.art = ART_ALIAS[c.id];
-const ART_V = '51';   // bump with every art / cards.js update: Pages and browsers cache files by name
-for (const c of RAW.cards) if (c.art) c.art += '?v=' + ART_V;
-const D = {factions: RAW.factions.filter(f => !HIDDEN.has(f.id)), cards: RAW.cards.filter(c => !HIDDEN.has(c.faction))};
-const FC = {fire:'#ff1f1f',nature:'#1fcb3a',light:'#fff9c9',death:'#000000',elves:'#c6e81e',order:'#ff8000',inferno:'#7d0025',myrkvid:'#00523a',mountain_masters:'#8f4310',architects:'#c29bff',neutral:'#77716a'};   // faction palette, same as TILE_COLOR in the game
+(async () => {
+// Everything about cards, palette and art comes from the game's catalog (hexduel: tools/catalog.py). This page has no
+// data of its own: to change a card, a colour or a picture, change it there. Asset URLs carry a content hash.
+const BASE = '../hexduel-play/';
+let CAT;
+try {
+  const res = await fetch(BASE + 'catalog.json', {cache: 'no-cache'});   // no-cache: ask the server every time, 304 if same
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  CAT = await res.json();
+} catch (e) {
+  const el = document.getElementById('empty');
+  el.textContent = 'Не удалось загрузить каталог карт (' + e.message + '). Обновите страницу.'; el.hidden = false;
+  throw e;
+}
+const url = u => u && BASE + u;
+const LOOK = Object.fromEntries(CAT.factions.map(f => [f.id, f]));
+const FC = Object.fromEntries(CAT.factions.map(f => [f.id, f.color]));
+const D = {factions: CAT.factions.filter(f => !f.hidden), cards: []};
+// Order on the page: by faction, units then spells in the catalog's own order; artifacts last.
+const spells = [...CAT.spells].sort((a, b) => a.order - b.order);
+for (const c of [...D.factions.flatMap(f => [...CAT.units, ...spells].filter(c => c.faction === f.id)), ...CAT.artifacts])
+  D.cards.push({...c, art: url(c.art)});
+const manaIcon = k => url(CAT.mana[k.slice(-1).toUpperCase()][k.slice(0, 2)]);   // 'im_r' -> its picture
+for (const el of document.querySelectorAll('[data-mana]')) el.src = manaIcon(el.dataset.mana);
+for (const [c, m] of Object.entries(CAT.mana)) document.documentElement.style.setProperty('--m' + c, m.color);
 const FAC = Object.fromEntries(D.factions.map(f => [f.id, f]));
 const SLOT = {mage:'Лидер · Маг',dd1:'T1 · DD',tank1:'T1 · Танк',dd2:'T2 · DD',tank2:'T2 · Танк',beast:'T3 · Зверь'};
 const KIND = [['all','Все'],['unit','Юниты'],['spell','Заклинания'],['artifact','Артефакты']];
@@ -392,12 +407,11 @@ try { Object.assign(st, JSON.parse(localStorage.getItem('cardview') || '{}')); }
 if (st.fac !== 'all' && !D.factions.some(f => f.id === st.fac)) st.fac = 'all';
 const save = () => { try { localStorage.setItem('cardview', JSON.stringify(st)); } catch (e) {} };
 
-const MV = 53;                                     // cache key for img/ mana icons
 const CN = {R: 'Красная', B: 'Чёрная', W: 'Белая', G: 'Зелёная', any: 'Любая'};
-const icon = (kind, k, sz = 18) => `<img class="mi" src="img/${kind}_${k.toLowerCase()}.png?v=${MV}" alt="" width="${sz}" height="${sz}">`;
-// Hybrids have their own sigil (img/sigil_<id>.png); a pure faction's sigil is its mana symbol.
+const icon = (kind, k, sz = 18) => `<img class="mi" src="${manaIcon(kind + '_' + k)}" alt="" width="${sz}" height="${sz}">`;
+// Hybrids have their own sigil; a pure faction's sigil is its mana symbol.
 const sigils = (f, sz = 18) => !f ? '' : (f.colors || []).length > 1
-  ? `<img class="mi sgi" src="img/sigil_${f.id}${sz > 32 ? '_128' : ''}.png?v=${MV}" alt="" width="${sz}" height="${sz}">`
+  ? `<img class="mi sgi" src="${url(f.sigil[sz > 32 ? 1 : 0])}" alt="" width="${sz}" height="${sz}">`
   : (f.colors || []).map(k => icon('pm', k, sz)).join('');
 const pips = (o, cls, x = '') => Object.entries(o || {}).map(([k, n]) => {
   const t = `${cls}${x ? ' в блоке' : ''}: ${CN[k] || k} ×${n}`;
@@ -475,10 +489,10 @@ function render() {
   const q = st.q.trim().toLowerCase();
   shown = D.cards.filter(c => (st.fac === 'all' || c.faction === st.fac) && (st.kind === 'all' || c.kind === st.kind) && (!st.art || c.art)
     && (!q || [c.name.en, c.name.ru, c.text, c.id, ...(c.tags || [])].join(' ').toLowerCase().includes(q)));
-  // headings: units, then spells by tempo tier (cards.js comes already sorted), restarted per faction
+  // headings: units, then spells by tempo tier (D.cards is sorted), restarted per faction
   let last = '';
   grid.innerHTML = shown.map((c, i) => {
-    const t = c.kind === 'spell' && (RAW.spell_tiers || [])[c.tempo], name = t ? t.name : KIND.find(([k]) => k === c.kind)[1];
+    const t = c.kind === 'spell' && CAT.spell_tiers[c.tempo], name = t ? t.name : KIND.find(([k]) => k === c.kind)[1];
     const key = c.faction + name, head = key !== last;
     last = key;
     const fac = st.fac === 'all' ? `${esc((FAC[c.faction] || {}).name_en || c.faction)} · ` : '';
@@ -568,12 +582,11 @@ function hexPts(x, y, s, flat) {
 function drawRules() {
   if (drawn) return; drawn = true;
   // board: same frame as the game — the core's flat-top axial grid turned 90°: pointy-top hexes, city A left, city B right
-  const TC = {b:FC.death,w:FC.light,r:FC.fire,g:FC.nature,wr:FC.order,rg:FC.mountain_masters,bw:FC.architects,wg:FC.elves,br:FC.inferno,bg:FC.myrkvid,river:'#6cb8e0'};
   // a tile: ink art tinted with its colour; ink on black would vanish, so black gets a negative (pale lines on black)
   const tile = (pts, fill, art, box, clip) => {
     const img = art ? `<image href="${art}" ${box} clip-path="url(#${clip})" preserveAspectRatio="none" style="mix-blend-mode:multiply"/>` : '';
     const poly = (c, mode) => `<polygon points="${pts}" fill="${c}" stroke="${c}" stroke-width=".8"${mode ? ` style="mix-blend-mode:${mode}"` : ''}/>`;
-    return `<g style="isolation:isolate">${art && fill === '#000000' ? poly('#fff') + img + poly('#fff', 'difference') + poly('#a8a8a8', 'multiply') : poly(fill) + img}</g>`;
+    return `<g style="isolation:isolate">${art && fill === '#000000' ? poly('#fff') + img + poly('#fff', 'difference') + poly(CAT.black_lights, 'multiply') : poly(fill) + img}</g>`;
   };
   const s = 30, SQ = Math.sqrt(3), cells = [];
   for (let q = -3; q <= 3; q++) for (let r = Math.max(-3, -q - 3); r <= Math.min(3, -q + 3); r++) cells.push([q, r]);
@@ -585,9 +598,9 @@ function drawRules() {
   // generator as in hexduel core/src/board.cpp, Fire (A) vs Death (B)
   const T = (k, src) => ({k, src});
   const pack = k => [...Array(5)].map(() => T(k, true)).concat([...Array(3)].map(() => T(k, false)));
-  const pa = pack('r'), pb = pack('b');
-  const rest = [T('r', false), T('r', false), T('r', false), T('b', false), T('b', false), T('b', false),
-                T('w', true), T('w', false), T('w', false), T('g', true), T('g', false), T('river', false)];
+  const pa = pack('fire'), pb = pack('death');
+  const rest = [T('fire', false), T('fire', false), T('fire', false), T('death', false), T('death', false), T('death', false),
+                T('light', true), T('light', false), T('light', false), T('nature', true), T('nature', false), T('river', false)];
   for (const k of [0, 1]) [pa[k], pb[k]] = [pb[k], pa[k]];   // the trade: two sources each way
   const A = [0, -3], B = [0, 3], lay = new Map();
   const outer = shuf(cells.filter(c => ring(...c) >= 2 && dist(c, A) && dist(c, B)));
@@ -596,7 +609,7 @@ function drawRules() {
   half(1).slice(0, 8).forEach((c, i) => lay.set(c + '', pb[i]));
   shuf(rest); let ri = 0;
   for (const c of outer) if (!lay.has(c + '')) lay.set(c + '', rest[ri++]);
-  const duals = shuf(['wr', 'bw', 'rg', 'wg', 'bg', 'br']); let di = 0;
+  const duals = shuf(['order', 'architects', 'mountain_masters', 'elves', 'myrkvid', 'inferno']); let di = 0;
   let out = '<defs>';
   cells.forEach(([q, r], i) => { const [x, y] = pos(q, r); out += `<clipPath id="hc${i}"><polygon points="${hexPts(x, y, s + .4, false)}"/></clipPath>`; });
   out += '</defs>';
@@ -604,14 +617,13 @@ function drawRules() {
     const [x, y] = pos(q, r), g = ring(q, r);
     let t, lab = '';
     if (g === 0) t = {k: null}, lab = 'Руины';
-    else if (q === A[0] && r === A[1]) t = {town: 'fire', k: 'r'};
-    else if (q === B[0] && r === B[1]) t = {town: 'death', k: 'b'};
+    else if (q === A[0] && r === A[1]) t = {town: 'fire'};
+    else if (q === B[0] && r === B[1]) t = {town: 'death'};
     else if (g === 1) t = T(duals[di++], true);
     else t = lay.get([q, r] + '');
-    const art = t.town ? `img/town_${t.town}.webp` : t.k === 'river' ? 'img/g2.webp' : t.k ? `img/${t.k}.webp` : '';
-    const fill = t.k ? TC[t.k] : '#5b5762';   // no seams between tiles: only the ring lines below
-    // the Death city drawing is mostly black ink already: grey paper instead of a negative
-    out += tile(hexPts(x, y, s, false), t.town === 'death' ? '#a8a8a8' : fill, art, `x="${x - s * SQ / 2}" y="${y - s}" width="${s * SQ}" height="${2 * s}"`, 'hc' + i);
+    const L = t.town ? {art: LOOK[t.town].town, color: LOOK[t.town].town_color} : t.k === 'river' ? {art: LOOK.nature.river.tile, color: LOOK.nature.river.color}
+      : t.k ? {art: LOOK[t.k].tiles[0], color: FC[t.k]} : {color: '#5b5762'};   // no seams between tiles: only the ring lines below
+    out += tile(hexPts(x, y, s, false), L.color, url(L.art), `x="${x - s * SQ / 2}" y="${y - s}" width="${s * SQ}" height="${2 * s}"`, 'hc' + i);
     const tone = !t.town && {1: '#ffffff4d', 3: '#1a181685'}[g];   // ring tone: 1 light, 2 as is, 3 dark
     if (tone) out += `<polygon points="${hexPts(x, y, s + .4, false)}" fill="${tone}"/>`;
     if (t.town) for (const [c, w] of [['#fff', 5], [FC[t.town], 3]]) out += `<polygon points="${hexPts(x, y, s - 2.5, false)}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
@@ -640,13 +652,11 @@ function drawRules() {
   document.getElementById('board').innerHTML = out;
 
   // factions: tile colour, leader, playable in the prototype
-  const LEAD = {fire:'Pyromancer',death:'Lich',nature:'Волхв',light:'Saint'}, KEY = {B:'b',W:'w',R:'r',G:'g'};
+  const leaderName = f => { const n = CAT.units.find(u => u.id === f.leader.id).name; return n.ru || n.en; };   // as on the card
   const CRU = {B:'чёрный',W:'белый',R:'красный',G:'зелёный'};
-  const tkey = f => { const k = f.colors.map(c => KEY[c]); return k.length < 2 ? k[0] : ['bw','br','bg','wr','wg','rg'].find(x => x.includes(k[0]) && x.includes(k[1])); };
   document.getElementById('facs-r').innerHTML = D.factions.filter(f => f.colors.length).sort((a, b) => a.colors.length - b.colors.length).map(f => {
-    const k = tkey(f);
-    return `<div class="fc${LEAD[f.id] ? ' on' : ''}"><svg viewBox="-18 -20 36 40" width="36" height="40"><clipPath id="fh-${k}"><polygon points="${hexPts(0, 0, 19, false)}"/></clipPath>${tile(hexPts(0, 0, 19, false), TC[k], `img/${k}.webp`, 'x="-16.5" y="-19" width="33" height="38"', 'fh-' + k)}</svg>
-<div><b><span class="sg">${sigils(f, 20)}</span> ${esc(f.name_en)}</b> ${esc(f.name_ru)}<span>${f.colors.map(c => CRU[c]).join(' + ')}${LEAD[f.id] ? ' · Лидер ' + LEAD[f.id] + ' · <i>в прототипе</i>' : ''}</span></div></div>`;
+    return `<div class="fc${f.playable ? ' on' : ''}"><svg viewBox="-18 -20 36 40" width="36" height="40"><clipPath id="fh-${f.id}"><polygon points="${hexPts(0, 0, 19, false)}"/></clipPath>${tile(hexPts(0, 0, 19, false), f.color, url(f.tiles[0]), 'x="-16.5" y="-19" width="33" height="38"', 'fh-' + f.id)}</svg>
+<div><b><span class="sg">${sigils(f, 20)}</span> ${esc(f.name_en)}</b> ${esc(f.name_ru)}<span>${f.colors.map(c => CRU[c]).join(' + ')}${f.playable ? ' · Лидер ' + esc(leaderName(f)) + ' · <i>в прототипе</i>' : ''}</span></div></div>`;
   }).join('');
 
   // card anatomy: a real card face
@@ -690,7 +700,7 @@ ${hx(150, 105, FC.fire, 'Iron Wrath', '4 HP · ATK 2 · DEF 0', 'после бо
 }
 addEventListener('hashchange', route);
 route();
-}
+})();
 </script>
 </body>
 </html>
