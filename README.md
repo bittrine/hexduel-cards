@@ -6,3 +6,4 @@
 
 `index.html` — исходник вьювера и правил (редактируется здесь). `cards.js` и `art/` собираются из репозитория `hexduel`:
 `python3 tools/cardview/build.py . <out>`, затем скопировать `<out>/cards.js` и `<out>/art` сюда. `img/` — тайлы, города (`town_*.webp`, 256 px) и значки маны из `hexduel/assets`.
+`img/im_*.png` и `img/pm_*.png` — значки маны из `hexduel/assets/mana`: силуэт IM и медальон PM. Медальоны цветов фракции служат её сигилом в фильтре, заголовке, карте и правилах.
