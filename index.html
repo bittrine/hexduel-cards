@@ -38,6 +38,8 @@ main{padding:18px max(16px,4vw) 48px}
 .lore h2{font-size:clamp(26px,3vw,40px);color:var(--ct)}
 .lore summary{cursor:pointer;color:var(--mute);margin-top:6px}
 .lore p{white-space:pre-line;max-width:75ch;margin:8px 0 0}
+.grid .tier{grid-column:1/-1;margin:14px 0 -6px;font-size:24px}
+.grid .tier small{font-size:15px;font-weight:400;opacity:.7}
 .grid{max-width:1240px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);cursor:pointer;text-align:left;padding:0;transition:transform .15s}
 .card:hover{transform:translateY(-3px)}
@@ -473,7 +475,15 @@ function render() {
   const q = st.q.trim().toLowerCase();
   shown = D.cards.filter(c => (st.fac === 'all' || c.faction === st.fac) && (st.kind === 'all' || c.kind === st.kind) && (!st.art || c.art)
     && (!q || [c.name.en, c.name.ru, c.text, c.id, ...(c.tags || [])].join(' ').toLowerCase().includes(q)));
-  grid.innerHTML = shown.map(cardHtml).join('');
+  // headings: units, then spells by tempo tier (cards.js comes already sorted), restarted per faction
+  let last = '';
+  grid.innerHTML = shown.map((c, i) => {
+    const t = c.kind === 'spell' && (RAW.spell_tiers || [])[c.tempo], name = t ? t.name : KIND.find(([k]) => k === c.kind)[1];
+    const key = c.faction + name, head = key !== last;
+    last = key;
+    const fac = st.fac === 'all' ? `${esc((FAC[c.faction] || {}).name_en || c.faction)} · ` : '';
+    return (head ? `<h2 class="tier">${fac}${esc(name)}${t ? ` <small>${esc(t.mana)}</small>` : ''}</h2>` : '') + cardHtml(c, i);
+  }).join('');
   document.getElementById('empty').hidden = shown.length > 0;
   document.getElementById('count').textContent = `${shown.length} из ${D.cards.length}`;
   const f = FAC[st.fac];
