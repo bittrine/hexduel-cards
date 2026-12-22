@@ -354,14 +354,14 @@ body.rv [data-cards],body.rv main{display:none}
 </div>
 </section>
 <dialog id="dlg"></dialog>
-<script src="cards.js?v=48"></script>
+<script src="cards.js?v=50"></script>
 <script>
 {
 const RAW = window.CARDS || {factions: [], cards: []};
 const HIDDEN = new Set(['inferno']);   // factions kept out of the viewer for now
 const ART_ALIAS = {'neutral.summon_elemental': 'art/neutral/mana_elemental.webp'};   // one art for the spell and its token
 for (const c of RAW.cards) if (!c.art && ART_ALIAS[c.id]) c.art = ART_ALIAS[c.id];
-const ART_V = '48';   // bump with every art / cards.js update: Pages and browsers cache files by name
+const ART_V = '50';   // bump with every art / cards.js update: Pages and browsers cache files by name
 for (const c of RAW.cards) if (c.art) c.art += '?v=' + ART_V;
 const D = {factions: RAW.factions.filter(f => !HIDDEN.has(f.id)), cards: RAW.cards.filter(c => !HIDDEN.has(c.faction))};
 const FC = {fire:'#c8412b',nature:'#4f7d3a',light:'#b8901c',death:'#4a3d58',elves:'#2f8a73',order:'#8e1b1b',inferno:'#7a1f3b',myrkvid:'#5d6b2a',mountain_masters:'#8a5a2b',architects:'#3f4f86',neutral:'#77716a'};
