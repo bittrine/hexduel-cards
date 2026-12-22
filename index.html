@@ -28,6 +28,7 @@ h1{font-size:clamp(22px,3.4vw,34px);margin-right:auto}
 .chip{flex:none;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+.chip .sg{margin-left:-6px}
 .chip[aria-pressed=true] i{background:#fff}
 .sub{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:8px;color:var(--mute);font-size:15px}
 .sub label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
@@ -58,7 +59,16 @@ main{padding:18px max(16px,4vw) 48px}
 .st span b{font-weight:700}
 .pip{min-width:22px;height:22px;border-radius:11px;display:inline-grid;grid-auto-flow:column;place-items:center;font-size:13px;font-weight:700;padding:0 6px;border:1px solid #0004;box-shadow:0 1px 2px #0003}
 .W{background:#f3ead2;color:#3b3220}.B{background:#2a2430;color:#eee}.R{background:#c8412b;color:#fff}.G{background:#4f7d3a;color:#fff}.any{background:#9a958d;color:#fff}.hp{background:#7a1020;color:#fff}.ap{background:#e6e2da;color:#222}
-.pip.lock{border:2px dashed #000a;box-shadow:none}.pipk{font-size:11px;font-weight:700;margin-right:1px}
+.pip.lock{border:2px dashed #000a;box-shadow:none}
+.pip.m{background:#fff;color:#1a1816;gap:3px;padding:0 6px 0 3px;height:26px;border-radius:13px}
+.pip.m.pm{background:#f3efe6}
+.pip.m b{font-size:14px}
+.mi{display:block;object-fit:contain}
+.pic .pip img.mi,.pip img.mi{width:18px;height:18px}
+.sg{display:inline-flex;gap:3px;vertical-align:middle}
+.fc .sg{display:inline-flex;vertical-align:-4px;margin-right:4px}
+.lore h2 .sg{margin-right:10px;vertical-align:-4px}
+.kv .pip{margin-right:4px}.pipk{font-size:11px;font-weight:700;margin-right:1px}
 #empty{text-align:center;color:var(--mute);padding:40px 0}
 dialog{border:0;padding:0;border-radius:14px;max-width:min(980px,94vw);width:100%;max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0008}
 dialog::backdrop{background:#000a}
@@ -70,7 +80,7 @@ dialog::backdrop{background:#000a}
 .dlg .full{white-space:pre-line}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:10px;background:#000a;color:#fff;font-size:30px;cursor:pointer;z-index:2}.nav:disabled{opacity:.25;cursor:default}.prev{left:8px}.next{right:8px}
 .pos{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;background:#000b;color:#fff;font-size:13px;padding:2px 10px;border-radius:10px;z-index:2}
-@media(max-width:720px){.nav{top:26vh;height:56px}.pos{top:14px;bottom:auto}}
+@media(max-width:720px){.nav{top:26vh;height:56px}.pos{top:46px;bottom:auto;left:12px;transform:none}}
 .dlg .cost{right:62px}
 .dlg{touch-action:pan-y}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:22px;border:0;background:#000b;color:#fff;font-size:22px;cursor:pointer;z-index:2}
@@ -101,7 +111,11 @@ figure{margin:0}figcaption{color:var(--mute);font-size:14px;margin-top:6px}
 .steps span{color:var(--mute);font-size:15px}
 .mana{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .mana div{background:var(--panel);border-radius:10px;padding:12px 14px}
-.mana img{float:left;margin:0 12px 4px 0}.mana p{margin:4px 0 0;font-size:15px}
+.mana img{float:left;margin:0 12px 4px 0}.mana img{background:#fff;border-radius:50%;padding:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin:12px 0}
+.cols div{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:10px;padding:8px 12px}
+.cols img{background:#fff;border-radius:50%;padding:2px}
+.cols span{font-size:14px;color:var(--mute)}.mana p{margin:4px 0 0;font-size:15px}
 .ex{border-left:4px solid var(--acc);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
 .kv.big{font-size:16px;gap:6px 14px}
 .cardfig .card{cursor:default;max-width:260px;margin:0 auto}
@@ -203,9 +217,11 @@ body.rv [data-cards],body.rv main{display:none}
 
 <h3 id="r-mana">Мана: источники, IM и PM</h3>
 <div class="mana">
-<div><img src="img/im_r.png?v=48" alt="" width="48" height="48"><b>IM — мгновенная</b><p>Приходит в начале хода и сгорает в конце. Ею платят за юнитов и заклинания.</p></div>
-<div><img src="img/pm_r.png?v=48" alt="" width="48" height="48"><b>PM — постоянная</b><p>Лидер добывает её на любом цветном гексе: 1 AP даёт +1 PM цвета этого гекса. PM копится от хода к ходу.</p></div>
+<div><img src="img/im_r.png?v=49" alt="" width="48" height="48"><b>IM — мгновенная</b><p>Приходит в начале хода и сгорает в конце. Ею платят за юнитов и заклинания.</p></div>
+<div><img src="img/pm_r.png?v=49" alt="" width="48" height="48"><b>PM — постоянная</b><p>Лидер добывает её на любом цветном гексе: 1 AP даёт +1 PM цвета этого гекса. PM копится от хода к ходу.</p></div>
 </div>
+<div class="cols"><div><img src="img/im_r.png?v=49" alt="IM" width="32" height="32"><img src="img/pm_r.png?v=49" alt="PM" width="32" height="32"><b>Красная</b><span>огонь</span></div><div><img src="img/im_b.png?v=49" alt="IM" width="32" height="32"><img src="img/pm_b.png?v=49" alt="PM" width="32" height="32"><b>Чёрная</b><span>череп</span></div><div><img src="img/im_w.png?v=49" alt="IM" width="32" height="32"><img src="img/pm_w.png?v=49" alt="PM" width="32" height="32"><b>Белая</b><span>солнце</span></div><div><img src="img/im_g.png?v=49" alt="IM" width="32" height="32"><img src="img/pm_g.png?v=49" alt="PM" width="32" height="32"><b>Зелёная</b><span>трискелион</span></div></div>
+<p class="note">Сигил фракции — медальоны её цветов: у одноцветных один, у гибридов два (например, Elderkin — солнце и трискелион).</p>
 <p><b>Источник маны</b> — тайл с белым ромбиком вверху. Если в начале твоего хода на нём стоит твой юнит, ты получаешь +1 IM цвета источника. С двухцветного источника приходит твой цвет, если он там есть. Несколько юнитов на одном источнике дают всё равно 1. Лидер на источнике IM не приносит, для него любой цветной гекс, источник или нет, — место добычи PM. Magma Lock Огня перекрывает источник на 3 хода.</p>
 <ul>
 <li><b>Город</b> каждый ход даёт +1 IM цвета фракции, в первый ход игрока +2. В городе Лидер тоже может добывать PM.</li>
@@ -215,7 +231,7 @@ body.rv [data-cards],body.rv main{display:none}
 <li><b>Ритуал</b> (1 AP): вся IM сливается в один цвет, минус 1.</li>
 <li><b>Generic</b> (серая цифра) оплачивается любым цветом.</li>
 </ul>
-<div class="ex"><b>Пример.</b> У Огня 2 красных IM и 3 красных PM. Dragonslayer стоит <span class="pip R"><span class="pipk">IM</span>4</span> (4 красных IM) и блокирует <span class="pip R lock"><span class="pipk">PM</span>2</span> (2 красные PM). Лидер тратит 1 AP на «Открыть PM», затем 1 AP на призыв. 2 PM уходят в блок, недостающие 2 IM берутся из открытой PM. После этого AP кончились, и у игрока нет свободной PM.</div>
+<div class="ex"><b>Пример.</b> У Огня 2 красных IM и 3 красных PM. Dragonslayer стоит <span class="pip m im"><img class="mi" src="img/im_r.png?v=49" alt="IM" width="18" height="18"><b>4</b></span> (4 красных IM) и блокирует <span class="pip m pm lock"><img class="mi" src="img/pm_r.png?v=49" alt="PM" width="18" height="18"><b>2</b></span> (2 красные PM). Лидер тратит 1 AP на «Открыть PM», затем 1 AP на призыв. 2 PM уходят в блок, недостающие 2 IM берутся из открытой PM. После этого AP кончились, и у игрока нет свободной PM.</div>
 
 <h3 id="r-turn">Ход: три фазы</h3>
 <ol class="steps">
@@ -232,7 +248,7 @@ body.rv [data-cards],body.rv main{display:none}
 <figure class="cardfig" id="anat"></figure>
 <dl class="kv big">
 <dt>HP</dt><dd>здоровье</dd><dt>ATK</dt><dd>урон атаки</dd><dt>SPD</dt><dd>гексов за фазу движения</dd><dt>DEF</dt><dd>вычитается из каждого обычного удара по юниту</dd><dt>RNG</dt><dd>range, дальность атаки: 0, 1 или 2+</dd>
-<dt>Цена</dt><dd>кружки справа вверху: «IM 4» — 4 IM этого цвета, «PM 2» в штриховой рамке — 2 PM в блоке</dd><dt>×N</dt><dd>копий в колоде; у копий бывают разные статы, таблица — в открытой карте</dd>
+<dt>Цена</dt><dd>значки справа вверху: чёрный силуэт с числом — столько IM этого цвета, цветной медальон — PM, медальон в штриховой рамке — PM в блоке, серый кружок — IM любого цвета</dd><dt>×N</dt><dd>копий в колоде; у копий бывают разные статы, таблица — в открытой карте</dd>
 </dl>
 </div>
 
@@ -242,7 +258,7 @@ body.rv [data-cards],body.rv main{display:none}
 <div><figure class="cardfig anat2" id="anat2"></figure><div id="anat2-cp"></div></div>
 <ol class="nl">
 <li><b>Тип карты</b> — Юнит. Бывают ещё Заклинание и Артефакт. У Лидера здесь написано «Лидер».</li>
-<li><b>Цена.</b> <span class="pip G"><span class="pipk">IM</span>4</span> — 4 зелёных IM, их тратят при призыве. <span class="pip G lock"><span class="pipk">PM</span>2</span> в штриховой рамке — 2 зелёные PM, которые блокируются, пока Леший жив. Серый кружок означал бы generic, то есть ману любого цвета.</li>
+<li><b>Цена.</b> <span class="pip m im"><img class="mi" src="img/im_g.png?v=49" alt="IM" width="18" height="18"><b>4</b></span> — 4 зелёных IM, их тратят при призыве. <span class="pip m pm lock"><img class="mi" src="img/pm_g.png?v=49" alt="PM" width="18" height="18"><b>2</b></span> в штриховой рамке — 2 зелёные PM, которые блокируются, пока Леший жив. Серый кружок с числом означал бы generic, то есть ману любого цвета.</li>
 <li><b>Имя</b> карты. Если есть русское имя, оно стоит строкой ниже.</li>
 <li><b>Слот, теги, копии.</b> «T2 · Танк» — тир и класс (см. «Юниты»). «Giant» — тег. Теги проверяют другие карты: например, Натиск Сурта не вытесняет [Giant]. «×4 (разные)» — в колоде до 4 копий, и статы у них отличаются.</li>
 <li><b>Статы</b> копии 1: <b>HP 4</b> — здоровье. <b>ATK 3</b> — урон атаки. <b>SPD 2</b> — до 2 гексов за фазу движения. <b>DEF 0</b> — вычитается из каждого удара. <b>RNG 1</b> — бьёт соседний гекс. <b>DEF в корнях 2</b> — особый стат этой карты, бонус DEF от Rooted Defense. Население (4 у Лешего) на лице карты не пишется, его видно в открытой карте.</li>
@@ -363,7 +379,15 @@ try { Object.assign(st, JSON.parse(localStorage.getItem('cardview') || '{}')); }
 if (st.fac !== 'all' && !D.factions.some(f => f.id === st.fac)) st.fac = 'all';
 const save = () => { try { localStorage.setItem('cardview', JSON.stringify(st)); } catch (e) {} };
 
-const pips = (o, cls, x = '') => Object.entries(o || {}).map(([k, n]) => `<span class="pip ${k} ${x}" title="${x ? 'PM блок' : esc(cls)} ${esc(k)}">${cls ? `<span class="pipk">${esc(cls)}</span>` : ''}${esc(n)}</span>`).join('');
+const MV = 49;                                     // cache key for img/ mana icons
+const CN = {R: 'Красная', B: 'Чёрная', W: 'Белая', G: 'Зелёная', any: 'Любая'};
+const icon = (kind, k, sz = 18) => `<img class="mi" src="img/${kind}_${k.toLowerCase()}.png?v=${MV}" alt="" width="${sz}" height="${sz}">`;
+const sigils = (f, sz = 18) => (f && f.colors || []).map(k => icon('pm', k, sz)).join('');
+const pips = (o, cls, x = '') => Object.entries(o || {}).map(([k, n]) => {
+  const t = `${cls}${x ? ' в блоке' : ''}: ${CN[k] || k} ×${n}`;
+  if (k === 'any') return `<span class="pip any" title="${esc(t)}">${esc(n)}</span>`;
+  return `<span class="pip m ${cls === 'IM' ? 'im' : 'pm'} ${x}" title="${esc(t)}">${icon(cls === 'IM' ? 'im' : 'pm', k)}<b>${esc(n)}</b></span>`;
+}).join('');
 function costHtml(c) {
   if (!c) return '';
   let h = pips(c.im, 'IM') + pips(c.pm, 'PM') + pips(c.pm_lock, 'PM', 'lock');
@@ -426,7 +450,7 @@ function cardHtml(c, i) {
 const fEl = document.getElementById('facs'), kEl = document.getElementById('kinds');
 function chips() {
   fEl.innerHTML = [['all', 'Все фракции', '#1a1816'], ...D.factions.map(f => [f.id, f.name_en || f.name_ru, FC[f.id]])]
-    .map(([id, n, c]) => `<button class="chip" style="--c:${c}" data-f="${id}" aria-pressed="${st.fac === id}">${id === 'all' ? '' : '<i></i>'}${esc(n)}</button>`).join('');
+    .map(([id, n, c]) => `<button class="chip" style="--c:${c}" data-f="${id}" aria-pressed="${st.fac === id}">${id === 'all' ? '' : FAC[id] && FAC[id].colors && FAC[id].colors.length ? `<span class="sg">${sigils(FAC[id], 22)}</span>` : '<i></i>'}${esc(n)}</button>`).join('');
   kEl.innerHTML = KIND.map(([id, n]) => `<button class="chip" data-k="${id}" aria-pressed="${st.kind === id}">${n}</button>`).join('');
 }
 const grid = document.getElementById('grid');
@@ -439,7 +463,7 @@ function render() {
   document.getElementById('empty').hidden = shown.length > 0;
   document.getElementById('count').textContent = `${shown.length} из ${D.cards.length}`;
   const f = FAC[st.fac];
-  document.getElementById('lore').innerHTML = f && f.mechanics ? `<section class="lore" style="--c:${FC[f.id]}"><h2>${esc(f.name_en)}${f.name_ru && f.name_ru !== f.name_en ? ' <small>' + esc(f.name_ru) + '</small>' : ''}</h2>
+  document.getElementById('lore').innerHTML = f && f.mechanics ? `<section class="lore" style="--c:${FC[f.id]}"><h2><span class="sg">${sigils(f, 40)}</span>${esc(f.name_en)}${f.name_ru && f.name_ru !== f.name_en ? ' <small>' + esc(f.name_ru) + '</small>' : ''}</h2>
 <details><summary>Механики фракции</summary><p>${esc(f.mechanics.trim())}</p></details></section>` : '';
 }
 function copiesTable(u) {
@@ -457,7 +481,7 @@ function open(i) {
   if (i < 0 || i >= shown.length) return;
   cur = i;
   const c = shown[i];
-  const dl = [['Фракция', (FAC[c.faction] || {}).name_en || c.faction], ['Цена', costText(c.cost)], ['ID', c.id]];
+  const dl = [['Фракция', `<span class="sg">${sigils(FAC[c.faction], 22)}</span> ${esc((FAC[c.faction] || {}).name_en || c.faction)}`], ['Цена', `${costHtml(c.cost)} ${esc(costText(c.cost))}`], ['ID', c.id]];
   if (c.kind === 'unit') dl.splice(1, 0, ['Тип', meta(c)], ['Население', c.population ?? '—']);
   if (c.keywords) dl.push(['Ключевые слова', c.keywords.join(', ')]);
   if (c.kind === 'spell') dl.splice(1, 0, ['Тип', meta(c)], ['Группа', c.group || '—']);
@@ -469,7 +493,7 @@ function open(i) {
   d.style.setProperty('--c', col(c));
   d.innerHTML = `<button class="x" aria-label="Закрыть">×</button><div class="dlg" style="--c:${col(c)}">${pic(c, true)}<div class="info">
 <h2>${esc(c.name.en)}</h2>${c.name.ru ? `<div class="ru">${esc(c.name.ru)}</div>` : ''}
-<dl class="kv">${dl.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${k === 'Тип' ? v : esc(v)}</dd>`).join('')}</dl>
+<dl class="kv">${dl.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${k === 'Тип' || k === 'Цена' || k === 'Фракция' ? v : esc(v)}</dd>`).join('')}</dl>
 ${c.kind === 'unit' ? copiesTable(c) : ''}<div class="full">${esc(c.text)}</div>${vars}
 ${c.note ? `<div class="meta">${esc(c.note)}</div>` : ''}</div></div>`;
   d.insertAdjacentHTML('afterbegin', `<button class="nav prev" aria-label="Предыдущая" ${i ? '' : 'disabled'}>‹</button><button class="nav next" aria-label="Следующая" ${i < shown.length - 1 ? '' : 'disabled'}>›</button><span class="pos">${i + 1} / ${shown.length}</span>`);
@@ -593,7 +617,7 @@ function drawRules() {
   document.getElementById('facs-r').innerHTML = D.factions.filter(f => f.colors.length).sort((a, b) => a.colors.length - b.colors.length).map(f => {
     const k = tkey(f);
     return `<div class="fc${LEAD[f.id] ? ' on' : ''}"><svg viewBox="-18 -20 36 40" width="36" height="40"><clipPath id="fh-${k}"><polygon points="${hexPts(0, 0, 19, false)}"/></clipPath><polygon points="${hexPts(0, 0, 19, false)}" fill="${TC[k]}"/><image href="img/${k}.webp" x="-16.5" y="-19" width="33" height="38" clip-path="url(#fh-${k})" preserveAspectRatio="none" style="mix-blend-mode:multiply"/></svg>
-<div><b>${esc(f.name_en)}</b> ${esc(f.name_ru)}<span>${f.colors.map(c => CRU[c]).join(' + ')}${LEAD[f.id] ? ' · Лидер ' + LEAD[f.id] + ' · <i>в прототипе</i>' : ''}</span></div></div>`;
+<div><b><span class="sg">${sigils(f, 20)}</span> ${esc(f.name_en)}</b> ${esc(f.name_ru)}<span>${f.colors.map(c => CRU[c]).join(' + ')}${LEAD[f.id] ? ' · Лидер ' + LEAD[f.id] + ' · <i>в прототипе</i>' : ''}</span></div></div>`;
   }).join('');
 
   // card anatomy: a real card face
