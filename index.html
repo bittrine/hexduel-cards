@@ -564,6 +564,23 @@ dlg.addEventListener('touchend', e => {
 }, {passive: true});
 dlg.addEventListener('close', () => { const b = grid.querySelector(`[data-i="${cur}"]`); if (b) b.focus({preventScroll: false}); });
 dlg.onclick = e => { if (e.target.id === 'dlg') e.target.close(); };
+// With one faction selected, a horizontal swipe over the card list steps to the neighbouring faction (wraps).
+const mainEl = document.querySelector('main');
+let fx = null, fy = 0;
+mainEl.addEventListener('touchstart', e => { fx = e.touches.length === 1 && st.fac !== 'all' ? e.touches[0].clientX : null; if (fx !== null) fy = e.touches[0].clientY; }, {passive: true});
+mainEl.addEventListener('touchend', e => {
+  if (fx === null || document.body.classList.contains('rv')) return;
+  const dx = e.changedTouches[0].clientX - fx, dy = e.changedTouches[0].clientY - fy;
+  fx = null;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+  const ids = D.factions.map(f => f.id), i = ids.indexOf(st.fac);
+  if (i < 0) return;
+  st.fac = ids[(i + (dx < 0 ? 1 : -1) + ids.length) % ids.length];
+  save(); chips(); render();
+  const b = fEl.querySelector('[aria-pressed=true]'); if (b) b.scrollIntoView({block: 'nearest', inline: 'center'});
+  window.scrollTo(0, 0);
+  mainEl.animate([{opacity: 0, transform: `translateX(${dx < 0 ? 40 : -40}px)`}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'});
+}, {passive: true});
 chips(); render();
 
 const rulesEl = document.getElementById('rules'), rl = document.getElementById('rl');
