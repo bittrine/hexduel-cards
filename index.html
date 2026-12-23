@@ -21,7 +21,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 h1{font-size:clamp(22px,3.4vw,34px);margin-right:auto}
 .rl.play{background:#2f6b3a}
-@media(max-width:520px){.top{gap:8px}.top h1{font-size:19px}.rl{padding:0 11px;height:40px}}
+@media(max-width:520px){.top{gap:8px}.top h1{font-size:19px}.rl{padding:0 11px;height:40px}#lang{height:40px}.top #q{flex:1 1 0;min-width:180px}}
 .rl{height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:22px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
 #q{height:44px;min-width:200px;flex:0 1 320px;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
 .row{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
@@ -38,7 +38,7 @@ main{padding:18px max(16px,4vw) 48px}
 .lore h2{font-size:clamp(26px,3vw,40px);color:var(--ct)}
 .lore summary{cursor:pointer;color:var(--mute);margin-top:6px}
 .lore p,.lore dd{white-space:pre-line;max-width:75ch;margin:8px 0 0}
-.lore dl{margin:4px 0 0}.lore dt{font-weight:700;margin-top:10px}.lore dd{margin:0}
+.lore .land{color:var(--mute);margin-top:2px}.lore dl{margin:4px 0 0}.lore dt{font-weight:700;margin-top:10px}.lore dd{margin:0}
 .grid .tier{grid-column:1/-1;margin:14px 0 -6px;font-size:24px}
 .grid .tier small{font-size:15px;font-weight:400;opacity:.7}
 .grid{max-width:1240px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
@@ -139,22 +139,23 @@ body.rv [data-cards],body.rv main{display:none}
 <body>
 <header>
   <div class="top">
-    <h1>Карты Hex Duel</h1>
+    <h1 data-en="Hex Duel cards">Карты Hex Duel</h1>
     <a class="rl" id="rl" href="#rules">Правила</a>
-    <a class="rl play" href="https://bittrine.github.io/hexduel-play/">▶ Играть</a>
-    <input id="q" type="search" placeholder="Поиск по имени и тексту" aria-label="Поиск">
+    <a class="rl play" href="https://bittrine.github.io/hexduel-play/" data-en="▶ Play">▶ Играть</a>
+    <button class="chip" id="lang"></button>
+    <input id="q" type="search" placeholder="Поиск по имени и тексту" aria-label="Поиск" data-en-placeholder="Search names and texts" data-en-aria-label="Search">
   </div>
-  <div class="row" id="facs" data-cards role="toolbar" aria-label="Фракции"></div>
+  <div class="row" id="facs" data-cards role="toolbar" aria-label="Фракции" data-en-aria-label="Factions"></div>
   <div class="sub" data-cards>
-    <span class="row" id="kinds" style="padding:0" role="toolbar" aria-label="Тип"></span>
-    <label><input type="checkbox" id="artonly"> только с артом</label>
+    <span class="row" id="kinds" style="padding:0" role="toolbar" aria-label="Тип" data-en-aria-label="Type"></span>
+    <label><input type="checkbox" id="artonly"> <span data-en="with art only">только с артом</span></label>
     <span id="count"></span>
   </div>
 </header>
 <main>
   <div id="lore"></div>
   <div class="grid" id="grid"></div>
-  <p id="empty" hidden>Ничего не найдено.</p>
+  <p id="empty" data-en="Nothing found." hidden>Ничего не найдено.</p>
 </main>
 <section id="rules" hidden>
 <div class="rw">
@@ -174,17 +175,17 @@ body.rv [data-cards],body.rv main{display:none}
 <tr><th></th><th>Цена</th><th>Население</th><th>Копий в колоде</th><th>Раны</th></tr>
 <tr><td><b>Лидер</b></td><td>не карта колоды</td><td>1</td><td>—</td><td>копятся</td></tr>
 <tr><td><b>T1</b> — первый тир</td><td>1–2 IM (instant mana, мгновенная мана)</td><td>1</td><td>до 5, все одинаковые</td><td>исцеляются в конце хода</td></tr>
-<tr><td><b>T2</b> — второй тир</td><td>4 IM (у Смерти 3) + блок 1–2 PM (permanent mana, постоянная мана)</td><td>2–4</td><td>до 4, статы у копий разные</td><td>исцеляются в конце хода</td></tr>
-<tr><td><b>Зверь</b> (T3)</td><td>7 IM (у Смерти 6) + блок 3 PM</td><td>4–6</td><td>до 2, статы у копий разные</td><td>копятся</td></tr>
+<tr><td><b>T2</b> — второй тир</td><td>4 IM (у Нави 3) + блок 1–2 PM (permanent mana, постоянная мана)</td><td>2–4</td><td>до 4, статы у копий разные</td><td>исцеляются в конце хода</td></tr>
+<tr><td><b>Зверь</b> (T3)</td><td>7 IM (у Нави 6) + блок 3 PM</td><td>4–6</td><td>до 2, статы у копий разные</td><td>копятся</td></tr>
 </table></div>
 <ul>
-<li><b>Лидер</b> (15 HP, DEF 2, ATK 0 — attack, урон атаки; SPD 1 — speed, скорость в гексах за ход) — это ты на поле. Он начинает в своём городе, даёт 2 AP (action points, очки действий) в фазе Лидера, призывает юнитов, колдует и добывает PM. Сам не атакует. Лидеры прототипа: Pyromancer (Огонь), Lich (Смерть), Волхв (Природа), Saint (Свет).</li>
+<li><b>Лидер</b> (15 HP, DEF 2, ATK 0 — attack, урон атаки; SPD 1 — speed, скорость в гексах за ход) — это ты на поле. Он начинает в своём городе, даёт 2 AP (action points, очки действий) в фазе Лидера, призывает юнитов, колдует и добывает PM. Сам не атакует. Лидеры прототипа: Пиромант (Ярь), Лич (Навь), Волхв (Древичи), Святая (Светозарь).</li>
 <li><b>T1</b> — дешёвая пехота: по цене её можно выставить с первого хода, она занимает и держит источники.</li>
 <li><b>T2</b> — сильнее, но блокирует PM на всю свою жизнь. Пока юнит жив, эта PM не тратится.</li>
 <li><b>Зверь</b> — 18–26 HP, решает исход партии. Раны у Зверя не исцеляются, поэтому его можно сточить за несколько ходов.</li>
 <li><b>DD</b> (damage dealer, «дамагер») — класс урона: высокий ATK, мало HP, обычно SPD 2. Его задача — убивать и давить на город.</li>
 <li><b>Танк</b> — класс защиты: держит удар и место. У него больше HP или DEF, защитные способности (Корневой Оплот, Sacred Ward), часто SPD 1.</li>
-<li>Так что «T1 DD» — дешёвый атакующий юнит (у Огня Berserker), а «T2 Танк» — дорогой защитник (у Света Hermit). В каждой фракции по одному юниту на каждое сочетание: T1 DD, T1 Танк, T2 DD, T2 Танк и Зверь.</li>
+<li>Так что «T1 DD» — дешёвый атакующий юнит (у фракции Ярь это Берсерк), а «T2 Танк» — дорогой защитник (у фракции Светозарь это Отшельник). В каждой фракции по одному юниту на каждое сочетание: T1 DD, T1 Танк, T2 DD, T2 Танк и Зверь.</li>
 </ul>
 
 <h3 id="r-setup">Подготовка к партии</h3>
@@ -198,10 +199,10 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-board">Поле: 37 гексов, 3 кольца</h3>
 <div class="two">
 <figure><svg id="board" viewBox="-252 -168 504 336" role="img" aria-label="Схема поля"></svg>
-<figcaption>Пример раскладки: Unquenched (Огонь, слева) против Darkborn (Смерть, справа). Белые линии — границы колец, цифры — номера колец (центр — кольцо 0). Кольцо 1 высветлено, кольцо 3 затемнено. Ромбик вверху гекса — источник маны. Синий гекс — Река/Озеро, тайл Природы.</figcaption></figure>
+<figcaption>Пример раскладки: Ярь (слева) против Нави (справа). Белые линии — границы колец, цифры — номера колец (центр — кольцо 0). Кольцо 1 высветлено, кольцо 3 затемнено. Ромбик вверху гекса — источник маны. Синий гекс — Река/Озеро, тайл Древичей.</figcaption></figure>
 <div>
 <ul>
-<li>Гексы стоят остриём вверх. <b>Город игрока 1 — на левом краю, игрока 2 — на правом.</b> Город — особый тайл с артом и цветом своей фракции.</li>
+<li>Гексы стоят остриём вверх. <b>Город игрока 1 — на левом краю, игрока 2 — на правом.</b> Город — столица, особый тайл с артом и цветом своей фракции. <span id="capitals"></span></li>
 <li><b>Центр — Руины</b>: бесцветный гекс, маны не даёт, призывать туда нельзя.</li>
 <li><b>Кольцо 1</b> — всегда шесть общих двухцветных источников, в случайном порядке. За них идёт главная борьба.</li>
 <li><b>Родные земли.</b> У каждой фракции пачка из 8 родных тайлов: 5 источников и 3 пустых. Она ложится на 8 случайных гексов из 13 своей половины колец 2–3 (те, что ближе к своему городу). Перед раскладкой каждый оставляет себе 3 родных источника, а 2 случайных отдаёт сопернику, поэтому два твоих источника лежат на его половине, а два его — на твоей.</li>
@@ -214,8 +215,8 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-color">Цвет и родные тайлы</h3>
 <ul>
 <li>У каждого тайла, кроме Руин, есть цвет: один или два. Цвет виден по тонировке тайла, палитра — в разделе «Фракции».</li>
-<li><b>Родной тайл</b> — тайл ровно цвета твоей фракции: для Огня красный, для Смерти чёрный, для Света белый, для Природы зелёный (Лес или Река/Озеро). Двухцветный тайл родным для чистой фракции не считается, но его цвет она использовать может.</li>
-<li>На родном тайле юниты <b>Огня и Света получают +1 SPD</b>. Природа опирается на подтипы своих тайлов: Медведица в Лесу ходит на 3, Русалка и многие заклинания Природы работают на Лесе или Реке. Заклинание Смерти Eclipse отключает эти бонусы у врага.</li>
+<li><b>Родной тайл</b> — тайл ровно цвета твоей фракции: Ярь — красный, Навь — чёрный, Светозарь — белый, Древичи — зелёный (Лес или Река/Озеро). Двухцветный тайл родным для чистой фракции не считается, но его цвет она использовать может.</li>
+<li>На родном тайле юниты <b>фракций Ярь и Светозарь получают +1 SPD</b>. Древичи опираются на подтипы своих тайлов: Медведица в Лесу ходит на 3, Русалка и многие заклинания Древичей работают на Лесе или Реке. Заклинание Нави «Вечное затмение» отключает эти бонусы у врага.</li>
 <li>Цвет гекса решает, какую PM добывает на нём Лидер (см. «Мана»), и какую IM даёт источник.</li>
 </ul>
 
@@ -225,8 +226,8 @@ body.rv [data-cards],body.rv main{display:none}
 <div><img data-mana="pm_r" alt="" width="48" height="48"><b>PM — постоянная</b><p>Лидер добывает её на любом цветном гексе: 2 AP, то есть весь ход Лидера, дают +1 PM цвета этого гекса. PM копится от хода к ходу.</p></div>
 </div>
 <div class="cols"><div><img data-mana="im_r" alt="IM" width="32" height="32"><img data-mana="pm_r" alt="PM" width="32" height="32"><b>Красная</b><span>огонь</span></div><div><img data-mana="im_b" alt="IM" width="32" height="32"><img data-mana="pm_b" alt="PM" width="32" height="32"><b>Чёрная</b><span>череп</span></div><div><img data-mana="im_w" alt="IM" width="32" height="32"><img data-mana="pm_w" alt="PM" width="32" height="32"><b>Белая</b><span>солнце</span></div><div><img data-mana="im_g" alt="IM" width="32" height="32"><img data-mana="pm_g" alt="PM" width="32" height="32"><b>Зелёная</b><span>трискелион</span></div></div>
-<p class="note">Сигил фракции: у одноцветных это символ её маны, у гибридов — собственный знак (например, у Ironbound — молот).</p>
-<p><b>Источник маны</b> — тайл с белым ромбиком вверху. Если в начале твоего хода на нём стоит твой юнит, ты получаешь +1 IM цвета источника. С двухцветного источника приходит твой цвет, если он там есть. Несколько юнитов на одном источнике дают всё равно 1. Лидер на источнике IM не приносит, для него любой цветной гекс, источник или нет, — место добычи PM. Magma Lock Огня перекрывает источник на 3 хода.</p>
+<p class="note">Сигил фракции: у одноцветных это символ её маны, у гибридов — собственный знак (например, у Ковачей — молот).</p>
+<p><b>Источник маны</b> — тайл с белым ромбиком вверху. Если в начале твоего хода на нём стоит твой юнит, ты получаешь +1 IM цвета источника. С двухцветного источника приходит твой цвет, если он там есть. Несколько юнитов на одном источнике дают всё равно 1. Лидер на источнике IM не приносит, для него любой цветной гекс, источник или нет, — место добычи PM. Заклинание Яри «Магматический затвор» перекрывает источник на 3 хода.</p>
 <ul>
 <li><b>Город</b> каждый ход даёт +1 IM цвета фракции, в первый ход игрока +2. В городе Лидер тоже может добывать PM.</li>
 <li><b>Открыть PM</b> (1 AP): до конца хода PM можно тратить как IM, если IM не хватает.</li>
@@ -235,7 +236,7 @@ body.rv [data-cards],body.rv main{display:none}
 <li><b>Ритуал</b> (1 AP): вся IM сливается в один цвет, минус 1.</li>
 <li><b>Generic</b> (серая цифра) оплачивается любым цветом.</li>
 </ul>
-<div class="ex"><b>Пример.</b> У Огня 2 красных IM и 3 красных PM. Dragonslayer стоит <span class="pip m im"><img class="mi" data-mana="im_r" alt="IM" width="18" height="18"><b>4</b></span> (4 красных IM) и блокирует <span class="pip m pm lock"><img class="mi" data-mana="pm_r" alt="PM" width="18" height="18"><b>2</b></span> (2 красные PM). Лидер тратит 1 AP на «Открыть PM», затем 1 AP на призыв. 2 PM уходят в блок, недостающие 2 IM берутся из открытой PM. После этого AP кончились, и у игрока нет свободной PM.</div>
+<div class="ex"><b>Пример.</b> У Яри 2 красных IM и 3 красных PM. Драконоборец стоит <span class="pip m im"><img class="mi" data-mana="im_r" alt="IM" width="18" height="18"><b>4</b></span> (4 красных IM) и блокирует <span class="pip m pm lock"><img class="mi" data-mana="pm_r" alt="PM" width="18" height="18"><b>2</b></span> (2 красные PM). Лидер тратит 1 AP на «Открыть PM», затем 1 AP на призыв. 2 PM уходят в блок, недостающие 2 IM берутся из открытой PM. После этого AP кончились, и у игрока нет свободной PM.</div>
 
 <h3 id="r-turn">Ход: три фазы</h3>
 <ol class="steps">
@@ -263,15 +264,15 @@ body.rv [data-cards],body.rv main{display:none}
 <ol class="nl">
 <li><b>Тип карты</b> — Юнит. Бывают ещё Заклинание и Артефакт. У Лидера здесь написано «Лидер».</li>
 <li><b>Цена.</b> <span class="pip m im"><img class="mi" data-mana="im_g" alt="IM" width="18" height="18"><b>4</b></span> — 4 зелёных IM, их тратят при призыве. <span class="pip m pm lock"><img class="mi" data-mana="pm_g" alt="PM" width="18" height="18"><b>2</b></span> в штриховой рамке — 2 зелёные PM, которые блокируются, пока Леший жив. Серый кружок с числом означал бы generic, то есть ману любого цвета.</li>
-<li><b>Имя</b> карты. Если есть русское имя, оно стоит строкой ниже.</li>
+<li><b>Имя</b> карты. Строкой ниже — английское.</li>
 <li><b>Слот, теги, копии.</b> «T2 · Танк» — тир и класс (см. «Юниты»). «Giant» — тег. Теги проверяют другие карты: например, Натиск Сурта не вытесняет [Giant]. «×4 (разные)» — в колоде до 4 копий, и статы у них отличаются.</li>
 <li><b>Статы</b> копии 1: <b>HP 4</b> — здоровье. <b>ATK 3</b> — урон атаки. <b>SPD 2</b> — до 2 гексов за фазу движения. <b>DEF 0</b> — вычитается из каждого удара. <b>RNG 1</b> — бьёт соседний гекс. <b>DEF в корнях 2</b> — особый стат этой карты, бонус DEF от «Корневого Оплота» (Rooted Defense). Население (4 у Лешего) на лице карты не пишется, его видно в открытой карте.</li>
 <li><b>Текст способностей.</b> В скобках после имени стоит вид способности:
 <ul>
 <li><b>Пассив</b> работает всегда, без действий игрока. «Живая роща»: гекс Лешего и соседние гексы считаются Лесом для твоих юнитов. «Лесные Путы» (Entangle): в конце любой фазы движения враги рядом с Лешим получают Root (корни: в свой следующий ход юнит не может двигаться, атаковать может).</li>
 <li><b>Реакция / Instant</b> (мгновенное действие) срабатывает в ответ на действие соперника. «Корневой Оплот» (Rooted Defense): неповёрнутый Леший, которого атакуют в ход соперника, поворачивается и получает +DEF до конца фазы боя. Выбора здесь нет, поэтому игра делает это сама.</li>
-<li><b>Актив</b> (у Лешего его нет) игрок включает сам. Цена пишется в скобках: «Тап» — вместо атаки, «AP» — из действий Лидера, мана. Пример: Cleric, «Заступничество (Актив, Тап, Range 1)» — союзник рядом лечится на 3.</li>
-<li><b>Авто-шифт</b> и триггеры («когда…», «в конце…») срабатывают сами по своему условию. Пример: Ghoul принимает Истинный облик, когда рядом кто-то погибает.</li>
+<li><b>Актив</b> (у Лешего его нет) игрок включает сам. Цена пишется в скобках: «Тап» — вместо атаки, «AP» — из действий Лидера, мана. Пример: Клирик, «Заступничество (Актив, Тап, Range 1)» — союзник рядом лечится на 3.</li>
+<li><b>Авто-шифт</b> и триггеры («когда…», «в конце…») срабатывают сами по своему условию. Пример: Гуль принимает Истинный облик, когда рядом кто-то погибает.</li>
 </ul></li>
 <li><b>Копии.</b> Таблица под картой показывает статы каждой копии. У копий 3–4 Лешего другие HP, ATK и бонус корней. Нужные копии выбирают при сборке колоды.</li>
 </ol>
@@ -280,7 +281,7 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-fight">Бой: урон и контратака</h3>
 <p>Урон = ATK атакующего − DEF цели (не меньше 0). Если атакующий стоит в зоне ответного удара цели, цель <b>одновременно</b> бьёт в ответ: её ATK − DEF атакующего. Раны T1/T2 держатся только до конца хода, поэтому крепкого врага нужно добить за один ход, атакуя его несколькими юнитами.</p>
 <figure><svg id="fight" viewBox="0 0 640 210" role="img" aria-label="Пример атаки"></svg>
-<figcaption>Iron Wrath (4 HP, ATK 2, DEF 0, Range 1) бьёт Драугра (5 HP, ATK 3, DEF 1, Range 1) с соседнего гекса. Драугр получает 2 − 1 = 1 урон, Iron Wrath в ответ получает 3 − 0 = 3. В конце хода оба снова целы.</figcaption></figure>
+<figcaption>Железный Гнев (4 HP, ATK 2, DEF 0, Range 1) бьёт Драугра (5 HP, ATK 3, DEF 1, Range 1) с соседнего гекса. Драугр получает 2 − 1 = 1 урон, Железный Гнев в ответ получает 3 − 0 = 3. В конце хода оба снова целы.</figcaption></figure>
 
 <h3 id="r-range">Дальность</h3>
 <figure><svg id="ranges" viewBox="0 0 660 230" role="img" aria-label="Схема дальности"></svg><figcaption>Чёрная точка — атакующий, красные гексы — куда он достаёт.</figcaption></figure>
@@ -290,14 +291,14 @@ body.rv [data-cards],body.rv main{display:none}
 <li><b>Range 2 и больше</b>: бьёт на расстоянии от 1 до R. Ближний юнит, атакованный издалека, ответить не может.</li>
 <li>Если враг на гексе пережил бой, зашедший юнит в конце хода отходит на гекс, с которого зашёл (последний на своём пути).</li>
 </ul>
-<div class="ex"><b>Пример Range 0.</b> Вампир (3 HP, ATK 3, Range 0) входит на гекс Iron Wrath (Range 1) и бьёт на 3: Iron Wrath 4 → 1. Range 1 дотягивается до своего гекса, поэтому ответ 2: Вампир 3 → 1. В конце хода Вампир возвращается назад.</div>
+<div class="ex"><b>Пример Range 0.</b> Вампир (3 HP, ATK 3, Range 0) входит на гекс Железного Гнева (Range 1) и бьёт на 3: Железный Гнев 4 → 1. Range 1 дотягивается до своего гекса, поэтому ответ 2: Вампир 3 → 1. В конце хода Вампир возвращается назад.</div>
 
 <h3 id="r-chain">Реакции: цепочка</h3>
 <ul>
 <li>Действие, на которое соперник может ответить (атака, заклинание, способность, активация), не срабатывает сразу: оно становится звеном цепочки, и ход ответа переходит к сопернику.</li>
-<li>Ответить можно энчантом (enchant: заклинание, которое остаётся лежать на столе и срабатывает позже), лежащим на столе (ручные энчанты Света: Merciful Touch, Miracle of Faith и другие), а в фазе боя соперника ещё и тап-реакцией юнита (Cleric, Hermit, Exorcist). Или спасовать.</li>
+<li>Ответить можно энчантом (enchant: заклинание, которое остаётся лежать на столе и срабатывает позже), лежащим на столе (ручные энчанты фракции Светозарь: «Милосердная длань», «Чудо Веры» и другие), а в фазе боя соперника ещё и тап-реакцией юнита (Клирик, Отшельник, Экзорцист). Или спасовать.</li>
 <li>После двух пасов подряд цепочка разрешается с конца. Звено, чья цель исчезла, сгорает без оплаты. Если ответить нечем, пас ставится сам и окна нет.</li>
-<li>Защита за тап без выбора («Корневой Оплот» у Лешего, Sacred Ward у War Monk) включается сама, если юнит не повёрнут.</li>
+<li>Защита за тап без выбора («Корневой Оплот» у Лешего, защита у Боевого Монаха) включается сама, если юнит не повёрнут.</li>
 </ul>
 
 <h3 id="r-win">Победа и смерть Лидера</h3>
@@ -357,11 +358,229 @@ body.rv [data-cards],body.rv main{display:none}
 </dl>
 </div>
 </section>
+<template id="rules-en">
+<div class="rw">
+<h2>The rules in short</h2>
+<p class="lead">A duel of two players on a board of 37 hexes. You win by destroying the opponent's <b>city</b> (20 HP, hit points; DEF 0, defense). The Leader gathers mana and summons units; units hold mana sources and storm the city.</p>
+<p class="note">The rules follow the GDD (game design document) v4.23 as they work in the browser prototype. Where the prototype simplifies something, it is said at the end.</p>
+<nav class="toc"><a href="#r-fac">Factions</a><a href="#r-units">Units</a><a href="#r-setup">Setup</a><a href="#r-board">Board</a><a href="#r-color">Colour and native tiles</a><a href="#r-mana">Mana</a><a href="#r-turn">Turn</a><a href="#r-card">Card</a><a href="#r-anat">Card in detail</a><a href="#r-fight">Combat</a><a href="#r-range">Range</a><a href="#r-chain">Reactions</a><a href="#r-win">Victory</a><a href="#r-proto">Prototype</a><a href="#r-gloss">Glossary</a></nav>
+
+<h3 id="r-fac">Factions and colours</h3>
+<p>There are four colours of mana: <b>black</b>, <b>white</b>, <b>red</b>, <b>green</b>. A pure faction plays one colour, a hybrid plays two.</p>
+<div class="facs" id="facs-r"></div>
+<p>The prototype lets you play the four pure factions. A mirror match (both players with one faction) is not allowed. Hybrid factions are in the card catalogue but not playable yet.</p>
+
+<h3 id="r-units">Units: Leader, tiers and classes</h3>
+<p>Every faction has six kinds of units: the Leader and five deck cards. The tier (T1, T2, Beast) tells how expensive and strong a unit is. The class (DD or Tank) tells its role. Population is the room a unit takes on a hex: one player can have no more than 8 on a hex.</p>
+<div class="tw"><table>
+<tr><th></th><th>Cost</th><th>Population</th><th>Copies in a deck</th><th>Wounds</th></tr>
+<tr><td><b>Leader</b></td><td>not a deck card</td><td>1</td><td>—</td><td>stay</td></tr>
+<tr><td><b>T1</b>, first tier</td><td>1–2 IM (instant mana)</td><td>1</td><td>up to 5, all the same</td><td>heal at end of turn</td></tr>
+<tr><td><b>T2</b>, second tier</td><td>4 IM (3 for the Darkborn) + 1–2 PM (permanent mana) locked</td><td>2–4</td><td>up to 4, copies differ in stats</td><td>heal at end of turn</td></tr>
+<tr><td><b>Beast</b> (T3)</td><td>7 IM (6 for the Darkborn) + 3 PM locked</td><td>4–6</td><td>up to 2, copies differ in stats</td><td>stay</td></tr>
+</table></div>
+<ul>
+<li><b>The Leader</b> (15 HP, DEF 2, ATK 0: attack damage; SPD 1: speed, hexes per turn) is you on the board. They start in their city, give 2 AP (action points) in the Leader phase, summon units, cast spells and mine PM. They do not attack. Leaders of the prototype: Pyromancer (Unquenched), Lich (Darkborn), Volkhv (Wildgrown), Saint (Sunchosen).</li>
+<li><b>T1</b> is cheap infantry: affordable from the first turn, it takes and holds sources.</li>
+<li><b>T2</b> is stronger but locks PM for as long as it lives. While the unit is alive, that PM cannot be spent.</li>
+<li><b>A Beast</b> has 18–26 HP and decides games. Its wounds do not heal, so it can be worn down over several turns.</li>
+<li><b>DD</b> (damage dealer): high ATK, little HP, usually SPD 2. Its job is to kill and to press the city.</li>
+<li><b>Tank</b>: takes hits and holds ground. More HP or DEF, defensive abilities (Rooted Defense, Sacred Ward), often SPD 1.</li>
+<li>So a “T1 DD” is a cheap attacker (the Berserker of the Unquenched), and a “T2 Tank” is an expensive defender (the Hermit of the Sunchosen). Each faction has one unit for each combination: T1 DD, T1 Tank, T2 DD, T2 Tank and a Beast.</li>
+</ul>
+
+<h3 id="r-setup">Setting up</h3>
+<ol class="steps">
+<li><b>Faction</b><span>Each player picks a faction. Online, the host picks first and creates a room; the guest picks after opening the link.</span></li>
+<li><b>Neutral draft</b><span>From 10 neutral cards the players take 4 each in snake order: 1-2-2-1-1-2-2-1.</span></li>
+<li><b>Deck</b><span>Exactly 30 cards: T1 DD up to 5, T1 Tank up to 5, T2 DD up to 4, T2 Tank up to 4, Beast up to 2, up to 8 spells of your faction (from a pool of 20), up to 4 drafted neutrals. The “standard deck”: 18 units (4/4/4/4/2), the first 8 spells of the pool and 4 neutrals.</span></li>
+<li><b>Start</b><span>The board is laid out at random (see below). The Leader stands in their city. Each player draws 4 cards; the first player is chosen by lot.</span></li>
+</ol>
+
+<h3 id="r-board">Board: 37 hexes, 3 rings</h3>
+<div class="two">
+<figure><svg id="board" viewBox="-252 -168 504 336" role="img" aria-label="Board diagram"></svg>
+<figcaption>A sample layout: Unquenched (left) against Darkborn (right). White lines are ring borders, numbers are ring numbers (the centre is ring 0). Ring 1 is lightened, ring 3 darkened. A diamond at the top of a hex is a mana source. The blue hex is a River/Lake, a Wildgrown tile.</figcaption></figure>
+<div>
+<ul>
+<li>Hexes stand on their points. <b>Player 1's city is at the left edge, player 2's at the right.</b> The city is the capital, a special tile with the art and colour of its faction. <span id="capitals"></span></li>
+<li><b>The centre is the Ruins</b>: a colourless hex that gives no mana; you cannot summon there.</li>
+<li><b>Ring 1</b> is always six shared two-colour sources in random order. This is where the main struggle is.</li>
+<li><b>Home lands.</b> Each faction has a pack of 8 native tiles: 5 sources and 3 empty ones. It lands on 8 random hexes out of the 13 in its own half of rings 2–3 (those closer to its city). Before the layout each player keeps 3 native sources and gives 2 random ones to the opponent, so two of your sources lie in their half and two of theirs in yours.</li>
+<li>The remaining hexes of rings 2–3 (including the two at equal distance from both cities) come from a shared pool: three tiles of each colour; for colours nobody plays, one of the three is a source.</li>
+<li>A player can have no more than <b>8 population</b> on one hex: the Leader is 1, for units the number is on the card (T1 usually 1, T2 usually 2).</li>
+</ul>
+</div>
+</div>
+
+<h3 id="r-color">Colour and native tiles</h3>
+<ul>
+<li>Every tile except the Ruins has one or two colours. You see them by the tint; the palette is under “Factions”.</li>
+<li><b>A native tile</b> is exactly your faction's colour: red for the Unquenched, black for the Darkborn, white for the Sunchosen, green (Forest or River/Lake) for the Wildgrown. A two-colour tile is not native to a pure faction, but the faction can use its colour.</li>
+<li>On a native tile units of the <b>Unquenched and the Sunchosen get +1 SPD</b>. The Wildgrown rely on the subtypes of their tiles: the She-bear moves 3 in the Forest, the Rusalka and many Wildgrown spells work on Forest or River. The Darkborn spell Eclipse turns these bonuses off for the enemy.</li>
+<li>The colour of a hex decides which PM the Leader mines there (see “Mana”) and which IM a source gives.</li>
+</ul>
+
+<h3 id="r-mana">Mana: sources, IM and PM</h3>
+<div class="mana">
+<div><img data-mana="im_r" alt="" width="48" height="48"><b>IM, instant mana</b><p>Comes at the start of the turn and burns up at the end. It pays for units and spells.</p></div>
+<div><img data-mana="pm_r" alt="" width="48" height="48"><b>PM, permanent mana</b><p>The Leader mines it on any coloured hex: 2 AP, the Leader's whole turn, give +1 PM of that hex's colour. PM is kept from turn to turn.</p></div>
+</div>
+<div class="cols"><div><img data-mana="im_r" alt="IM" width="32" height="32"><img data-mana="pm_r" alt="PM" width="32" height="32"><b>Red</b><span>fire</span></div><div><img data-mana="im_b" alt="IM" width="32" height="32"><img data-mana="pm_b" alt="PM" width="32" height="32"><b>Black</b><span>skull</span></div><div><img data-mana="im_w" alt="IM" width="32" height="32"><img data-mana="pm_w" alt="PM" width="32" height="32"><b>White</b><span>sun</span></div><div><img data-mana="im_g" alt="IM" width="32" height="32"><img data-mana="pm_g" alt="PM" width="32" height="32"><b>Green</b><span>triskelion</span></div></div>
+<p class="note">Faction sigils: a pure faction uses the symbol of its mana, a hybrid has its own (the Ironbound have a hammer, for example).</p>
+<p><b>A mana source</b> is a tile with a white diamond at the top. If your unit stands on it at the start of your turn, you get +1 IM of the source's colour. A two-colour source gives your colour if it has it. Several units on one source still give 1. The Leader brings no IM from a source; for them any coloured hex, source or not, is a place to mine PM. The Unquenched spell Magma Lock shuts a source for 3 turns.</p>
+<ul>
+<li><b>The city</b> gives +1 IM of the faction's colour every turn, +2 on the player's first turn. The Leader can mine PM in the city too.</li>
+<li><b>Unlock PM</b> (1 AP): until end of turn PM can be spent as IM when IM runs short.</li>
+<li><b>Locked PM</b> (dashed frame in the cost): T2 units and Beasts lock PM for as long as they live. When the unit dies, the PM is free again.</li>
+<li><b>Alchemy</b> (0 AP): 2 IM of one colour become 1 IM of another.</li>
+<li><b>Ritual</b> (1 AP): all your IM merges into one colour, minus 1.</li>
+<li><b>Generic</b> (a grey number) is paid with any colour.</li>
+</ul>
+<div class="ex"><b>Example.</b> The Unquenched player has 2 red IM and 3 red PM. The Dragonslayer costs <span class="pip m im"><img class="mi" data-mana="im_r" alt="IM" width="18" height="18"><b>4</b></span> (4 red IM) and locks <span class="pip m pm lock"><img class="mi" data-mana="pm_r" alt="PM" width="18" height="18"><b>2</b></span> (2 red PM). The Leader spends 1 AP on Unlock PM, then 1 AP on the summon. 2 PM get locked, the missing 2 IM come from the unlocked PM. After that the AP are gone and the player has no free PM.</div>
+
+<h3 id="r-turn">Turn: three phases</h3>
+<ol class="steps">
+<li><b>Start of turn</b><span>IM income: the city and the sources under your units. Draw 1 card. Units untap.</span></li>
+<li><b>Leader phase</b><span>2 AP. Mining PM costs 2 AP, everything else 1 AP: a Leader's step to an adjacent hex, summoning a unit, a spell, a Leader ability, Unlock PM, Ritual. Alchemy costs no AP.</span></li>
+<li><b>Movement phase</b><span>Each unit moves up to SPD hexes. You cannot pass through enemies (flyers can). Terrain does not change the cost of movement.</span></li>
+<li><b>Combat phase</b><span>Each unit attacks once and taps (the card is turned sideways; a tapped unit does nothing more until its next turn). The target is a unit, a Leader or the city.</span></li>
+<li><b>End of turn</b><span>Unspent IM burns up. Wounds of T1 and T2 units heal, Beasts keep theirs. Melee units that entered an enemy hex step back.</span></li>
+</ol>
+<p>A unit is summoned to a free hex next to the Leader (not the Ruins). It moves and attacks only from your next turn on. There is no hand limit. An empty deck does no harm: you simply draw no card.</p>
+
+<h3 id="r-card">How to read a card</h3>
+<div class="two">
+<figure class="cardfig" id="anat"></figure>
+<dl class="kv big">
+<dt>HP</dt><dd>health</dd><dt>ATK</dt><dd>attack damage</dd><dt>SPD</dt><dd>hexes per movement phase</dd><dt>DEF</dt><dd>subtracted from every normal hit on the unit</dd><dt>RNG</dt><dd>attack range: 0, 1 or 2+</dd>
+<dt>Cost</dt><dd>icons at the top right: a black silhouette with a number is that much IM of that colour, a coloured medallion is PM, a medallion in a dashed frame is locked PM, a grey circle is IM of any colour</dd><dt>×N</dt><dd>copies in a deck; copies may differ in stats, the table is in the opened card</dd>
+</dl>
+</div>
+
+<h3 id="r-anat">A card in detail: Leshy</h3>
+<p>The Leshy is one of the busiest cards of the prototype: a T2 unit with locked PM, four copies with different stats, two passives and a reaction. The numbers on the card match the list.</p>
+<div class="two">
+<div><figure class="cardfig anat2" id="anat2"></figure><div id="anat2-cp"></div></div>
+<ol class="nl">
+<li><b>Card type</b>: Unit. There are also Spells and Artifacts. A Leader says “Leader” here.</li>
+<li><b>Cost.</b> <span class="pip m im"><img class="mi" data-mana="im_g" alt="IM" width="18" height="18"><b>4</b></span>: 4 green IM, spent when summoning. <span class="pip m pm lock"><img class="mi" data-mana="pm_g" alt="PM" width="18" height="18"><b>2</b></span> in a dashed frame: 2 green PM, locked while the Leshy lives. A grey circle with a number would mean generic, mana of any colour.</li>
+<li><b>Name</b> of the card.</li>
+<li><b>Slot, tags, copies.</b> “T2 · Tank” is the tier and class (see “Units”). “Giant” is a tag. Other cards check tags: Surtr's Onslaught, for example, does not push out a [Giant]. “×4 (differ)” means up to 4 copies in a deck with different stats.</li>
+<li><b>Stats</b> of copy 1: <b>HP 4</b> is health. <b>ATK 3</b> is attack damage. <b>SPD 2</b> is up to 2 hexes per movement phase. <b>DEF 0</b> is subtracted from every hit. <b>RNG 1</b> hits an adjacent hex. <b>Rooted DEF 2</b> is a special stat of this card, the DEF bonus of Rooted Defense. Population (4 for the Leshy) is not on the face of the card, you see it in the opened card.</li>
+<li><b>Ability text.</b> The kind of ability is in brackets after its name:
+<ul>
+<li><b>Passive</b> always works, the player does nothing. Living Grove: the Leshy's hex and adjacent hexes count as Forest for your units. Entangle: at the end of any movement phase enemies next to the Leshy get Root (on its next turn the unit cannot move but can attack).</li>
+<li><b>Reaction / Instant</b> answers an action of the opponent. Rooted Defense: an untapped Leshy attacked on the opponent's turn taps and gets +DEF until the end of the combat phase. There is no choice here, so the game does it by itself.</li>
+<li><b>Active</b> (the Leshy has none) is used by the player. The price is in brackets: “Tap” means instead of attacking, “AP” means from the Leader's actions, or mana. Example: the Cleric's Intercession (Active, Tap, Range 1) heals an adjacent ally for 3.</li>
+<li><b>Auto-shift</b> and triggers (“when…”, “at the end…”) fire by themselves. Example: the Ghoul takes its True Form when someone dies nearby.</li>
+</ul></li>
+<li><b>Copies.</b> The table under the card shows the stats of each copy. Copies 3–4 of the Leshy have different HP, ATK and root bonus. You choose the copies when building a deck.</li>
+</ol>
+</div>
+
+<h3 id="r-fight">Combat: damage and counterattack</h3>
+<p>Damage = the attacker's ATK − the target's DEF (not less than 0). If the attacker is within reach of the target, the target hits back <b>at the same time</b>: its ATK − the attacker's DEF. Wounds of T1/T2 units last only until end of turn, so a tough enemy has to be finished in one turn by attacking it with several units.</p>
+<figure><svg id="fight" viewBox="0 0 640 210" role="img" aria-label="Attack example"></svg>
+<figcaption>Iron Wrath (4 HP, ATK 2, DEF 0, Range 1) hits a Draugr (5 HP, ATK 3, DEF 1, Range 1) from an adjacent hex. The Draugr takes 2 − 1 = 1 damage, Iron Wrath takes 3 − 0 = 3 in return. At end of turn both are whole again.</figcaption></figure>
+
+<h3 id="r-range">Range</h3>
+<figure><svg id="ranges" viewBox="0 0 660 230" role="img" aria-label="Range diagram"></svg><figcaption>The black dot is the attacker, red hexes are what it reaches.</figcaption></figure>
+<ul>
+<li><b>Range 0</b>: the unit enters the enemy's hex in the movement phase and hits there. It counterattacks only those on its own hex and adjacent Range 1 enemies.</li>
+<li><b>Range 1</b>: hits an adjacent hex and answers neighbours. Like Range 0, it can enter an enemy hex and fight there.</li>
+<li><b>Range 2 and more</b>: hits at a distance from 1 to R. A melee unit attacked from afar cannot answer.</li>
+<li>If an enemy on the hex survives the fight, the unit that entered steps back at end of turn to the hex it came from (the last one on its path).</li>
+</ul>
+<div class="ex"><b>Range 0 example.</b> A Vampire (3 HP, ATK 3, Range 0) enters the hex of Iron Wrath (Range 1) and hits for 3: Iron Wrath 4 → 1. Range 1 reaches its own hex, so the answer is 2: Vampire 3 → 1. At end of turn the Vampire goes back.</div>
+
+<h3 id="r-chain">Reactions: the chain</h3>
+<ul>
+<li>An action the opponent can answer (an attack, a spell, an ability, an activation) does not take effect at once: it becomes a link of a chain and the opponent gets to respond.</li>
+<li>You can answer with an enchantment on the table (the manual ones of the Sunchosen: Merciful Touch, Miracle of Faith and others), and in the opponent's combat phase also with a unit's tap reaction (Cleric, Hermit, Exorcist). Or pass.</li>
+<li>After two passes in a row the chain resolves from the end. A link whose target is gone fizzles without payment. If you have nothing to answer with, the pass is automatic and there is no window.</li>
+<li>A tap defence with no choice in it (the Leshy's Rooted Defense, the War Monk's Sacred Ward) turns on by itself if the unit is untapped.</li>
+</ul>
+
+<h3 id="r-win">Victory and the Leader's death</h3>
+<ul>
+<li>When a city is destroyed (0 HP), its owner loses.</li>
+<li>The Leader: 15 HP, DEF 2. If the Leader dies, the player has no AP: no summoning and no spells. By the GDD you have 3 of your turns to bring in the backup Leader. The prototype has no backup Leader, so a Leader's death means defeat in 3 turns.</li>
+</ul>
+
+<h3 id="r-proto">Simplifications of the prototype</h3>
+<ul class="note">
+<li>Hands are open. On the opponent's turn only enchantments on the table and tap reactions of units can be used; there are no instant spells from hand.</li>
+<li>The Leader has no class (Mage / Warrior / Ruler), and there is no backup Leader in the deck.</li>
+<li>Spell range is counted from the Leader. Terrain does not change the cost of movement.</li>
+<li>Ambiguous card texts are read one way. The list of readings is kept in the prototype's documentation.</li>
+</ul>
+<p><a class="btn-play" href="https://bittrine.github.io/hexduel-play/">▶ Back to the game</a></p>
+
+<h3 id="r-gloss">Glossary</h3>
+<dl class="kv big gloss">
+<dt>Active ability</dt><dd>used by the player, paid with a tap, AP or mana</dd>
+<dt>Alchemy</dt><dd>2 IM of one colour become 1 IM of another, no AP</dd>
+<dt>AoE</dt><dd>area of effect: hits all targets on a hex or in an area</dd>
+<dt>AP</dt><dd>the Leader's action points: 2 per turn, an action in the Leader phase costs 1 AP</dd>
+<dt>ATK</dt><dd>damage of a normal attack</dd>
+<dt>Beast</dt><dd>the strongest unit of a faction (T3), keeps its wounds</dd>
+<dt>Chain</dt><dd>the stack of answers to an action; resolves from the end after two passes</dd>
+<dt>Counter</dt><dd>a marker on a card or a hex that ticks down by turns</dd>
+<dt>DD</dt><dd>damage dealer: much ATK, little HP</dd>
+<dt>DEF</dt><dd>defense: subtracted from every normal hit</dd>
+<dt>Draft</dt><dd>taking neutral cards in turns before the game</dd>
+<dt>Enchantment</dt><dd>a spell that lies on the table and works later</dd>
+<dt>GDD</dt><dd>game design document, the source of these rules</dd>
+<dt>Generic</dt><dd>a grey number in a cost: paid with mana of any colour</dd>
+<dt>HP</dt><dd>hit points; at 0 the unit dies</dd>
+<dt>Hybrid</dt><dd>a faction of two colours</dd>
+<dt>IM</dt><dd>instant mana: comes at the start of the turn, burns up at the end</dd>
+<dt>Leader</dt><dd>the player's main figure: gives AP, summons, casts, mines PM</dd>
+<dt>Locked PM</dt><dd>PM held by a T2 unit or a Beast while it lives</dd>
+<dt>Mana source</dt><dd>a tile with a diamond: your unit on it gives +1 IM at the start of your turn</dd>
+<dt>Native tile</dt><dd>a tile of exactly your faction's colour</dd>
+<dt>Pass</dt><dd>declining to answer in a chain</dd>
+<dt>Passive ability</dt><dd>always works, the player does nothing</dd>
+<dt>PM</dt><dd>permanent mana: mined by the Leader, kept between turns</dd>
+<dt>Population</dt><dd>the room a unit takes on a hex; a player has no more than 8 per hex</dd>
+<dt>Reaction / Instant</dt><dd>an ability or spell in answer to the opponent's action</dd>
+<dt>Ring</dt><dd>hexes at one distance from the centre: 0 is the Ruins, 1–3 around it</dd>
+<dt>Ritual</dt><dd>1 AP: all IM merges into one colour, minus 1</dd>
+<dt>RNG / Range</dt><dd>range of an attack or spell in hexes</dd>
+<dt>Root</dt><dd>on its next turn the unit cannot move but can attack</dd>
+<dt>Ruins</dt><dd>the centre hex: no colour, no mana, no summoning there</dd>
+<dt>SPD</dt><dd>speed: how many hexes a unit moves in a movement phase</dd>
+<dt>Stun</dt><dd>the unit does not move or attack</dd>
+<dt>T1, T2, T3</dt><dd>unit tiers by strength and cost; T3 is a Beast</dd>
+<dt>Tank</dt><dd>defensive class: more HP or DEF, defensive abilities</dd>
+<dt>Tap</dt><dd>turning a unit's card after an attack or active ability; a tapped unit does nothing until its turn</dd>
+<dt>Unlock PM</dt><dd>1 AP: until end of turn PM can be spent as IM</dd>
+</dl>
+</div>
+</template>
 <dialog id="dlg"></dialog>
 <script>
 (async () => {
 // Everything about cards, palette and art comes from the game's catalog (hexduel: tools/catalog.py). This page has no
 // data of its own: to change a card, a colour or a picture, change it there. Asset URLs carry a content hash.
+// ---- language ----
+// The choice is shared with the game (same origin, same key). Switching reloads the page: filters are saved anyway.
+const LANG = localStorage.getItem('hexduel.lang') === 'en' ? 'en' : 'ru';
+const tr = (ru, en) => LANG === 'en' ? en : ru;
+document.documentElement.lang = LANG;
+if (LANG === 'en') {             // the page is written in Russian, the English sits in data-en* and in #rules-en
+  document.title = 'Hex Duel cards';
+  document.getElementById('rules').replaceChildren(document.getElementById('rules-en').content);
+  for (const el of document.querySelectorAll('[data-en]')) el.textContent = el.dataset.en;
+  for (const a of ['placeholder', 'aria-label'])
+    for (const el of document.querySelectorAll(`[data-en-${a}]`)) el.setAttribute(a, el.getAttribute('data-en-' + a));
+}
+const langEl = document.getElementById('lang');
+langEl.textContent = tr('EN', 'RU');
+langEl.title = tr('Switch to English', 'Переключить на русский');
+langEl.onclick = () => { localStorage.setItem('hexduel.lang', tr('en', 'ru')); location.reload(); };
+
 const BASE = '../hexduel-play/';
 let CAT;
 try {
@@ -370,26 +589,40 @@ try {
   CAT = await res.json();
 } catch (e) {
   const el = document.getElementById('empty');
-  el.textContent = 'Не удалось загрузить каталог карт (' + e.message + '). Обновите страницу.'; el.hidden = false;
+  el.textContent = tr('Не удалось загрузить каталог карт (', 'Could not load the card catalogue (') + e.message + tr('). Обновите страницу.', '). Reload the page.'); el.hidden = false;
   throw e;
 }
 const url = u => u && BASE + u;
+// Texts in the catalog are {en, ru}. A plain string is a catalog from before the two languages.
+const t = x => x && typeof x === 'object' ? x[LANG] : x;
+const both = x => x && typeof x === 'object' ? [x.en, x.ru] : [x];
+const facEn = f => LANG === 'ru' ? ` <small>${esc(f.name ? f.name.en : f.name_en)}</small>` : '';
+const facName = f => f.name ? f.name[LANG] : tr(f.name_ru, f.name_en);
+// The name in the chosen language; in Russian the English one goes below it.
+const cardName = c => t(c.name) || c.name.en;
+const subName = c => LANG === 'ru' && c.name.ru && c.name.ru !== c.name.en ? `<div class="ru">${esc(c.name.en)}</div>` : '';
 const LOOK = Object.fromEntries(CAT.factions.map(f => [f.id, f]));
 const FC = Object.fromEntries(CAT.factions.map(f => [f.id, f.color]));
 const D = {factions: CAT.factions.filter(f => !f.hidden), cards: []};
 // Order on the page: by faction, units then spells in the catalog's own order; artifacts last.
 const spells = [...CAT.spells].sort((a, b) => a.order - b.order);
 for (const c of [...D.factions.flatMap(f => [...CAT.units, ...spells].filter(c => c.faction === f.id)), ...CAT.artifacts])
-  D.cards.push({...c, art: url(c.art)});
+  D.cards.push({...c, art: url(c.art), text: t(c.text),
+    search: [...both(c.name), ...both(c.text), ...(c.variants || []).flatMap(v => both(v.text)), c.id, ...(c.tags || [])].join(' ').toLowerCase()});
 const manaIcon = k => url(CAT.mana[k.slice(-1).toUpperCase()][k.slice(0, 2)]);   // 'im_r' -> its picture
 for (const el of document.querySelectorAll('[data-mana]')) el.src = manaIcon(el.dataset.mana);
 for (const [c, m] of Object.entries(CAT.mana)) document.documentElement.style.setProperty('--m' + c, m.color);
 const FAC = Object.fromEntries(D.factions.map(f => [f.id, f]));
-const SLOT = {mage:'Лидер · Маг',dd1:'T1 · DD',tank1:'T1 · Танк',dd2:'T2 · DD',tank2:'T2 · Танк',beast:'T3 · Зверь'};
-const KIND = [['all','Все'],['unit','Юниты'],['spell','Заклинания'],['artifact','Артефакты']];
-const DUR = {instant:'Мгновенное',until_end_of_turn:'До конца хода',until_target_next_turn_end:'До конца след. хода цели',trigger:'Триггер',law:'Закон',enchant_manual:'Энчант',enchant_unit:'Энчант на юнита',enchant_blood_threshold:'Энчант (порог Крови)',counters:'Каунтеры'};
-const SK = [['hp','HP'],['atk','ATK'],['speed','SPD'],['defense','DEF'],['range','RNG'],['rooted_defense','DEF в корнях']];
-const formName = (u, k) => (u.form_names || {})[k] || k;   // Ghoul: beast -> «Истинный облик»
+const SLOT = tr({mage:'Лидер · Маг',dd1:'T1 · DD',tank1:'T1 · Танк',dd2:'T2 · DD',tank2:'T2 · Танк',beast:'T3 · Зверь'},
+  {mage:'Leader · Mage',dd1:'T1 · DD',tank1:'T1 · Tank',dd2:'T2 · DD',tank2:'T2 · Tank',beast:'T3 · Beast'});
+const KIND = [['all',tr('Все','All')],['unit',tr('Юниты','Units')],['spell',tr('Заклинания','Spells')],['artifact',tr('Артефакты','Artifacts')]];
+const DUR = tr({instant:'Мгновенное',until_end_of_turn:'До конца хода',until_target_next_turn_end:'До конца след. хода цели',trigger:'Триггер',law:'Закон',enchant_manual:'Энчант',enchant_unit:'Энчант на юнита',enchant_blood_threshold:'Энчант (порог Крови)',counters:'Каунтеры'},
+  {instant:'Instant',until_end_of_turn:'Until end of turn',until_target_next_turn_end:"Until the end of the target's next turn",trigger:'Trigger',law:'Law',enchant_manual:'Enchantment',enchant_unit:'Unit enchantment',enchant_blood_threshold:'Enchantment (Blood Threshold)',counters:'Counters'});
+const SK = [['hp','HP'],['atk','ATK'],['speed','SPD'],['defense','DEF'],['range','RNG'],['rooted_defense',tr('DEF в корнях','Rooted DEF')]];
+// «Земля: Муспельхейм · Столица: Горнило»
+const landText = f => [[tr('Земля', 'Land'), t(f.land)], [tr('Столица', 'Capital'), t(f.capital)]].filter(([, n]) => n).map(([k, n]) => `${k}: ${esc(n)}`).join(' · ');
+const landHtml = f => f.land ? `<p class="land">${landText(f)}</p>` : '';
+const formName = (u, k) => t((u.form_names || {})[k]) || k;   // Ghoul: beast -> «Истинный облик»
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col = c => FC[c.faction] || '#777';
 // --c: the faction colour; --on: text on it; --ct: the colour as text on the page, shifted until it reads
@@ -408,34 +641,34 @@ try { Object.assign(st, JSON.parse(localStorage.getItem('cardview') || '{}')); }
 if (st.fac !== 'all' && !D.factions.some(f => f.id === st.fac)) st.fac = 'all';
 const save = () => { try { localStorage.setItem('cardview', JSON.stringify(st)); } catch (e) {} };
 
-const CN = {R: 'Красная', B: 'Чёрная', W: 'Белая', G: 'Зелёная', any: 'Любая'};
+const CN = tr({R: 'Красная', B: 'Чёрная', W: 'Белая', G: 'Зелёная', any: 'Любая'}, {R: 'Red', B: 'Black', W: 'White', G: 'Green', any: 'Any'});
 const icon = (kind, k, sz = 18) => `<img class="mi" src="${manaIcon(kind + '_' + k)}" alt="" width="${sz}" height="${sz}">`;
 // Hybrids have their own sigil; a pure faction's sigil is its mana symbol.
 const sigils = (f, sz = 18) => !f ? '' : (f.colors || []).length > 1
   ? `<img class="mi sgi" src="${url(f.sigil[sz > 32 ? 1 : 0])}" alt="" width="${sz}" height="${sz}">`
   : (f.colors || []).map(k => icon('pm', k, sz)).join('');
 const pips = (o, cls, x = '') => Object.entries(o || {}).map(([k, n]) => {
-  const t = `${cls}${x ? ' в блоке' : ''}: ${CN[k] || k} ×${n}`;
+  const t = `${cls}${x ? tr(' в блоке', ' locked') : ''}: ${CN[k] || k} ×${n}`;
   if (k === 'any') return `<span class="pip any" title="${esc(t)}">${esc(n)}</span>`;
   return `<span class="pip m ${cls === 'IM' ? 'im' : 'pm'} ${x}" title="${esc(t)}">${icon(cls === 'IM' ? 'im' : 'pm', k)}<b>${esc(n)}</b></span>`;
 }).join('');
 function costHtml(c) {
   if (!c) return '';
   let h = pips(c.im, 'IM') + pips(c.pm, 'PM') + pips(c.pm_lock, 'PM', 'lock');
-  if (c.hp) h += `<span class="pip hp" title="оплата HP">${esc(c.hp)}HP</span>`;
+  if (c.hp) h += `<span class="pip hp" title="${tr('оплата HP', 'paid in HP')}">${esc(c.hp)}HP</span>`;
   if (c.ap !== undefined) h += `<span class="pip ap" title="AP">${esc(c.ap)}AP</span>`;
   if (c.pm_one_of) h += c.pm_one_of.map(o => pips(o, 'PM')).join('<span class="pipk">/</span>');
   return h;
 }
 function costText(c) {
   if (!c) return '—';
-  const f = o => Object.entries(o || {}).map(([k, n]) => `${n} ${k === 'any' ? 'любой' : k}`).join(' + ');
+  const f = o => Object.entries(o || {}).map(([k, n]) => `${n} ${k === 'any' ? tr('любой', 'any') : k}`).join(' + ');
   const p = [];
   if (c.im) p.push('IM: ' + f(c.im));
-  if (c.pm) p.push('PM (тратится): ' + f(c.pm));
-  if (c.pm_lock) p.push('PM (блок): ' + f(c.pm_lock));
-  if (c.pm_one_of) p.push('PM на выбор: ' + c.pm_one_of.map(f).join(' или '));
-  if (c.hp) p.push(`${c.hp} HP${c.hp_from ? ' (' + c.hp_from + ')' : ''}`);
+  if (c.pm) p.push(tr('PM (тратится): ', 'PM (spent): ') + f(c.pm));
+  if (c.pm_lock) p.push(tr('PM (блок): ', 'PM (locked): ') + f(c.pm_lock));
+  if (c.pm_one_of) p.push(tr('PM на выбор: ', 'PM, one of: ') + c.pm_one_of.map(f).join(tr(' или ', ' or ')));
+  if (c.hp) p.push(`${c.hp} HP${c.hp_from ? ' (' + t(c.hp_from) + ')' : ''}`);
   if (c.ap !== undefined) p.push(`AP: ${c.ap}`);
   return p.join(' · ') || '—';
 }
@@ -457,30 +690,30 @@ function meta(c) {
   if (c.kind === 'unit') {
     const n = (c.copies || []).length;
     const vary = new Set((c.copies || []).map(x => JSON.stringify(x))).size > 1;
-    return `${SLOT[c.slot] || esc(c.slot)} · ${(c.tags || []).map(esc).join(', ')} · ×${n}${vary ? ' (разные)' : ''}`;
+    return `${SLOT[c.slot] || esc(c.slot)} · ${(c.tags || []).map(esc).join(', ')} · ×${n}${vary ? tr(' (разные)', ' (differ)') : ''}`;
   }
-  if (c.kind === 'artifact') return `Артефакт · ковка: ${esc(c.forge || '')}`;
-  const r = c.range === undefined ? '' : c.range === 'none' ? 'Без дальности' : c.range === 'self' ? 'На себя' : 'Range ' + c.range;
+  if (c.kind === 'artifact') return `${tr('Артефакт · ковка', 'Artifact · forged at')}: ${esc(t(c.forge) || '')}`;
+  const r = c.range === undefined ? '' : c.range === 'none' ? tr('Без дальности', 'No range') : c.range === 'self' ? tr('На себя', 'Self') : 'Range ' + c.range;
   const d = (c.duration || []).map(x => DUR[x] || x).join(' / ');
-  return ['Заклинание', r, d].filter(Boolean).map(esc).join(' · ');
+  return [tr('Заклинание', 'Spell'), r, d].filter(Boolean).map(esc).join(' · ');
 }
 const hex = '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="currentColor" stroke-width="4"/><polygon points="50,24 72,37 72,63 50,76 28,63 28,37" fill="currentColor" opacity=".35"/></svg>';
 function pic(c, eager) {
-  const kindL = {unit: 'Юнит', spell: 'Заклинание', artifact: 'Артефакт'}[c.kind];
-  const img = c.art ? `<img src="${esc(c.art)}" alt="${esc(c.name.en)}" ${eager ? '' : 'loading="lazy"'} decoding="async">`
-    : `<div class="ph" style="color:color-mix(in srgb,${col(c)} 80%,#000)">${hex}<b>${esc(c.name.ru || c.name.en)}</b></div>`;
-  return `<div class="pic">${img}<span class="tag">${c.kind === 'unit' && c.tier === 'leader' ? 'Лидер' : kindL}</span><span class="cost">${costHtml(c.cost)}</span></div>`;
+  const kindL = tr({unit: 'Юнит', spell: 'Заклинание', artifact: 'Артефакт'}, {unit: 'Unit', spell: 'Spell', artifact: 'Artifact'})[c.kind];
+  const img = c.art ? `<img src="${esc(c.art)}" alt="${esc(cardName(c))}" ${eager ? '' : 'loading="lazy"'} decoding="async">`
+    : `<div class="ph" style="color:color-mix(in srgb,${col(c)} 80%,#000)">${hex}<b>${esc(cardName(c))}</b></div>`;
+  return `<div class="pic">${img}<span class="tag">${c.kind === 'unit' && c.tier === 'leader' ? tr('Лидер', 'Leader') : kindL}</span><span class="cost">${costHtml(c.cost)}</span></div>`;
 }
 function cardHtml(c, i) {
   return `<button class="card" style="${facVars(col(c))}" data-i="${i}">${pic(c)}<div class="body">
-<h3>${esc(c.name.en)}</h3>${c.name.ru ? `<div class="ru">${esc(c.name.ru)}</div>` : ''}
+<h3>${esc(cardName(c))}</h3>${subName(c)}
 <div class="meta">${meta(c)}</div>${c.kind === 'unit' ? statsHtml(c) : ''}
 <div class="txt">${esc(c.text)}</div></div></button>`;
 }
 
 const fEl = document.getElementById('facs'), kEl = document.getElementById('kinds');
 function chips() {
-  fEl.innerHTML = [['all', 'Все фракции', '#1a1816'], ...D.factions.map(f => [f.id, f.name_en || f.name_ru, FC[f.id]])]
+  fEl.innerHTML = [['all', tr('Все фракции', 'All factions'), '#1a1816'], ...D.factions.map(f => [f.id, facName(f), FC[f.id]])]
     .map(([id, n, c]) => `<button class="chip" style="${facVars(c)}" data-f="${id}" aria-pressed="${st.fac === id}">${id === 'all' ? '' : FAC[id] && FAC[id].colors && FAC[id].colors.length ? `<span class="sg">${sigils(FAC[id], 22)}</span>` : '<i></i>'}${esc(n)}</button>`).join('');
   kEl.innerHTML = KIND.map(([id, n]) => `<button class="chip" data-k="${id}" aria-pressed="${st.kind === id}">${n}</button>`).join('');
 }
@@ -489,22 +722,22 @@ let shown = [];
 function render() {
   const q = st.q.trim().toLowerCase();
   shown = D.cards.filter(c => (st.fac === 'all' || c.faction === st.fac) && (st.kind === 'all' || c.kind === st.kind) && (!st.art || c.art)
-    && (!q || [c.name.en, c.name.ru, c.text, c.id, ...(c.tags || [])].join(' ').toLowerCase().includes(q)));
+    && (!q || c.search.includes(q)));
   // headings: units, then spells by tempo tier (D.cards is sorted), restarted per faction
   let last = '';
   grid.innerHTML = shown.map((c, i) => {
-    const t = c.kind === 'spell' && CAT.spell_tiers[c.tempo], name = t ? t.name : KIND.find(([k]) => k === c.kind)[1];
+    const tier = c.kind === 'spell' && CAT.spell_tiers[c.tempo], name = tier ? t(tier.name) : KIND.find(([k]) => k === c.kind)[1];
     const key = c.faction + name, head = key !== last;
     last = key;
-    const fac = st.fac === 'all' ? `${esc((FAC[c.faction] || {}).name_en || c.faction)} · ` : '';
-    return (head ? `<h2 class="tier">${fac}${esc(name)}${t ? ` <small>${esc(t.mana)}</small>` : ''}</h2>` : '') + cardHtml(c, i);
+    const fac = st.fac === 'all' ? `${esc(FAC[c.faction] ? facName(FAC[c.faction]) : c.faction)} · ` : '';
+    return (head ? `<h2 class="tier">${fac}${esc(name)}${tier ? ` <small>${esc(t(tier.mana))}</small>` : ''}</h2>` : '') + cardHtml(c, i);
   }).join('');
   document.getElementById('empty').hidden = shown.length > 0;
-  document.getElementById('count').textContent = `${shown.length} из ${D.cards.length}`;
+  document.getElementById('count').textContent = `${shown.length} ${tr('из', 'of')} ${D.cards.length}`;
   const f = FAC[st.fac];
-  document.getElementById('lore').innerHTML = f && f.about ? `<section class="lore" style="${facVars(FC[f.id])}"><h2><span class="sg">${sigils(f, 40)}</span>${esc(f.name_en)}${f.name_ru && f.name_ru !== f.name_en ? ' <small>' + esc(f.name_ru) + '</small>' : ''}</h2>
-<p>${esc(f.about)}</p>
-<details><summary>Механики фракции</summary><dl>${f.rules.map(r => `<dt>${esc(r.name)}</dt><dd>${esc(r.text)}</dd>`).join('')}</dl></details></section>` : '';
+  document.getElementById('lore').innerHTML = f && f.about ? `<section class="lore" style="${facVars(FC[f.id])}"><h2><span class="sg">${sigils(f, 40)}</span>${esc(facName(f))}${facEn(f)}</h2>
+${landHtml(f)}<p>${esc(t(f.about))}</p>
+<details><summary>${tr('Механики фракции', 'Faction mechanics')}</summary><dl>${f.rules.map(r => `<dt>${esc(t(r.name))}</dt><dd>${esc(t(r.text))}</dd>`).join('')}</dl></details></section>` : '';
 }
 function copiesTable(u) {
   const cps = u.copies || [];
@@ -514,28 +747,28 @@ function copiesTable(u) {
   const hasF = rows.flat().some(r => r._f);
   const body = rows.map((rs, i) => rs.filter(r => Object.keys(r).some(k => k !== '_f')).map((r, j) =>
     `<tr><td>${j ? '' : i + 1}</td>${hasF ? `<td>${esc(r._f || '')}</td>` : ''}${keys.map(([k]) => `<td>${esc(r[k] ?? '')}</td>`).join('')}</tr>`).join('')).join('');
-  return `<div class="tw"><table><thead><tr><th>Копия</th>${hasF ? '<th>Форма</th>' : ''}${keys.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="tw"><table><thead><tr><th>${tr('Копия', 'Copy')}</th>${hasF ? `<th>${tr('Форма', 'Form')}</th>` : ''}${keys.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 let cur = -1;
 function open(i) {
   if (i < 0 || i >= shown.length) return;
   cur = i;
   const c = shown[i];
-  const dl = [['Фракция', `<span class="sg">${sigils(FAC[c.faction], 22)}</span> ${esc((FAC[c.faction] || {}).name_en || c.faction)}`], ['Цена', `${costHtml(c.cost)} ${esc(costText(c.cost))}`], ['ID', c.id]];
-  if (c.kind === 'unit') dl.splice(1, 0, ['Тип', meta(c)], ['Население', c.population ?? '—']);
-  if (c.keywords) dl.push(['Ключевые слова', c.keywords.join(', ')]);
-  if (c.kind === 'spell') dl.splice(1, 0, ['Тип', meta(c)], ['Группа', c.group || '—']);
-  if (c.duration_raw) dl.push(['Длительность (GDD)', c.duration_raw]);
-  if (c.target) dl.push(['Цель', c.target]);
-  if (c.stats_raw) dl.push(['Статы (GDD)', c.stats_raw]);
-  const vars = (c.variants || []).map(v => `<div class="var"><b>Вариант ${esc(v.id)}</b> · ${esc(costText(v.cost))}${v.text ? `<div class="full">${esc(v.text)}</div>` : ''}</div>`).join('');
+  const TYPE = tr('Тип', 'Type'), COST = tr('Цена', 'Cost'), FACTION = tr('Фракция', 'Faction');   // rows that carry HTML
+  const dl = [[FACTION, `<span class="sg">${sigils(FAC[c.faction], 22)}</span> ${esc(FAC[c.faction] ? facName(FAC[c.faction]) : c.faction)}`], [COST, `${costHtml(c.cost)} ${esc(costText(c.cost))}`], ['ID', c.id]];
+  if (c.kind === 'unit') dl.splice(1, 0, [TYPE, meta(c)], [tr('Население', 'Population'), c.population ?? '—']);
+  if (c.keywords) dl.push([tr('Ключевые слова', 'Keywords'), c.keywords.join(', ')]);
+  if (c.kind === 'spell') dl.splice(1, 0, [TYPE, meta(c)], [tr('Группа', 'Group'), t(c.group) || '—']);
+  if (c.duration_raw) dl.push([tr('Длительность (GDD)', 'Duration (GDD)'), t(c.duration_raw)]);
+  if (c.target) dl.push([tr('Цель', 'Target'), t(c.target)]);
+  const vars = (c.variants || []).map(v => `<div class="var"><b>${tr('Вариант', 'Variant')} ${esc(v.id)}</b> · ${esc(costText(v.cost))}${v.text ? `<div class="full">${esc(t(v.text))}</div>` : ''}</div>`).join('');
   const d = document.getElementById('dlg');
-  d.innerHTML = `<button class="x" aria-label="Закрыть">×</button><div class="dlg" style="${facVars(col(c))}">${pic(c, true)}<div class="info">
-<h2>${esc(c.name.en)}</h2>${c.name.ru ? `<div class="ru">${esc(c.name.ru)}</div>` : ''}
-<dl class="kv">${dl.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${k === 'Тип' || k === 'Цена' || k === 'Фракция' ? v : esc(v)}</dd>`).join('')}</dl>
+  d.innerHTML = `<button class="x" aria-label="${tr('Закрыть', 'Close')}">×</button><div class="dlg" style="${facVars(col(c))}">${pic(c, true)}<div class="info">
+<h2>${esc(cardName(c))}</h2>${subName(c)}
+<dl class="kv">${dl.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${k === TYPE || k === COST || k === FACTION ? v : esc(v)}</dd>`).join('')}</dl>
 ${c.kind === 'unit' ? copiesTable(c) : ''}<div class="full">${esc(c.text)}</div>${vars}
-${c.note ? `<div class="meta">${esc(c.note)}</div>` : ''}</div></div>`;
-  d.insertAdjacentHTML('afterbegin', `<button class="nav prev" aria-label="Предыдущая" ${i ? '' : 'disabled'}>‹</button><button class="nav next" aria-label="Следующая" ${i < shown.length - 1 ? '' : 'disabled'}>›</button><span class="pos">${i + 1} / ${shown.length}</span>`);
+${c.note ? `<div class="meta">${esc(t(c.note))}</div>` : ''}</div></div>`;
+  d.insertAdjacentHTML('afterbegin', `<button class="nav prev" aria-label="${tr('Предыдущая', 'Previous')}" ${i ? '' : 'disabled'}>‹</button><button class="nav next" aria-label="${tr('Следующая', 'Next')}" ${i < shown.length - 1 ? '' : 'disabled'}>›</button><span class="pos">${i + 1} / ${shown.length}</span>`);
   d.querySelector('.x').onclick = () => d.close();
   d.querySelector('.prev').onclick = () => open(cur - 1);
   d.querySelector('.next').onclick = () => open(cur + 1);
@@ -590,7 +823,7 @@ function route() {
   const r = location.hash === '#rules' || location.hash.startsWith('#r-');
   document.body.classList.toggle('rv', r);
   rulesEl.hidden = !r;
-  rl.textContent = r ? 'Карты' : 'Правила';
+  rl.textContent = r ? tr('Карты', 'Cards') : tr('Правила', 'Rules');
   rl.href = r ? '#cards' : '#rules';
   if (r) { drawRules(); const t = location.hash.startsWith('#r-') && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); else scrollTo(0, 0); }
 }
@@ -635,7 +868,7 @@ function drawRules() {
   cells.forEach(([q, r], i) => {
     const [x, y] = pos(q, r), g = ring(q, r);
     let t, lab = '';
-    if (g === 0) t = {k: null}, lab = 'Руины';
+    if (g === 0) t = {k: null}, lab = tr('Руины', 'Ruins');
     else if (q === A[0] && r === A[1]) t = {town: 'fire'};
     else if (q === B[0] && r === B[1]) t = {town: 'death'};
     else if (g === 1) t = T(duals[di++], true);
@@ -664,18 +897,20 @@ function drawRules() {
     const [x, y] = pos(-k, k);
     out += `<circle cx="${x + s * .42}" cy="${y + s * .3}" r="9" fill="#1a1816" stroke="#fff" stroke-width="1.5"/><text x="${x + s * .42}" y="${y + s * .3 + 4.5}" text-anchor="middle" class="t-b" style="fill:#fff;font-size:12px">${k}</text>`;
   });
-  { const [x, y] = pos(-3, 3); out += `<text x="${x + s + 6}" y="${y + 5}" class="t-b">← номер кольца</text>`; }
+  { const [x, y] = pos(-3, 3); out += `<text x="${x + s + 6}" y="${y + 5}" class="t-b">← ${tr('номер кольца', 'ring number')}</text>`; }
   const [ax, ay] = pos(...A), [bx, by] = pos(...B);
-  out += `<text x="${ax - s}" y="${ay - 3}" text-anchor="end" class="t-b">Игрок 1</text><text x="${ax - s}" y="${ay + 14}" text-anchor="end">Unquenched</text>`
-       + `<text x="${bx + s}" y="${by - 3}" class="t-b">Игрок 2</text><text x="${bx + s}" y="${by + 14}">Darkborn</text>`;
+  out += `<text x="${ax - s}" y="${ay - 3}" text-anchor="end" class="t-b">${tr('Игрок', 'Player')} 1</text><text x="${ax - s}" y="${ay + 14}" text-anchor="end">${esc(facName(FAC.fire))}</text>`
+       + `<text x="${bx + s}" y="${by - 3}" class="t-b">${tr('Игрок', 'Player')} 2</text><text x="${bx + s}" y="${by + 14}">${esc(facName(FAC.death))}</text>`;
   document.getElementById('board').innerHTML = out;
 
+  document.getElementById('capitals').textContent = D.factions.filter(f => f.capital).map(f => `${facName(f)} — ${t(f.capital)}`).join(', ') + '.';
+
   // factions: tile colour, leader, playable in the prototype
-  const leaderName = f => { const n = CAT.units.find(u => u.id === f.leader.id).name; return n.ru || n.en; };   // as on the card
-  const CRU = {B:'чёрный',W:'белый',R:'красный',G:'зелёный'};
+  const leaderName = f => { const n = CAT.units.find(u => u.id === f.leader.id).name; return t(n) || n.en; };   // as on the card
+  const CRU = tr({B:'чёрный',W:'белый',R:'красный',G:'зелёный'}, {B:'black',W:'white',R:'red',G:'green'});
   document.getElementById('facs-r').innerHTML = D.factions.filter(f => f.colors.length).sort((a, b) => a.colors.length - b.colors.length).map(f => {
     return `<div class="fc${f.playable ? ' on' : ''}"><svg viewBox="-18 -20 36 40" width="36" height="40"><clipPath id="fh-${f.id}"><polygon points="${hexPts(0, 0, 19, false)}"/></clipPath>${tile(hexPts(0, 0, 19, false), f.color, url(f.tiles[0]), 'x="-16.5" y="-19" width="33" height="38"', 'fh-' + f.id)}</svg>
-<div><b><span class="sg">${sigils(f, 20)}</span> ${esc(f.name_en)}</b> ${esc(f.name_ru)}<span>${f.colors.map(c => CRU[c]).join(' + ')}${f.playable ? ' · Лидер ' + esc(leaderName(f)) + ' · <i>в прототипе</i>' : ''}</span></div></div>`;
+<div><b><span class="sg">${sigils(f, 20)}</span> ${esc(facName(f))}</b>${facEn(f)}<span>${f.colors.map(c => CRU[c]).join(' + ')}${f.playable ? tr(' · Лидер ', ' · Leader ') + esc(leaderName(f)) + tr(' · <i>в прототипе</i>', ' · <i>playable</i>') : ''}</span><span>${landText(f)}</span></div></div>`;
   }).join('');
 
   // card anatomy: a real card face
@@ -683,15 +918,15 @@ function drawRules() {
   if (ex) document.getElementById('anat').innerHTML = cardHtml(ex, -1).replace('<button', '<div').replace(/<\/button>$/, '</div>');
 
   // card breakdown: Leshy with numbered markers
-  const tr = D.cards.find(c => c.id === 'nature.treant');
-  if (tr) {
+  const leshy = D.cards.find(c => c.id === 'nature.treant');
+  if (leshy) {
     const nb = n => `<i class="nb">${n}</i>`;
-    let h = cardHtml(tr, -1).replace('<button', '<div').replace(/<\/button>$/, '</div>');
+    let h = cardHtml(leshy, -1).replace('<button', '<div').replace(/<\/button>$/, '</div>');
     h = h.replace('<span class="tag">', '<span class="tag">' + nb(1)).replace('<span class="cost">', '<span class="cost">' + nb(2))
          .replace('<h3>', '<h3>' + nb(3)).replace('<div class="meta">', '<div class="meta">' + nb(4))
          .replace('<div class="st">', '<div class="st">' + nb(5)).replace('<div class="txt">', '<div class="txt">' + nb(6));
     document.getElementById('anat2').innerHTML = h;
-    document.getElementById('anat2-cp').innerHTML = `<p class="note">${nb(7)} Копии Лешего</p>` + copiesTable(tr);
+    document.getElementById('anat2-cp').innerHTML = `<p class="note">${nb(7)} ${tr('Копии Лешего', 'Copies of the Leshy')}</p>` + copiesTable(leshy);
   }
 
   // fight
@@ -699,13 +934,13 @@ function drawRules() {
   const hx = (x, y, col, name, l1, l2) => `<polygon points="${hexPts(x, y, 70, false)}" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="3"/>
 <text x="${x}" y="${y - 18}" text-anchor="middle" class="t-b">${name}</text><text x="${x}" y="${y + 4}" text-anchor="middle">${l1}</text><text x="${x}" y="${y + 24}" text-anchor="middle">${l2}</text>`;
   document.getElementById('fight').innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
-${hx(150, 105, FC.fire, 'Iron Wrath', '4 HP · ATK 2 · DEF 0', 'после боя: 1 HP')}${hx(490, 105, DK, 'Драугр', '5 HP · ATK 3 · DEF 1', 'после боя: 4 HP')}
-<path d="M235,80 C300,45 340,45 405,80" fill="none" stroke="${FC.fire}" stroke-width="4" marker-end="url(#ah)"/><text x="320" y="38" text-anchor="middle" class="t-b">атака: 2 − 1 = 1</text>
-<path d="M405,130 C340,165 300,165 235,130" fill="none" stroke="${DK}" stroke-width="4" marker-end="url(#ah)"/><text x="320" y="190" text-anchor="middle" class="t-b">ответ: 3 − 0 = 3</text>`;
+${hx(150, 105, FC.fire, tr('Железный Гнев', 'Iron Wrath'), '4 HP · ATK 2 · DEF 0', tr('после боя', 'after combat') + ': 1 HP')}${hx(490, 105, DK, tr('Драугр', 'Draugr'), '5 HP · ATK 3 · DEF 1', tr('после боя', 'after combat') + ': 4 HP')}
+<path d="M235,80 C300,45 340,45 405,80" fill="none" stroke="${FC.fire}" stroke-width="4" marker-end="url(#ah)"/><text x="320" y="38" text-anchor="middle" class="t-b">${tr('атака', 'attack')}: 2 − 1 = 1</text>
+<path d="M405,130 C340,165 300,165 235,130" fill="none" stroke="${DK}" stroke-width="4" marker-end="url(#ah)"/><text x="320" y="190" text-anchor="middle" class="t-b">${tr('ответ', 'answer')}: 3 − 0 = 3</text>`;
 
   // ranges: three mini boards
   let rg = '';
-  [[0, 'Range 0: свой гекс'], [1, 'Range 1: соседи'], [3, 'Range 3: от 1 до 3']].forEach(([R, t], i) => {
+  [[0, tr('Range 0: свой гекс', 'Range 0: own hex')], [1, tr('Range 1: соседи', 'Range 1: neighbours')], [3, tr('Range 3: от 1 до 3', 'Range 3: 1 to 3')]].forEach(([R, t], i) => {
     const cx = 110 + i * 220, cy = 110, ss = 13;
     for (let q = -3; q <= 3; q++) for (let r = Math.max(-3, -q - 3); r <= Math.min(3, -q + 3); r++) {
       const d = ring(q, r), hit = R === 0 ? d === 0 : R === 1 ? d === 1 : d >= 1 && d <= R;
