@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Карты Hex Duel</title>
 <meta name="claude:search" content="Браузер карт тактической карточной дуэли на гексах: все юниты, заклинания и артефакты фракций с артом, статами, ценой и текстом способностей. Фильтр по фракции и типу, поиск, карточка с полным текстом по клику и листание карт стрелками или свайпом. Отдельная страница с краткими правилами игры и схемами. Чёрно-белые гравюры на сетке карт, как каталог коллекционной карточной игры.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+/* The font file reserves height for Arabic; the overrides centre our letters in buttons and rows. */
+@font-face { font-family: "El Messiri"; src: url(../hexduel-play/vendor/el-messiri-cyrillic.woff2) format("woff2"); font-weight: 400 700; font-display: swap;
+  ascent-override: 93%; descent-override: 27%; line-gap-override: 0%; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "El Messiri"; src: url(../hexduel-play/vendor/el-messiri-latin.woff2) format("woff2"); font-weight: 400 700; font-display: swap;
+  ascent-override: 93%; descent-override: 27%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--panel:light-dark(#f4f2ee,#1e1c1a);--ink:light-dark(#1a1816,#ece8e1);--mute:light-dark(#5f5a53,#a39d94);--line:light-dark(#dcd7cf,#34302c);--acc:#8e1b1b;--paper:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant SC",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 "El Messiri",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"El Messiri",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(16px,4vw) 10px}
@@ -49,12 +51,12 @@ main{padding:18px max(16px,4vw) 48px}
 .pic img{width:100%;height:100%;object-fit:contain;display:block}
 .ph{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,#fff),color-mix(in srgb,var(--c) 55%,#fff))}
 .ph svg{width:46%;opacity:.9}
-.ph b{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:700 15px "Cormorant SC",serif;color:color-mix(in srgb,var(--c) 70%,#000)}
+.ph b{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:700 15px "El Messiri",sans-serif;color:color-mix(in srgb,var(--c) 70%,#000)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
 .tag{background:var(--c);color:var(--on);box-shadow:0 0 0 1px #0003;font-size:13px;font-weight:700;padding:2px 9px;border-radius:10px}
 .cost{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.body h3{font-size:17px}
+.body h3{font-size:17px;overflow-wrap:break-word;hyphens:auto}
 .ru{color:var(--mute);font-size:14px;margin-top:-4px}
 .meta{font-size:13px;color:var(--mute)}
 .txt{font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
@@ -123,8 +125,8 @@ figure{margin:0}figcaption{color:var(--mute);font-size:14px;margin-top:6px}
 .ex{border-left:4px solid var(--acc);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
 .kv.big{font-size:16px;gap:6px 14px}
 .cardfig .card{cursor:default;max-width:260px;margin:0 auto}
-.rw text{font:14px "Alegreya Sans",sans-serif;fill:var(--ink)}
-.nb{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1a1816;color:#fff;font:700 12px "Alegreya Sans",sans-serif;font-style:normal;margin-right:5px;vertical-align:middle;flex:none;outline:2px solid #fff}
+.rw text{font:500 14px "El Messiri",sans-serif;fill:var(--ink)}
+.nb{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1a1816;color:#fff;font:700 12px "El Messiri",sans-serif;font-style:normal;margin-right:5px;vertical-align:middle;flex:none;outline:2px solid #fff}
 .anat2 .txt{-webkit-line-clamp:unset;display:block}.anat2 .card{max-width:340px}
 .gloss dt{color:inherit;font-weight:700}
 .nl{padding-left:24px}.nl>li{margin:8px 0}.nl ul{margin-top:4px}
