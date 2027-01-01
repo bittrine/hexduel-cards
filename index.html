@@ -219,7 +219,7 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-color">Цвет и родные тайлы</h3>
 <ul>
 <li>У каждого тайла, кроме Руин, есть цвет: один или два. Цвет виден по тонировке тайла, палитра — в разделе «Фракции».</li>
-<li><b>Родной тайл</b> — тайл ровно цвета твоей фракции: Ярь — красный, Навь — чёрный, Светозарь — белый, Древичи — зелёный (Лес или Река/Озеро). Двухцветный тайл родным для чистой фракции не считается, но его цвет она использовать может.</li>
+<li><b>Родной тайл</b> — тайл с цветом твоей фракции: Ярь — красный, Навь — чёрный, Светозарь — белый, Древичи — зелёный (Лес или Река/Озеро). Двухцветный тайл родной для обоих своих цветов.</li>
 <li>На родном тайле юниты <b>фракций Ярь и Светозарь получают +1 SPD</b>. Древичи опираются на подтипы своих тайлов: Медведица в Лесу ходит на 3, Русалка и многие заклинания Древичей работают на Лесе или Реке. Заклинание Нави «Вечное затмение» отключает эти бонусы у врага.</li>
 <li><b>Перекраска</b> меняет тайл целиком: пустой на пустой, источник на источник нового цвета. Источник нельзя уничтожить или отделить от земли.</li>
 <li>Цвет гекса решает, какую PM добывает на нём Лидер (см. «Мана»), и какую IM даёт источник.</li>
@@ -246,15 +246,18 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-conquest">Покорение земли</h3>
 <p>Главная способность Лидера: 2 AP и своя цена. Выбираешь гекс в радиусе (можно под Лидером, нельзя город и Руины), он становится твоего цвета, и на нём срабатывает эффект твоего Лидера.</p>
 <ul>
-<li><b>Стопка тайлов.</b> У каждого игрока их 5 (у Древичей 3 Леса и 2 Реки/Озера). Перекраска чужого гекса тратит тайл. Если враг перекрасил гекс твоего цвета, снятый тайл уходит в твою стопку.</li>
-<li>На своей земле тайл не тратится, работает только эффект. Когда стопка пуста, покорять можно только свою землю.</li>
+<li><b>Двухцветный гекс</b> с твоим цветом — уже твоя земля. Чужой двухцветный остаётся двухцветным: ты выбираешь, какой из двух цветов сменится твоим. Тайл берётся не из стопки, а из общего запаса: в нём по одному на каждую пару цветов, туда же уходит снятый.</li>
+<li><b>Стопка тайлов.</b> У каждого игрока их 5 (у Древичей 3 Леса и 2 Реки/Озера). Перекраска чужого одноцветного гекса тратит тайл. Если враг перекрасил гекс твоего цвета, снятый тайл уходит в твою стопку.</li>
+<li>На своей земле тайл не тратится, работает только эффект. Когда стопка пуста, чужой одноцветный гекс покорить нельзя.</li>
 <li>Если эффект применить не к чему, чужой гекс всё равно перекрашивается.</li>
 </ul>
 <div class="tw"><table class="conq"><tr><th>Лидер</th><th>Покорение, 2 AP</th><th>Малая способность, 1 AP</th></tr>
 <tr><td>Пиромант</td><td><b>Опаление</b>: 4 красных IM, радиус 2. 3 урона всем на гексе.</td><td><b>Искра</b>: 1 красная IM, радиус 3. 1 урон врагу.</td></tr>
 <tr><td>Лич</td><td><b>Осквернение</b>: 3 чёрных IM и 2 HP или Крови, радиус 1. Встаёт последний юнит Нави из сброса, кроме Гаргульи: на этом гексе, а если он занят, на гексе самого Лича.</td><td><b>Кровопускание</b>: 2 HP → 2 Крови.</td></tr>
-<tr><td>Волхв</td><td><b>Разрастание</b>: 3 зелёных IM, радиус 2; 2 IM, если гекс продолжает цепь Лесов и Рек от города. Врагам на гексе Root; если врагов нет, Волхв может сразу перейти туда.</td><td><b>Оборотная чаща</b>: 1 зелёная IM. На цепи под Волхвом Лес ↔ Река/Озеро тайлом из стопки.</td></tr>
+<tr><td>Волхв</td><td><b>Разрастание</b>: 3 зелёных IM, радиус 2; 2 IM, если гекс продолжает родную цепь от города. Врагам на гексе Root; если врагов нет, Волхв может сразу перейти туда.</td><td><b>Оборотная чаща</b>: 1 зелёная IM. На родной цепи под Волхвом Лес ↔ Река/Озеро тайлом из стопки; двухцветный гекс только → Река/Озеро.</td></tr>
 <tr><td>Святая</td><td><b>Освящение</b>: 4 белых IM, радиус 1. По 1 Благословению каждому своему юниту на гексе.</td><td><b>Благословение</b>: 1 белая IM, радиус 2. 1 фишка союзнику.</td></tr></table></div>
+
+<p><b>Родная цепь</b> Древичей — непрерывная цепь Лесов и Рек/Озёр вместе с примыкающими к ней двухцветными гексами с зелёным. Двухцветный всегда край: дальше через него цепь не идёт. Он считается Лесом. Цепь из одного гекса — тоже цепь.</p>
 
 <h3 id="r-turn">Ход: три фазы</h3>
 <ol class="steps">
@@ -438,7 +441,7 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-color">Colour and native tiles</h3>
 <ul>
 <li>Every tile except the Ruins has one or two colours. You see them by the tint; the palette is under “Factions”.</li>
-<li><b>A native tile</b> is exactly your faction's colour: red for the Unquenched, black for the Darkborn, white for the Sunchosen, green (Forest or River/Lake) for the Wildgrown. A two-colour tile is not native to a pure faction, but the faction can use its colour.</li>
+<li><b>A native tile</b> has your faction's colour: red for the Unquenched, black for the Darkborn, white for the Sunchosen, green (Forest or River/Lake) for the Wildgrown. A two-colour tile is native to both of its colours.</li>
 <li>On a native tile units of the <b>Unquenched and the Sunchosen get +1 SPD</b>. The Wildgrown rely on the subtypes of their tiles: the She-bear moves 3 in the Forest, the Rusalka and many Wildgrown spells work on Forest or River. The Darkborn spell Eclipse turns these bonuses off for the enemy.</li>
 <li><b>Repainting</b> replaces the whole tile: an empty one with an empty one, a source with a source of the new colour. A source cannot be destroyed or separated from its land.</li>
 <li>The colour of a hex decides which PM the Leader mines there (see “Mana”) and which IM a source gives.</li>
@@ -465,15 +468,18 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-conquest">Conquest of land</h3>
 <p>The Leader's main ability: 2 AP and a price of its own. Choose a hex in range (the one under the Leader is allowed, a city or the Ruins are not); it takes your colour and your Leader's effect happens there.</p>
 <ul>
-<li><b>Tile stack.</b> Each player has 5 (the Wildgrown 3 Forest and 2 River/Lake). Repainting foreign land uses one. When the enemy repaints a hex of your colour, the removed tile goes to your stack.</li>
-<li>Your own land uses no tile, only the effect works. With an empty stack you can conquer your own land only.</li>
+<li><b>A two-colour hex</b> with your colour is your land already. A foreign one stays two-coloured: you choose which of its two colours turns into yours. The tile comes not from the stack but from the shared supply, one for each pair of colours, and the removed one goes back there.</li>
+<li><b>Tile stack.</b> Each player has 5 (the Wildgrown 3 Forest and 2 River/Lake). Repainting a foreign one-colour hex uses one. When the enemy repaints a hex of your colour, the removed tile goes to your stack.</li>
+<li>Your own land uses no tile, only the effect works. With an empty stack you cannot conquer a foreign one-colour hex.</li>
 <li>If there is nothing for the effect to act on, a foreign hex is repainted all the same.</li>
 </ul>
 <div class="tw"><table class="conq"><tr><th>Leader</th><th>Conquest, 2 AP</th><th>Small ability, 1 AP</th></tr>
 <tr><td>Pyromancer</td><td><b>Scorch</b>: 4 red IM, range 2. 3 damage to everyone on the hex.</td><td><b>Spark</b>: 1 red IM, range 3. 1 damage to an enemy.</td></tr>
 <tr><td>Lich</td><td><b>Desecrate</b>: 3 black IM and 2 HP or Blood, range 1. The last Darkborn unit in the discard, except the Gargoyle, rises on this hex or, if it is taken, on the Lich's own hex.</td><td><b>Bloodletting</b>: 2 HP → 2 Blood.</td></tr>
-<tr><td>Volkhv</td><td><b>Overgrowth</b>: 3 green IM, range 2; 2 IM if the hex continues the chain of Forests and Rivers from the city. Root to enemies on the hex; if there are none, the Volkhv may step there at once.</td><td><b>Shifting Grove</b>: 1 green IM. On the chain under the Volkhv, Forest ↔ River/Lake with a tile from the stack.</td></tr>
+<tr><td>Volkhv</td><td><b>Overgrowth</b>: 3 green IM, range 2; 2 IM if the hex continues the native chain from the city. Root to enemies on the hex; if there are none, the Volkhv may step there at once.</td><td><b>Shifting Grove</b>: 1 green IM. On the native chain under the Volkhv, Forest ↔ River/Lake with a tile from the stack; a two-colour hex only → River/Lake.</td></tr>
 <tr><td>Saint</td><td><b>Consecrate Ground</b>: 4 white IM, range 1. 1 Blessing to each of your units on the hex.</td><td><b>Blessing</b>: 1 white IM, range 2. 1 token to an ally.</td></tr></table></div>
+
+<p><b>The native chain</b> of the Wildgrown is an unbroken chain of Forests and Rivers/Lakes together with the two-colour hexes with green next to it. A two-colour hex is always an end: the chain goes no further through it. It counts as Forest. One hex is a chain too.</p>
 
 <h3 id="r-turn">Turn: three phases</h3>
 <ol class="steps">
