@@ -164,7 +164,7 @@ body.rv [data-cards],body.rv main{display:none}
 <section id="rules" hidden>
 <div class="rw">
 <h2>Правила, коротко</h2>
-<p class="lead">Дуэль двух игроков на поле из 37 гексов. Побеждает тот, кто разрушит <b>город</b> соперника (20 HP — hit points, очки здоровья; DEF 0 — defense, защита). Лидер собирает ману и призывает юнитов, юниты держат источники маны и штурмуют город.</p>
+<p class="lead">Дуэль двух игроков на поле из 37 гексов. Побеждает тот, кто разрушит <b>город</b> соперника (30 HP — hit points, очки здоровья; DEF 1 — defense, защита). Лидер собирает ману и призывает юнитов, юниты держат источники маны и штурмуют город.</p>
 <p class="note">Правила по GDD (game design document, дизайн-документ игры) v4.23 в том виде, в каком они работают в браузерном прототипе. Где прототип упрощает, это сказано в конце.</p>
 <nav class="toc"><a href="#r-fac">Фракции</a><a href="#r-units">Юниты</a><a href="#r-setup">Подготовка</a><a href="#r-board">Поле</a><a href="#r-color">Цвет и родные тайлы</a><a href="#r-mana">Мана</a><a href="#r-conquest">Покорение земли</a><a href="#r-turn">Ход</a><a href="#r-card">Карта</a><a href="#r-anat">Разбор карты</a><a href="#r-fight">Бой</a><a href="#r-range">Дальность</a><a href="#r-chain">Реакции</a><a href="#r-win">Победа</a><a href="#r-proto">Прототип</a><a href="#r-gloss">Глоссарий</a></nav>
 
@@ -176,11 +176,11 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-units">Юниты: Лидер, тиры и классы</h3>
 <p>У каждой фракции шесть видов юнитов: Лидер и пять карт колоды. Тир (T1, T2, Зверь) говорит, насколько юнит дорогой и сильный. Класс (DD или Танк) говорит, какая у него роль. Население — сколько места юнит занимает на гексе: у одного игрока на гексе не больше 8.</p>
 <div class="tw"><table>
-<tr><th></th><th>Цена</th><th>Население</th><th>Копий в колоде</th><th>Раны</th></tr>
+<tr><th></th><th>Цена</th><th>Население</th><th>Копий в коробке</th><th>Раны</th></tr>
 <tr><td><b>Лидер</b></td><td>не карта колоды</td><td>1</td><td>—</td><td>копятся</td></tr>
-<tr><td><b>T1</b> — первый тир</td><td>1–2 IM (instant mana, мгновенная мана)</td><td>1</td><td>до 5, все одинаковые</td><td>исцеляются в конце хода</td></tr>
-<tr><td><b>T2</b> — второй тир</td><td>4 IM (у Нави 3) + блок 1–2 PM (permanent mana, постоянная мана)</td><td>2–4</td><td>до 4, статы у копий разные</td><td>исцеляются в конце хода</td></tr>
-<tr><td><b>Зверь</b> (T3)</td><td>7 IM (у Нави 6) + блок 3 PM</td><td>4–6</td><td>до 2, статы у копий разные</td><td>копятся</td></tr>
+<tr><td><b>T1</b> — первый тир</td><td>1–2 IM (instant mana, мгновенная мана)</td><td>1</td><td>5, все одинаковые</td><td>исцеляются в конце хода</td></tr>
+<tr><td><b>T2</b> — второй тир</td><td>4 IM (у Нави 3) + блок 1–2 PM (permanent mana, постоянная мана)</td><td>2–4</td><td>5, статы у копий разные</td><td>исцеляются в конце хода</td></tr>
+<tr><td><b>Зверь</b> (T3)</td><td>7 IM (у Нави 6) + блок 3 PM</td><td>4–6</td><td>2, статы у копий разные</td><td>копятся</td></tr>
 </table></div>
 <ul>
 <li><b>Лидер</b> (15 HP, DEF 2, ATK 0 — attack, урон атаки; SPD 1 — speed, скорость в гексах за ход) — это ты на поле. Он начинает в своём городе, даёт 3 AP (action points, очки действий) в фазе Лидера, призывает юнитов, колдует и добывает PM. Сам не атакует. Лидеры прототипа: Пиромант (Ярь), Лич (Навь), Волхв (Древичи), Святая (Светозарь).</li>
@@ -196,8 +196,8 @@ body.rv [data-cards],body.rv main{display:none}
 <ol class="steps">
 <li><b>Фракция</b><span>Каждый игрок выбирает свою фракцию. В сетевой игре хозяин выбирает первым и создаёт комнату, гость выбирает, зайдя по ссылке.</span></li>
 <li><b>Драфт нейтральных карт</b><span>Из 10 нейтральных карт игроки по очереди берут по 4, «змейкой»: 1-2-2-1-1-2-2-1.</span></li>
-<li><b>Колода</b><span>Ровно 30 карт: T1 DD до 5, T1 Танк до 5, T2 DD до 4, T2 Танк до 4, Зверь до 2, заклинаний своей фракции до 8 (из пула в 20), нейтральных из драфта до 4. «Стандартная колода»: 18 юнитов (4/4/4/4/2), первые 8 заклинаний пула и 4 нейтральные.</span></li>
-<li><b>Старт</b><span>Поле раскладывается случайно (см. ниже). Лидер стоит в своём городе. Каждый берёт 4 карты, первого игрока определяет жребий.</span></li>
+<li><b>Колода</b><span>Ровно 30 карт: 18 юнитов и 12 заклинаний. Юниты берутся из коробки фракции в любом сочетании, отдельных лимитов на тир нет. Заклинания: 8 своей фракции (из пула в 20) и 4 нейтральных с драфта. «Стандартная колода»: 18 юнитов (4/4/4/4/2), первые 8 заклинаний пула и 4 нейтральные.</span></li>
+<li><b>Старт</b><span>Поле раскладывается случайно (см. ниже). Лидер стоит в своём городе. Каждый берёт 4 карты, первого игрока определяет жребий. Перед первым ходом каждый может один раз пересдать руку: вернуть все 4 карты в колоду, перемешать её и взять 4 новые.</span></li>
 </ol>
 
 <h3 id="r-board">Поле: 37 гексов, 3 кольца</h3>
@@ -252,7 +252,7 @@ body.rv [data-cards],body.rv main{display:none}
 </ul>
 <div class="tw"><table class="conq"><tr><th>Лидер</th><th>Покорение, 2 AP</th><th>Малая способность, 1 AP</th></tr>
 <tr><td>Пиромант</td><td><b>Опаление</b>: 4 красных IM, радиус 2. 3 урона всем на гексе.</td><td><b>Искра</b>: 1 красная IM, радиус 3. 1 урон врагу.</td></tr>
-<tr><td>Лич</td><td><b>Осквернение</b>: 3 чёрных IM и 2 HP или Крови, радиус 1. На гексе встаёт последний погибший юнит T1/T2.</td><td><b>Кровопускание</b>: 2 HP → 2 Крови.</td></tr>
+<tr><td>Лич</td><td><b>Осквернение</b>: 3 чёрных IM и 2 HP или Крови, радиус 1. Встаёт последний юнит Нави из сброса, кроме Гаргульи: на этом гексе, а если он занят, на гексе самого Лича.</td><td><b>Кровопускание</b>: 2 HP → 2 Крови.</td></tr>
 <tr><td>Волхв</td><td><b>Разрастание</b>: 3 зелёных IM, радиус 2; 2 IM, если гекс продолжает цепь Лесов и Рек от города. Врагам на гексе Root; если врагов нет, Волхв может сразу перейти туда.</td><td><b>Оборотная чаща</b>: 1 зелёная IM. На цепи под Волхвом Лес ↔ Река/Озеро тайлом из стопки.</td></tr>
 <tr><td>Святая</td><td><b>Освящение</b>: 4 белых IM, радиус 1. По 1 Благословению каждому своему юниту на гексе.</td><td><b>Благословение</b>: 1 белая IM, радиус 2. 1 фишка союзнику.</td></tr></table></div>
 
@@ -264,26 +264,26 @@ body.rv [data-cards],body.rv main{display:none}
 <li><b>Фаза боя</b><span>Каждый юнит атакует один раз и поворачивается (тап: карту кладут боком, повёрнутый юнит больше не действует до своего следующего хода). Цель — юнит, Лидер или город.</span></li>
 <li><b>Конец хода</b><span>Сгорает несыгранная IM. Раны юнитов T1 и T2 исцеляются, Звери раны копят. Ближние юниты, зашедшие на вражеский гекс, отходят.</span></li>
 </ol>
-<p>Юнита призывают на свободный гекс рядом с Лидером (не на Руины). Он ходит и бьёт только со следующего своего хода. Предела руки нет. Пустая колода ничем не грозит: карта просто не добирается.</p>
+<p>Юнита призывают на свободный гекс рядом с Лидером или на гекс самого Лидера (не на Руины; население на гексе не больше 8). Он ходит и бьёт только со следующего своего хода. Предела руки нет. Пустая колода ничем не грозит: карта просто не добирается.</p>
 
 <h3 id="r-card">Как читать карту</h3>
 <div class="two">
 <figure class="cardfig" id="anat"></figure>
 <dl class="kv big">
 <dt>HP</dt><dd>здоровье</dd><dt>ATK</dt><dd>урон атаки</dd><dt>SPD</dt><dd>гексов за фазу движения</dd><dt>DEF</dt><dd>вычитается из каждого обычного удара по юниту</dd><dt>RNG</dt><dd>range, дальность атаки: 0, 1 или 2+</dd>
-<dt>Цена</dt><dd>значки справа вверху: чёрный силуэт с числом — столько IM этого цвета, цветной медальон — PM, медальон в штриховой рамке — PM в блоке, серый кружок — IM любого цвета</dd><dt>×N</dt><dd>копий в колоде; у копий бывают разные статы, таблица — в открытой карте</dd>
+<dt>Цена</dt><dd>значки справа вверху: чёрный силуэт с числом — столько IM этого цвета, цветной медальон — PM, медальон в штриховой рамке — PM в блоке, серый кружок — IM любого цвета</dd><dt>×N</dt><dd>копий в коробке; у копий бывают разные статы, таблица — в открытой карте</dd>
 </dl>
 </div>
 
 <h3 id="r-anat">Разбор карты: Леший</h3>
-<p>Леший — одна из самых нагруженных карт прототипа: юнит T2 с блоком PM, четырьмя разными копиями, двумя пассивами и реакцией. Цифры на карте совпадают с пунктами справа.</p>
+<p>Леший — одна из самых нагруженных карт прототипа: юнит T2 с блоком PM, пятью копиями с разными статами, двумя пассивами и реакцией. Цифры на карте совпадают с пунктами справа.</p>
 <div class="two">
 <div><figure class="cardfig anat2" id="anat2"></figure><div id="anat2-cp"></div></div>
 <ol class="nl">
 <li><b>Тип карты</b> — Юнит. Бывают ещё Заклинание и Артефакт. У Лидера здесь написано «Лидер».</li>
 <li><b>Цена.</b> <span class="pip m im"><img class="mi" data-mana="im_g" alt="IM" width="18" height="18"><b>4</b></span> — 4 зелёных IM, их тратят при призыве. <span class="pip m pm lock"><img class="mi" data-mana="pm_g" alt="PM" width="18" height="18"><b>2</b></span> в штриховой рамке — 2 зелёные PM, которые блокируются, пока Леший жив. Серый кружок с числом означал бы generic, то есть ману любого цвета.</li>
 <li><b>Имя</b> карты. Строкой ниже — английское.</li>
-<li><b>Слот, теги, копии.</b> «T2 · Танк» — тир и класс (см. «Юниты»). «Giant» — тег. Теги проверяют другие карты: например, Натиск Сурта не вытесняет [Giant]. «×4 (разные)» — в колоде до 4 копий, и статы у них отличаются.</li>
+<li><b>Слот, теги, копии.</b> «T2 · Танк» — тир и класс (см. «Юниты»). «Giant» — тег. Теги проверяют другие карты: например, Натиск Сурта не вытесняет [Giant]. «×5 (разные)» — в коробке 5 копий, и статы у них отличаются.</li>
 <li><b>Статы</b> копии 1: <b>HP 4</b> — здоровье. <b>ATK 3</b> — урон атаки. <b>SPD 2</b> — до 2 гексов за фазу движения. <b>DEF 0</b> — вычитается из каждого удара. <b>RNG 1</b> — бьёт соседний гекс. <b>DEF в корнях 2</b> — особый стат этой карты, бонус DEF от «Корневого Оплота» (Rooted Defense). Население (4 у Лешего) на лице карты не пишется, его видно в открытой карте.</li>
 <li><b>Текст способностей.</b> В скобках после имени стоит вид способности:
 <ul>
@@ -319,16 +319,20 @@ body.rv [data-cards],body.rv main{display:none}
 <li>Защита за тап без выбора («Корневой Оплот» у Лешего, защита у Боевого Монаха) включается сама, если юнит не повёрнут.</li>
 </ul>
 
-<h3 id="r-win">Победа и смерть Лидера</h3>
+<h3 id="r-win">Город, победа и смерть Лидера</h3>
 <ul>
+<li>Город: 30 HP, DEF 1, сам не отвечает на удары.</li>
+<li>Пока Лидер стоит на гексе своего города, соперник не может атаковать его или выбрать целью заклинания или способности. Урон по области и остальные эффекты действуют на него как обычно.</li>
+<li>Юниты, кроме Лидера, получают +1 DEF на гексе своего города.</li>
+<li>Святая может накрыть свой город «Святилищем»: до конца хода он неуязвим.</li>
 <li>Город разрушен (0 HP) — его владелец проиграл.</li>
-<li>Лидер: 15 HP, DEF 2. Если Лидер погиб, у игрока нет AP: призывать и колдовать нельзя. По GDD есть 3 своих хода, чтобы ввести запасного Лидера. В прототипе запасного Лидера нет, поэтому смерть Лидера означает поражение через 3 хода.</li>
+<li>Лидер: 15 HP, DEF 2. Если Лидер погиб, у игрока нет AP: призывать и колдовать нельзя. Он проиграет через 3 своих хода, если раньше не разрушит город соперника. Если погибли оба Лидера, проигрывает тот, у кого 3 хода истекли раньше.</li>
 </ul>
 
 <h3 id="r-proto">Упрощения прототипа</h3>
 <ul class="note">
 <li>Руки открыты. На ходу соперника играются только энчанты со стола и тап-реакции юнитов, мгновенных заклинаний из руки нет.</li>
-<li>У Лидера нет класса (Маг / Воин / Правитель), запасного Лидера в колоде нет.</li>
+<li>У Лидера нет класса (Маг / Воин / Правитель).</li>
 <li>Дальность заклинаний считается от Лидера. Местность не меняет стоимость движения.</li>
 <li>Спорные места текстов карт прочитаны одним способом. Список прочтений ведётся в документации прототипа.</li>
 </ul>
@@ -379,7 +383,7 @@ body.rv [data-cards],body.rv main{display:none}
 <template id="rules-en">
 <div class="rw">
 <h2>The rules in short</h2>
-<p class="lead">A duel of two players on a board of 37 hexes. You win by destroying the opponent's <b>city</b> (20 HP, hit points; DEF 0, defense). The Leader gathers mana and summons units; units hold mana sources and storm the city.</p>
+<p class="lead">A duel of two players on a board of 37 hexes. You win by destroying the opponent's <b>city</b> (30 HP, hit points; DEF 1, defense). The Leader gathers mana and summons units; units hold mana sources and storm the city.</p>
 <p class="note">The rules follow the GDD (game design document) v4.23 as they work in the browser prototype. Where the prototype simplifies something, it is said at the end.</p>
 <nav class="toc"><a href="#r-fac">Factions</a><a href="#r-units">Units</a><a href="#r-setup">Setup</a><a href="#r-board">Board</a><a href="#r-color">Colour and native tiles</a><a href="#r-mana">Mana</a><a href="#r-conquest">Conquest</a><a href="#r-turn">Turn</a><a href="#r-card">Card</a><a href="#r-anat">Card in detail</a><a href="#r-fight">Combat</a><a href="#r-range">Range</a><a href="#r-chain">Reactions</a><a href="#r-win">Victory</a><a href="#r-proto">Prototype</a><a href="#r-gloss">Glossary</a></nav>
 
@@ -391,11 +395,11 @@ body.rv [data-cards],body.rv main{display:none}
 <h3 id="r-units">Units: Leader, tiers and classes</h3>
 <p>Every faction has six kinds of units: the Leader and five deck cards. The tier (T1, T2, Beast) tells how expensive and strong a unit is. The class (DD or Tank) tells its role. Population is the room a unit takes on a hex: one player can have no more than 8 on a hex.</p>
 <div class="tw"><table>
-<tr><th></th><th>Cost</th><th>Population</th><th>Copies in a deck</th><th>Wounds</th></tr>
+<tr><th></th><th>Cost</th><th>Population</th><th>Copies in the box</th><th>Wounds</th></tr>
 <tr><td><b>Leader</b></td><td>not a deck card</td><td>1</td><td>—</td><td>stay</td></tr>
-<tr><td><b>T1</b>, first tier</td><td>1–2 IM (instant mana)</td><td>1</td><td>up to 5, all the same</td><td>heal at end of turn</td></tr>
-<tr><td><b>T2</b>, second tier</td><td>4 IM (3 for the Darkborn) + 1–2 PM (permanent mana) locked</td><td>2–4</td><td>up to 4, copies differ in stats</td><td>heal at end of turn</td></tr>
-<tr><td><b>Beast</b> (T3)</td><td>7 IM (6 for the Darkborn) + 3 PM locked</td><td>4–6</td><td>up to 2, copies differ in stats</td><td>stay</td></tr>
+<tr><td><b>T1</b>, first tier</td><td>1–2 IM (instant mana)</td><td>1</td><td>5, all the same</td><td>heal at end of turn</td></tr>
+<tr><td><b>T2</b>, second tier</td><td>4 IM (3 for the Darkborn) + 1–2 PM (permanent mana) locked</td><td>2–4</td><td>5, copies differ in stats</td><td>heal at end of turn</td></tr>
+<tr><td><b>Beast</b> (T3)</td><td>7 IM (6 for the Darkborn) + 3 PM locked</td><td>4–6</td><td>2, copies differ in stats</td><td>stay</td></tr>
 </table></div>
 <ul>
 <li><b>The Leader</b> (15 HP, DEF 2, ATK 0: attack damage; SPD 1: speed, hexes per turn) is you on the board. They start in their city, give 3 AP (action points) in the Leader phase, summon units, cast spells and mine PM. They do not attack. Leaders of the prototype: Pyromancer (Unquenched), Lich (Darkborn), Volkhv (Wildgrown), Saint (Sunchosen).</li>
@@ -411,8 +415,8 @@ body.rv [data-cards],body.rv main{display:none}
 <ol class="steps">
 <li><b>Faction</b><span>Each player picks a faction. Online, the host picks first and creates a room; the guest picks after opening the link.</span></li>
 <li><b>Neutral draft</b><span>From 10 neutral cards the players take 4 each in snake order: 1-2-2-1-1-2-2-1.</span></li>
-<li><b>Deck</b><span>Exactly 30 cards: T1 DD up to 5, T1 Tank up to 5, T2 DD up to 4, T2 Tank up to 4, Beast up to 2, up to 8 spells of your faction (from a pool of 20), up to 4 drafted neutrals. The “standard deck”: 18 units (4/4/4/4/2), the first 8 spells of the pool and 4 neutrals.</span></li>
-<li><b>Start</b><span>The board is laid out at random (see below). The Leader stands in their city. Each player draws 4 cards; the first player is chosen by lot.</span></li>
+<li><b>Deck</b><span>Exactly 30 cards: 18 units and 12 spells. Take the units from your faction's box in any mix, there are no limits per tier. The spells are 8 of your faction (from a pool of 20) and the 4 neutrals from the draft. The “standard deck”: 18 units (4/4/4/4/2), the first 8 spells of the pool and 4 neutrals.</span></li>
+<li><b>Start</b><span>The board is laid out at random (see below). The Leader stands in their city. Each player draws 4 cards; the first player is chosen by lot. Before the first turn each player may redraw the hand once: shuffle all 4 cards into the deck and draw 4 new ones.</span></li>
 </ol>
 
 <h3 id="r-board">Board: 37 hexes, 3 rings</h3>
@@ -467,7 +471,7 @@ body.rv [data-cards],body.rv main{display:none}
 </ul>
 <div class="tw"><table class="conq"><tr><th>Leader</th><th>Conquest, 2 AP</th><th>Small ability, 1 AP</th></tr>
 <tr><td>Pyromancer</td><td><b>Scorch</b>: 4 red IM, range 2. 3 damage to everyone on the hex.</td><td><b>Spark</b>: 1 red IM, range 3. 1 damage to an enemy.</td></tr>
-<tr><td>Lich</td><td><b>Desecrate</b>: 3 black IM and 2 HP or Blood, range 1. The last fallen T1/T2 unit rises on the hex.</td><td><b>Bloodletting</b>: 2 HP → 2 Blood.</td></tr>
+<tr><td>Lich</td><td><b>Desecrate</b>: 3 black IM and 2 HP or Blood, range 1. The last Darkborn unit in the discard, except the Gargoyle, rises on this hex or, if it is taken, on the Lich's own hex.</td><td><b>Bloodletting</b>: 2 HP → 2 Blood.</td></tr>
 <tr><td>Volkhv</td><td><b>Overgrowth</b>: 3 green IM, range 2; 2 IM if the hex continues the chain of Forests and Rivers from the city. Root to enemies on the hex; if there are none, the Volkhv may step there at once.</td><td><b>Shifting Grove</b>: 1 green IM. On the chain under the Volkhv, Forest ↔ River/Lake with a tile from the stack.</td></tr>
 <tr><td>Saint</td><td><b>Consecrate Ground</b>: 4 white IM, range 1. 1 Blessing to each of your units on the hex.</td><td><b>Blessing</b>: 1 white IM, range 2. 1 token to an ally.</td></tr></table></div>
 
@@ -479,26 +483,26 @@ body.rv [data-cards],body.rv main{display:none}
 <li><b>Combat phase</b><span>Each unit attacks once and taps (the card is turned sideways; a tapped unit does nothing more until its next turn). The target is a unit, a Leader or the city.</span></li>
 <li><b>End of turn</b><span>Unspent IM burns up. Wounds of T1 and T2 units heal, Beasts keep theirs. Melee units that entered an enemy hex step back.</span></li>
 </ol>
-<p>A unit is summoned to a free hex next to the Leader (not the Ruins). It moves and attacks only from your next turn on. There is no hand limit. An empty deck does no harm: you simply draw no card.</p>
+<p>A unit is summoned to a free hex next to the Leader or to the Leader's own hex (not the Ruins; no more than 8 population on a hex). It moves and attacks only from your next turn on. There is no hand limit. An empty deck does no harm: you simply draw no card.</p>
 
 <h3 id="r-card">How to read a card</h3>
 <div class="two">
 <figure class="cardfig" id="anat"></figure>
 <dl class="kv big">
 <dt>HP</dt><dd>health</dd><dt>ATK</dt><dd>attack damage</dd><dt>SPD</dt><dd>hexes per movement phase</dd><dt>DEF</dt><dd>subtracted from every normal hit on the unit</dd><dt>RNG</dt><dd>attack range: 0, 1 or 2+</dd>
-<dt>Cost</dt><dd>icons at the top right: a black silhouette with a number is that much IM of that colour, a coloured medallion is PM, a medallion in a dashed frame is locked PM, a grey circle is IM of any colour</dd><dt>×N</dt><dd>copies in a deck; copies may differ in stats, the table is in the opened card</dd>
+<dt>Cost</dt><dd>icons at the top right: a black silhouette with a number is that much IM of that colour, a coloured medallion is PM, a medallion in a dashed frame is locked PM, a grey circle is IM of any colour</dd><dt>×N</dt><dd>copies in the box; copies may differ in stats, the table is in the opened card</dd>
 </dl>
 </div>
 
 <h3 id="r-anat">A card in detail: Leshy</h3>
-<p>The Leshy is one of the busiest cards of the prototype: a T2 unit with locked PM, four copies with different stats, two passives and a reaction. The numbers on the card match the list.</p>
+<p>The Leshy is one of the busiest cards of the prototype: a T2 unit with locked PM, five copies with different stats, two passives and a reaction. The numbers on the card match the list.</p>
 <div class="two">
 <div><figure class="cardfig anat2" id="anat2"></figure><div id="anat2-cp"></div></div>
 <ol class="nl">
 <li><b>Card type</b>: Unit. There are also Spells and Artifacts. A Leader says “Leader” here.</li>
 <li><b>Cost.</b> <span class="pip m im"><img class="mi" data-mana="im_g" alt="IM" width="18" height="18"><b>4</b></span>: 4 green IM, spent when summoning. <span class="pip m pm lock"><img class="mi" data-mana="pm_g" alt="PM" width="18" height="18"><b>2</b></span> in a dashed frame: 2 green PM, locked while the Leshy lives. A grey circle with a number would mean generic, mana of any colour.</li>
 <li><b>Name</b> of the card.</li>
-<li><b>Slot, tags, copies.</b> “T2 · Tank” is the tier and class (see “Units”). “Giant” is a tag. Other cards check tags: Surtr's Onslaught, for example, does not push out a [Giant]. “×4 (differ)” means up to 4 copies in a deck with different stats.</li>
+<li><b>Slot, tags, copies.</b> “T2 · Tank” is the tier and class (see “Units”). “Giant” is a tag. Other cards check tags: Surtr's Onslaught, for example, does not push out a [Giant]. “×5 (differ)” means 5 copies in the box with different stats.</li>
 <li><b>Stats</b> of copy 1: <b>HP 4</b> is health. <b>ATK 3</b> is attack damage. <b>SPD 2</b> is up to 2 hexes per movement phase. <b>DEF 0</b> is subtracted from every hit. <b>RNG 1</b> hits an adjacent hex. <b>Rooted DEF 2</b> is a special stat of this card, the DEF bonus of Rooted Defense. Population (4 for the Leshy) is not on the face of the card, you see it in the opened card.</li>
 <li><b>Ability text.</b> The kind of ability is in brackets after its name:
 <ul>
@@ -534,16 +538,20 @@ body.rv [data-cards],body.rv main{display:none}
 <li>A tap defence with no choice in it (the Leshy's Rooted Defense, the War Monk's Sacred Ward) turns on by itself if the unit is untapped.</li>
 </ul>
 
-<h3 id="r-win">Victory and the Leader's death</h3>
+<h3 id="r-win">The city, victory and the Leader's death</h3>
 <ul>
+<li>The city: 30 HP, DEF 1; it does not strike back.</li>
+<li>While a Leader stands on their own city's hex, the opponent cannot attack them or choose them as the target of a spell or ability. Area damage and all other effects reach them as usual.</li>
+<li>Units other than the Leader get +1 DEF on their own city's hex.</li>
+<li>The Saint can cover her city with Sanctuary: it is invulnerable until the end of the turn.</li>
 <li>When a city is destroyed (0 HP), its owner loses.</li>
-<li>The Leader: 15 HP, DEF 2. If the Leader dies, the player has no AP: no summoning and no spells. By the GDD you have 3 of your turns to bring in the backup Leader. The prototype has no backup Leader, so a Leader's death means defeat in 3 turns.</li>
+<li>The Leader: 15 HP, DEF 2. If the Leader dies, the player has no AP: no summoning and no spells. They lose after 3 of their own turns unless they destroy the opponent's city first. If both Leaders are dead, the side whose 3 turns run out first loses.</li>
 </ul>
 
 <h3 id="r-proto">Simplifications of the prototype</h3>
 <ul class="note">
 <li>Hands are open. On the opponent's turn only enchantments on the table and tap reactions of units can be used; there are no instant spells from hand.</li>
-<li>The Leader has no class (Mage / Warrior / Ruler), and there is no backup Leader in the deck.</li>
+<li>The Leader has no class (Mage / Warrior / Ruler).</li>
 <li>Spell range is counted from the Leader. Terrain does not change the cost of movement.</li>
 <li>Ambiguous card texts are read one way. The list of readings is kept in the prototype's documentation.</li>
 </ul>
